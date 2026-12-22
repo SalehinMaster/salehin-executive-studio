@@ -69,7 +69,7 @@ export default function ContactPage() {
                 Open email to send request
               </button>
               <p className="mt-3 text-xs leading-relaxed text-muted">
-                Starter pricing begins at ৳7,500 locally / US$99 internationally,
+                Starter pricing begins at US$99 internationally (Bangladesh: BDT 7,500),
                 depending on scope. No follower, lead or income guarantee.
               </p>
             </div>

@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { FadeIn } from "@/components/ui/fade-in";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Section } from "@/components/ui/section";
@@ -16,7 +16,7 @@ export function Pricing() {
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute right-0 top-1/2 size-72 -translate-y-1/2 rounded-full bg-secondary/6 blur-[100px]"
+        className="pointer-events-none absolute right-0 top-1/2 size-72 -translate-y-1/2 rounded-full bg-primary/5 blur-[100px]"
         aria-hidden
       />
 
@@ -24,7 +24,7 @@ export function Pricing() {
         <SectionHeading
           eyebrow="Pricing"
           title="Start small. Review real work first."
-          description="Client reach comes first: a clear starter, a fuller sprint if useful, and monthly support only after a successful start."
+          description="Begin with a focused starter, review the work, then decide whether a fuller sprint or monthly support is right for you."
           align="center"
           className="mx-auto"
         />
@@ -36,17 +36,16 @@ export function Pricing() {
             <GlassCard
               as="article"
               hover={!tier.highlighted}
-              glow={tier.highlighted ? "primary" : "none"}
+              glow="none"
               variant={tier.highlighted ? "strong" : "default"}
               className={cn(
                 "relative flex h-full flex-col overflow-hidden",
-                tier.highlighted && "glow-border-primary lg:-mt-4 lg:mb-4 lg:scale-[1.02]",
+                tier.highlighted && "border-primary/45 bg-surface-elevated/90",
               )}
             >
               {tier.highlighted && "badge" in tier && tier.badge ? (
                 <div className="absolute right-4 top-4 z-10">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-brand px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground shadow-glow-primary">
-                    <Sparkles className="size-3" aria-hidden />
+                  <span className="inline-flex items-center rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary">
                     {tier.badge}
                   </span>
                 </div>
@@ -54,7 +53,7 @@ export function Pricing() {
 
               {tier.highlighted ? (
                 <div
-                  className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary/15 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-primary/10 to-transparent"
                   aria-hidden
                 />
               ) : null}
@@ -67,12 +66,19 @@ export function Pricing() {
                   {tier.description}
                 </p>
 
-                <div className="mt-6 flex items-baseline gap-1">
-                  <span className="font-display text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
-                    {tier.price}
-                  </span>
-                  {tier.period ? (
-                    <span className="text-sm text-muted">{tier.period}</span>
+                <div className="mt-7">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className="font-display text-5xl font-medium tracking-tight text-foreground">
+                      {tier.price}
+                    </span>
+                    {tier.period ? (
+                      <span className="text-sm text-muted">{tier.period}</span>
+                    ) : null}
+                  </div>
+                  {tier.localPrice ? (
+                    <p className="mt-2 text-xs tracking-wide text-subtle">
+                      {tier.localPrice}
+                    </p>
                   ) : null}
                 </div>
               </div>
@@ -84,8 +90,8 @@ export function Pricing() {
                       className={cn(
                         "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full",
                         tier.highlighted
-                          ? "bg-primary/20 text-primary"
-                          : "bg-surface text-secondary",
+                          ? "bg-primary/15 text-primary"
+                          : "bg-surface text-primary",
                       )}
                     >
                       <Check className="size-3 stroke-[2.5]" aria-hidden />

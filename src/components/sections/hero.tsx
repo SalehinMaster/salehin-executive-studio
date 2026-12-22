@@ -1,191 +1,164 @@
-"use client";
-
 import {
   ArrowRight,
-  Bot,
-  Sparkles,
-  TrendingUp,
-  Users,
-  Zap,
+  BadgeCheck,
+  BriefcaseBusiness,
+  FileCheck2,
+  PenLine,
+  ShieldCheck,
 } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
-import { GlassCard } from "@/components/ui/glass-card";
 import { Section } from "@/components/ui/section";
-import { cn } from "@/lib/utils";
 
-const trustStats = [
-  { icon: Users, label: "For owners, founders & executives" },
-  { icon: TrendingUp, label: "Done-for-you content system" },
-  { icon: Zap, label: "Founder-led · Human-reviewed" },
+const trustPoints = [
+  { icon: BriefcaseBusiness, label: "For owners, founders & executives" },
+  { icon: PenLine, label: "Approval-ready drafts in your voice" },
+  { icon: ShieldCheck, label: "Nothing publishes without your approval" },
 ] as const;
 
-const floatingCards = [
+const dossierRows = [
   {
-    title: "Step 01",
-    metric: "Voice note",
-    sub: "Share your idea briefly",
-    delay: 0,
-    className: "right-0 top-8 md:right-4 lg:right-8",
-    floatDelay: "0s",
+    label: "Profile positioning",
+    detail: "Headline and About, grounded in verified facts",
+    status: "Prepared",
   },
   {
-    title: "Step 02",
-    metric: "We create",
-    sub: "Posts, carousels & scripts",
-    delay: 0.15,
-    className: "left-0 top-32 md:left-4 lg:left-8",
-    floatDelay: "1.5s",
+    label: "Executive content",
+    detail: "Posts and carousels drafted from your brief",
+    status: "Human reviewed",
   },
   {
-    title: "Step 03",
-    metric: "You approve",
-    sub: "Nothing publishes without you",
-    delay: 0.3,
-    className: "right-4 bottom-4 md:right-12 md:bottom-8",
-    floatDelay: "3s",
+    label: "Final decision",
+    detail: "You review the exact wording before anything goes live",
+    status: "Your approval",
   },
 ] as const;
 
 export function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <Section
       id="hero"
-      className="relative overflow-hidden pt-16 pb-12 sm:pt-20 md:pt-32 md:pb-24"
+      className="relative overflow-hidden pt-14 pb-16 sm:pt-20 md:pt-24 md:pb-24"
     >
-      <div className="hero-mesh" aria-hidden>
-        <div
-          className="hero-mesh-blob left-1/2 top-0 size-[min(90vw,42rem)] -translate-x-1/2 bg-primary/30"
-          style={{ animationDelay: "0s" }}
-        />
-        <div
-          className="hero-mesh-blob right-[-10%] top-[20%] size-[min(70vw,28rem)] bg-secondary/20"
-          style={{ animationDelay: "-6s" }}
-        />
-        <div
-          className="hero-mesh-blob bottom-0 left-[-15%] size-[min(60vw,24rem)] bg-primary/15"
-          style={{ animationDelay: "-12s" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/40 to-background" />
-      </div>
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent"
+        aria-hidden
+      />
+      <div className="royal-aurora" aria-hidden />
 
-      <div className="relative">
-        <div className="relative mx-auto max-w-4xl text-center">
-          <FadeIn>
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1.5 backdrop-blur-sm sm:px-4">
-              <Sparkles className="size-3.5 shrink-0 text-secondary" aria-hidden />
-              <span className="text-eyebrow truncate text-muted">
-                Done-for-you personal branding for busy leaders
-              </span>
-            </div>
-
-            <h1 className="mt-6 text-display-hero font-display font-medium tracking-tight text-balance text-foreground sm:mt-8">
-              Your experience deserves{" "}
-              <span className="text-gradient-brand">to be visible.</span>
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-2xl text-body-fluid text-pretty text-muted sm:mt-6">
-              We help company owners, founders, CEOs and senior executives turn
-              their experience into a credible LinkedIn and Facebook presence—
-              without writing or managing content every day.
+      <div className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:gap-16">
+        <FadeIn>
+          <div className="flex items-center gap-4">
+            <span className="royal-line h-px w-10 bg-primary" aria-hidden />
+            <p className="text-eyebrow text-primary">
+              Executive personal branding
             </p>
+          </div>
 
-            <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-5">
-              <ButtonLink
-                href="/contact"
-                className="w-full sm:w-auto sm:min-w-[220px]"
-                analytics={{
-                  ctaLabel: "Request a Profile Audit",
-                  ctaLocation: "home-hero",
-                  destination: "/contact",
-                }}
-              >
-                Request a Profile Audit
-                <ArrowRight className="size-4 stroke-[1.5]" />
-              </ButtonLink>
-              <ButtonLink
-                href="/services"
-                variant="secondary"
-                className="group w-full sm:w-auto sm:min-w-[200px]"
-                analytics={{
-                  ctaLabel: "Explore Services",
-                  ctaLocation: "home-hero",
-                  destination: "/services",
-                }}
-              >
-                <Bot className="size-4 stroke-[1.5] transition-transform group-hover:scale-110" />
-                Explore Services
-              </ButtonLink>
-            </div>
-          </FadeIn>
+          <h1 className="mt-6 max-w-3xl text-display-hero font-display font-medium tracking-tight text-balance text-foreground sm:mt-8">
+            Your experience deserves{" "}
+            <span className="text-primary">to be visible.</span>
+          </h1>
 
-          <FadeIn delay={0.2}>
-            <ul className="mt-10 flex flex-col items-center justify-center gap-4 border-t border-border/60 pt-8 sm:mt-14 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-4 sm:pt-10">
-              {trustStats.map(({ icon: Icon, label }) => (
-                <li
-                  key={label}
-                  className="flex items-center gap-2.5 text-sm text-muted"
-                >
-                  <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface/80">
-                    <Icon className="size-3.5 text-secondary" aria-hidden />
-                  </span>
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </FadeIn>
-        </div>
+          <p className="mt-6 max-w-2xl text-body-fluid text-pretty text-muted">
+            We help company owners, founders, CEOs and senior executives turn
+            real experience into a credible LinkedIn and Facebook presence —
+            without adding daily writing to an already full schedule.
+          </p>
 
-        <div className="mt-12 grid gap-3 sm:grid-cols-3 md:hidden">
-          {floatingCards.map((card) => (
-            <GlassCard key={card.title} variant="strong" glow="soft" className="p-4">
-              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
-                {card.title}
-              </p>
-              <p className="mt-2 font-display text-2xl font-medium text-foreground">
-                {card.metric}
-              </p>
-              <p className="mt-1 text-xs text-subtle">{card.sub}</p>
-            </GlassCard>
-          ))}
-        </div>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-subtle sm:text-base">
+            A discreet, done-for-you studio process: you share the brief, we
+            prepare the work, and nothing is published until you approve it.
+          </p>
 
-        <div
-          className="pointer-events-none relative mx-auto mt-16 hidden h-64 max-w-5xl md:block lg:h-72"
-          aria-hidden
-        >
-          {floatingCards.map((card) => (
-            <motion.div
-              key={card.title}
-              className={cn("absolute w-44 lg:w-52", card.className)}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.8,
-                delay: prefersReducedMotion ? 0 : 0.5 + card.delay,
-                ease: [0.22, 1, 0.36, 1],
+          <div className="mt-9 flex w-full flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <ButtonLink
+              href="/contact"
+              className="w-full sm:w-auto sm:min-w-[220px]"
+              analytics={{
+                ctaLabel: "Request a Profile Audit",
+                ctaLocation: "home-hero",
+                destination: "/contact",
               }}
             >
-              <GlassCard
-                variant="strong"
-                glow="soft"
-                className="float-card p-4"
-                style={{ animationDelay: card.floatDelay }}
-              >
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
-                  {card.title}
-                </p>
-                <p className="mt-2 font-display text-3xl font-medium text-foreground">
-                  {card.metric}
-                </p>
-                <p className="mt-1 text-xs text-subtle">{card.sub}</p>
-              </GlassCard>
-            </motion.div>
-          ))}
-        </div>
+              Request a Profile Audit
+              <ArrowRight className="size-4 stroke-[1.5]" />
+            </ButtonLink>
+            <ButtonLink
+              href="/pricing"
+              variant="secondary"
+              className="w-full sm:w-auto sm:min-w-[200px]"
+              analytics={{
+                ctaLabel: "View Starter Pricing",
+                ctaLocation: "home-hero",
+                destination: "/pricing",
+              }}
+            >
+              Starter from US$99
+            </ButtonLink>
+          </div>
+
+          <ul className="mt-10 grid gap-4 border-t border-border pt-7 sm:grid-cols-3">
+            {trustPoints.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-start gap-3 text-sm leading-relaxed text-muted">
+                <Icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+        </FadeIn>
+
+        <FadeIn delay={0.15}>
+          <aside
+            aria-label="Approval-first workflow"
+            className="royal-dossier relative overflow-hidden rounded-2xl border border-border-strong bg-surface/80 shadow-lg"
+          >
+            <div className="border-b border-border px-6 py-5 sm:px-8">
+              <div className="flex items-start justify-between gap-6">
+                <div>
+                  <p className="text-eyebrow text-primary">The studio dossier</p>
+                  <h2 className="mt-3 font-display text-3xl font-medium tracking-tight text-foreground">
+                    Prepared for your review
+                  </h2>
+                </div>
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
+                  <FileCheck2 className="size-5 stroke-[1.5]" aria-hidden />
+                </span>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                One clear pack of profile and content work — organised,
+                factual and ready for a decision.
+              </p>
+            </div>
+
+            <ol className="divide-y divide-border">
+              {dossierRows.map((row, index) => (
+                <li key={row.label} className="royal-row grid gap-3 px-6 py-5 sm:grid-cols-[2rem_1fr_auto] sm:items-start sm:px-8">
+                  <span className="font-display text-xl text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>
+                    <span className="block font-medium text-foreground">{row.label}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted">
+                      {row.detail}
+                    </span>
+                  </span>
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-background/50 px-3 py-1 text-[11px] font-medium tracking-wide text-secondary uppercase">
+                    <BadgeCheck className="size-3.5 text-primary" aria-hidden />
+                    {row.status}
+                  </span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="border-t border-border bg-background/40 px-6 py-5 sm:px-8">
+              <p className="text-sm leading-relaxed text-muted">
+                <span className="font-medium text-foreground">Approval first.</span>{" "}
+                Your name, facts and opinions stay yours.
+              </p>
+            </div>
+          </aside>
+        </FadeIn>
       </div>
     </Section>
   );

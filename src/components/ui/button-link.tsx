@@ -42,7 +42,7 @@ export function ButtonLink({
       className={cn(
         "focus-ring touch-target inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 text-label transition-all",
         variant === "primary" &&
-          "bg-primary text-foreground shadow-glow-primary hover:bg-primary-hover hover:shadow-[var(--shadow-glow-primary),0_0_60px_rgba(124,58,237,0.4)]",
+          "bg-primary text-[#171207] shadow-sm hover:bg-primary-hover",
         variant === "secondary" &&
           "glass-card border-border-strong text-foreground hover:border-primary/40 hover:shadow-glow-soft",
         variant === "ghost" &&

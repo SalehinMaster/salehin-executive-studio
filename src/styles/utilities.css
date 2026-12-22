@@ -1,6 +1,6 @@
 /**
  * Salehin Executive Studio — premium utilities
- * Glassmorphism · SaaS surfaces · gradient glow
+ * Restrained editorial surfaces · fine borders · quiet depth
  */
 
 /* ─── Glass cards ─── */
@@ -197,8 +197,7 @@
       border-color: var(--glass-border-hover);
       box-shadow:
         var(--shadow-glass),
-        0 0 32px rgba(124, 58, 237, 0.2),
-        0 0 48px rgba(6, 182, 212, 0.08);
+        0 18px 44px rgba(0, 0, 0, 0.3);
     }
   }
 }
@@ -288,7 +287,60 @@
 /* ─── Focus ring (a11y) ─── */
 @utility focus-ring {
   &:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--palette-primary) 60%, transparent);
+    outline: 2px solid var(--palette-primary);
     outline-offset: 2px;
   }
+}
+
+
+/* Royal live motion — slow, restrained, executive */
+@utility royal-aurora {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 34rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 52% at 18% 18%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 68%),
+    radial-gradient(ellipse 36% 44% at 82% 8%, color-mix(in srgb, var(--secondary) 12%, transparent), transparent 70%);
+  filter: blur(18px);
+  animation: royal-aurora-drift 14s ease-in-out infinite alternate;
+}
+@keyframes royal-aurora-drift {
+  from { transform: translate3d(-2%,0,0) scale(1); opacity:.72; }
+  to { transform: translate3d(2%,2%,0) scale(1.06); opacity:1; }
+}
+@utility royal-dossier {
+  animation: royal-dossier-float 7s ease-in-out infinite;
+  &::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--primary) 10%, transparent) 48%, transparent 66%);
+  transform:translateX(-120%);
+  animation: royal-sheen 7s ease-in-out infinite;
+  }
+}
+@keyframes royal-dossier-float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-6px); }
+}
+@keyframes royal-sheen {
+  0%,55% { transform:translateX(-120%); }
+  82%,100% { transform:translateX(120%); }
+}
+@utility royal-row {
+  transition: background-color 350ms var(--ease-out-expo), transform 350ms var(--ease-out-expo);
+  &:hover {
+    background: color-mix(in srgb, var(--primary) 5%, transparent);
+    transform: translateX(4px);
+  }
+}
+@utility royal-line {
+  transform-origin:left;
+  animation: royal-line-pulse 4.5s ease-in-out infinite;
+}
+@keyframes royal-line-pulse {
+  0%,100% { transform:scaleX(.72); opacity:.65; }
+  50% { transform:scaleX(1); opacity:1; }
 }

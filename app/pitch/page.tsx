@@ -12,7 +12,7 @@ const points = [
   ["Who it is for", "Company owners, founders, chairmen, CEOs, businessmen, general managers, executive managers and senior managers who have experience but no time."],
   ["What we do", "Profile audit and positioning, headline and About rewrite, approval-ready post drafts, simple content planning and optional visual support."],
   ["How it works", "You share a short brief or voice note. We prepare drafts with human review. Nothing is published without your approval."],
-  ["Where we start", "Executive Profile Starter in 7–10 days, from ৳7,500 locally / US$99 internationally depending on scope."],
+  ["Where we start", "Executive Profile Starter in 7–10 days, from US$99 internationally (Bangladesh: BDT 7,500) depending on scope."],
 ] as const;
 
 export default function PitchPage() {

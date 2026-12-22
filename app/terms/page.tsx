@@ -14,7 +14,7 @@ export default function TermsPage() {
       intro="The basic terms for enquiries, starter projects and ongoing content support."
       sections={[
         ["Service", "Salehin Executive Studio provides done-for-you personal branding support for busy leaders, such as profile audits, positioning, approval-ready content drafts, planning and visual support. The exact scope is agreed in writing before work starts."],
-        ["Starting prices", "The Executive Profile Starter starts at ৳7,500 locally / US$99 internationally. A fuller sprint is ৳12,000 / US$199. Final quotes depend on scope, volume, revision needs and urgency. Prices may change for future work as the studio grows."],
+        ["Starting prices", "The Executive Profile Starter starts at US$99 internationally (Bangladesh: BDT 7,500). A fuller sprint is US$199 (Bangladesh: BDT 12,000). Final quotes depend on scope, volume, revision needs and urgency. Prices may change for future work as the studio grows."],
         ["Client responsibilities", "You must provide accurate facts, mark confidential information, review drafts and approve final wording. Never share your password. Publishing remains your decision unless role-based access and written approval are agreed."],
         ["Approval and accuracy", "We will not knowingly invent your story, achievements, opinions or statistics. AI may assist drafting, but human review and your approval are required before publishing."],
         ["Payment", "Payment terms are agreed before work starts and may require full or partial advance payment. Work may pause if payment or required client input is delayed."],

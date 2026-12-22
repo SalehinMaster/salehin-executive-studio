@@ -80,12 +80,12 @@ export function HomeSections() {
       <Hero />
       <ProblemSolution />
       <Services />
-      <AiDemo />
-      <LeadMagnet />
-      <FeaturesGrid />
       <Portfolio />
       <Pricing />
       <FAQ />
+      <FeaturesGrid />
+      <AiDemo />
+      <LeadMagnet />
       <NewsletterSection />
       <CTA />
     </>

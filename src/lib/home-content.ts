@@ -94,8 +94,9 @@ export const pricingTiers = [
     id: "starter",
     name: "Executive Profile Starter",
     description: "A small first step for busy owners, founders and executives. Final quote depends on scope.",
-    price: "৳7,500",
-    period: "starting · US$99 intl.",
+    price: "US$99",
+    period: "starting",
+    localPrice: "Bangladesh: BDT 7,500",
     features: [
       "7–10 day starter",
       "LinkedIn or Facebook profile audit",
@@ -113,8 +114,9 @@ export const pricingTiers = [
     id: "sprint",
     name: "Executive Brand Starter Sprint",
     description: "A fuller 14-day sprint when you want more content and a visual.",
-    price: "৳12,000",
-    period: "· US$199 intl.",
+    price: "US$199",
+    period: "",
+    localPrice: "Bangladesh: BDT 12,000",
     features: [
       "Profile audit + positioning rewrite",
       "One-page voice guide",
@@ -132,6 +134,7 @@ export const pricingTiers = [
     description: "Discussed after a successful starter, based on volume and delivery load.",
     price: "Custom",
     period: "",
+    localPrice: "",
     features: [
       "Content planning",
       "Approval-ready post drafts",
@@ -146,7 +149,7 @@ export const pricingTiers = [
 ] as const;
 
 export const faqs = [
-  { id: "pricing", category: "Pricing", question: "How much does it cost to start?", answer: "The Executive Profile Starter starts at ৳7,500 for local clients and US$99 for international clients. The final quote depends on the actual scope. A fuller 14-day sprint is ৳12,000 / US$199." },
+  { id: "pricing", category: "Pricing", question: "How much does it cost to start?", answer: "The Executive Profile Starter starts at US$99 internationally (Bangladesh: BDT 7,500). The final quote depends on the actual scope. A fuller 14-day sprint is US$199 (Bangladesh: BDT 12,000)." },
   { id: "included", category: "Pricing", question: "What is included in the starter?", answer: "A profile audit, headline options, About rewrite, short positioning note, two post drafts, a seven-day content idea list and one consolidated revision round over 7–10 days." },
   { id: "timeline", category: "Delivery", question: "How long does the starter take?", answer: "Usually 7–10 days after payment and your input are received. If feedback takes longer, the delivery date moves accordingly." },
   { id: "input", category: "Delivery", question: "What do you need from me?", answer: "A short questionnaire, a brief or voice note, your profile link, verified facts about your role and company, and your feedback on drafts. We never ask for your password." },
@@ -159,9 +162,9 @@ export const faqs = [
 ] as const;
 
 export const leadMagnetResources = [
-  { id: "linkedin-hooks-pdf", title: "100 LinkedIn Hooks PDF", subtitle: "Opening-line ideas for common post formats", format: "PDF", accent: "from-primary/80 via-primary/50 to-secondary/40", highlights: ["Hook formulas", "Topic variants", "Closing-line pairings"] },
-  { id: "linkedin-profile-checklist", title: "LinkedIn Profile Checklist", subtitle: "Review the sections visitors read first", format: "Checklist", accent: "from-secondary/70 via-cyan-500/40 to-primary/30", highlights: ["Headline review", "Proof blocks", "Keyword clarity"] },
-  { id: "personal-branding-guide", title: "Personal Branding Guide", subtitle: "Positioning, narrative and content pillars in plain language", format: "Guide", accent: "from-violet-600/70 via-primary/50 to-fuchsia-500/30", highlights: ["Positioning map", "Voice framework", "Content plan"] },
+  { id: "linkedin-hooks-pdf", title: "100 LinkedIn Hooks PDF", subtitle: "Opening-line ideas for common post formats", format: "PDF", accent: "from-primary/35 via-primary/15 to-secondary/20", highlights: ["Hook formulas", "Topic variants", "Closing-line pairings"] },
+  { id: "linkedin-profile-checklist", title: "LinkedIn Profile Checklist", subtitle: "Review the sections visitors read first", format: "Checklist", accent: "from-secondary/30 via-primary/15 to-surface", highlights: ["Headline review", "Proof blocks", "Keyword clarity"] },
+  { id: "personal-branding-guide", title: "Personal Branding Guide", subtitle: "Positioning, narrative and content pillars in plain language", format: "Guide", accent: "from-primary/30 via-secondary/15 to-surface", highlights: ["Positioning map", "Voice framework", "Content plan"] },
 ] as const;
 
 export const footerBrandStatement =

@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Pricing",
   description:
-    "Executive Profile Starter from ৳7,500 / US$99, with a fuller sprint and monthly support after a successful start.",
+    "Executive Profile Starter from US$99 (Bangladesh: BDT 7,500), with a fuller sprint and monthly support after a successful start.",
   path: "/pricing",
 });
 
