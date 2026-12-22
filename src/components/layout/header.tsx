@@ -69,21 +69,21 @@ export function Header({ pathname }: HeaderProps) {
         scrolled && "glass-nav-scrolled",
       )}
     >
-      <div className="mx-auto flex h-[var(--header-height)] max-w-[88rem] items-center justify-between gap-4 px-container-x md:px-container-x-md">
+      <div className="mx-auto flex h-[var(--header-height)] max-w-[88rem] items-center justify-between gap-6 px-container-x md:px-container-x-md">
         <Link
           href="/"
           aria-label="Salehin Executive Studio home"
           className="focus-ring flex shrink-0 items-center gap-2.5 leading-none transition-opacity hover:opacity-90"
         >
-          <img src="/logo-mark.svg" alt="" className="h-9 w-9 shrink-0 rounded-full object-cover sm:h-10 sm:w-10" />
-          <span className="block w-[8.9rem]"><span className="block font-display text-xl font-semibold tracking-[0.16em] text-foreground uppercase sm:text-xl">SALEHIN</span>
-          <span className="mt-1 block text-[8px] font-semibold tracking-[0.19em] text-secondary uppercase sm:text-[9px]">
+          <img src="/logo-mark.svg" alt="" className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" />
+          <span className="block w-[7.65rem] shrink-0"><span className="block whitespace-nowrap font-display text-xl font-semibold leading-none tracking-[0.075em] text-foreground uppercase">SALEHIN</span>
+          <span className="mt-1.5 block whitespace-nowrap text-[8.5px] font-semibold leading-none tracking-[0.285em] text-secondary uppercase">
             Executive Studio
           </span></span>
         </Link>
 
         <nav
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden shrink-0 items-center gap-5 xl:gap-7 lg:flex"
           aria-label="Main navigation"
         >
           {routes.map(({ href, label }) => {
