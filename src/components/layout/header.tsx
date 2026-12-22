@@ -75,11 +75,7 @@ export function Header({ pathname }: HeaderProps) {
           aria-label="Salehin Executive Studio home"
           className="focus-ring flex shrink-0 items-center gap-2.5 leading-none transition-opacity hover:opacity-90"
         >
-          <img src="/logo-mark.svg" alt="" className="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" />
-          <span className="block w-[7.65rem] shrink-0"><span className="block whitespace-nowrap font-display text-xl font-semibold leading-none tracking-[0.075em] text-foreground uppercase">SALEHIN</span>
-          <span className="mt-1.5 block whitespace-nowrap text-[8.5px] font-semibold leading-none tracking-[0.285em] text-secondary uppercase">
-            Executive Studio
-          </span></span>
+          <img src="/logo-full.svg" alt="Salehin Executive Studio" className="h-11 w-auto object-contain" />
         </Link>
 
         <nav
