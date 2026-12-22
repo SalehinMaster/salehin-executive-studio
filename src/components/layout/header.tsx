@@ -73,14 +73,13 @@ export function Header({ pathname }: HeaderProps) {
         <Link
           href="/"
           aria-label="Salehin Executive Studio home"
-          className="focus-ring shrink-0 leading-none transition-opacity hover:opacity-90"
+          className="focus-ring flex shrink-0 items-center gap-2.5 leading-none transition-opacity hover:opacity-90"
         >
-          <span className="block font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl">
-            Salehin
-          </span>
+          <img src="/logo-mark.svg" alt="" className="h-9 w-9 shrink-0 rounded-full object-cover sm:h-10 sm:w-10" />
+          <span><span className="block font-display text-lg font-semibold tracking-[0.08em] text-foreground uppercase sm:text-xl">SALEHIN</span>
           <span className="mt-1 block text-[9px] font-semibold tracking-[0.24em] text-secondary uppercase sm:text-[10px]">
             Executive Studio
-          </span>
+          </span></span>
         </Link>
 
         <nav
