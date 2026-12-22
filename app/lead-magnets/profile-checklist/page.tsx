@@ -82,7 +82,7 @@ export default function ProfileChecklistLanding() {
       items: [
         "Laser-focused value proposition",
         "Target audience named & niche clear",
-        "Includes authority keywords ('Forbes', 'Advisor', '7-figure', etc.)",
+        "Uses only verified role, company and credibility keywords",
       ],
       icon: (
         <svg className="w-7 h-7 text-fuchsia-300" fill="none" viewBox="0 0 24 24" strokeWidth={2.2} stroke="currentColor">

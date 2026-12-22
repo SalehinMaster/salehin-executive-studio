@@ -38,8 +38,8 @@ export function FeaturesGrid() {
       <FadeIn>
         <SectionHeading
           eyebrow="Mini-tools"
-          title="Specialized generators inside your branding OS"
-          description="Six precision tools — each tuned for a single high-leverage job in your content workflow."
+          title="Simple drafting helpers"
+          description="Optional helpers for signed-in users. Final content still needs human review and your approval."
           align="center"
           className="mx-auto"
         />

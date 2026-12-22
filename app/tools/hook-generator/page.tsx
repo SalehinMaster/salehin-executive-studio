@@ -208,7 +208,7 @@ export default function HookGeneratorPage() {
       {/* Footer */}
       <footer className="w-full max-w-2xl mt-auto mb-3 flex justify-center items-center opacity-90">
         <span className="text-xs text-neutral-500 text-center mx-auto py-6">
-          © 2026 Executive Studio. Elevating LinkedIn creators with AI-powered advantage.
+          Salehin Executive Studio — approval-ready content support.
         </span>
       </footer>
 

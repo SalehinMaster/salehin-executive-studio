@@ -3,6 +3,7 @@ import { isOpenRouterModelKey } from "@/lib/ai/models";
 import { generateLinkedInPostWithOpenRouter, isOpenRouterConfigured } from "@/lib/ai/openrouter";
 import { persistGeneration } from "@/lib/ai/persist-generation";
 import { getSessionUser } from "@/lib/auth/session";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 import type { AiGenerateError, AiGenerateRequest, AiGenerateResponse } from "@/types/ai-generate";
 import {
   generateLinkedInPostWithAi,
@@ -21,12 +22,17 @@ export async function POST(request: Request) {
     );
   }
 
+  const rateLimit = checkRateLimit(`ai-generate:${user.id}`, 10, 60 * 60 * 1000);
+  if (!rateLimit.allowed) {
+    return NextResponse.json<AiGenerateError>(
+      { error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
+
   if (!isOpenRouterConfigured() && !isAiConfigured()) {
     return NextResponse.json<AiGenerateError>(
-      {
-        error:
-          "AI generation is not configured. Add OPENROUTER_API_KEY (recommended) or OPENAI_API_KEY / GEMINI_API_KEY.",
-      },
+      { error: "AI generation is temporarily unavailable." },
       { status: 503 },
     );
   }

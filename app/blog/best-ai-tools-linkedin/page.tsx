@@ -9,7 +9,7 @@ import { GlassCard } from '../../../src/components/ui/glass-card';
 // Tool data structure for feature grid and pros/cons
 const aiTools = [
   {
-    name: "CopyPilot AI",
+    name: "Drafting assistant (example)",
     logo: "https://res.cloudinary.com/di7nxx8ig/image/upload/v1717516274/copypilot-logo.png", // Replace w/ real logo if available
     highlights: [
       "Real-time post optimization",
@@ -68,7 +68,7 @@ const aiTools = [
     ],
     accent: "from-emerald-500/40 via-blue-400/30 to-cyan-500/20",
     pros: [
-      "Pinpoints optimal post times using live LinkedIn data, boosting reach 2.4x (2026 algorithm).",
+      "Helps compare posting times and organise drafts; results vary and should be checked against your own audience.",
       "Manages all comments and DMs from one dashboard—AI triage for lead conversion.",
       "Tracks shadow-banning risk and flags sensitive topics for editing before posting.",
       "Clickable analytics overlays let you refine in real time."
@@ -407,7 +407,7 @@ export default function BestAiToolsLinkedinPage() {
           <ol className="list-decimal space-y-4 pl-7 text-cyan-100/90 text-base mb-3">
             <li>
               <span className="font-semibold text-cyan-300">Personalized Post Engine: </span>
-              Use <span className="text-neutral-100 font-bold">CopyPilot AI</span> to draft hooks and bodies from trending news in your niche. Fine-tune tone and predictions for viral resonance.
+              Use <span className="text-neutral-100 font-bold">Drafting assistant (example)</span> to draft hooks and bodies from trending news in your niche. Fine-tune tone and predictions for viral resonance.
             </li>
             <li>
               <span className="font-semibold text-pink-300">Visual Amplification: </span>

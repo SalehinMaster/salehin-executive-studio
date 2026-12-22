@@ -23,8 +23,8 @@ export function Pricing() {
       <FadeIn>
         <SectionHeading
           eyebrow="Pricing"
-          title="Invest in authority that compounds — not posts that expire."
-          description="Three tiers built for where you are. Every plan includes strategy, AI infrastructure, and measurable outcomes."
+          title="Start small. Review real work first."
+          description="Client reach comes first: a clear starter, a fuller sprint if useful, and monthly support only after a successful start."
           align="center"
           className="mx-auto"
         />
@@ -109,8 +109,7 @@ export function Pricing() {
 
       <FadeIn delay={0.3} className="mt-10 flex flex-col items-center gap-6 md:mt-14">
         <p className="text-center text-sm text-muted">
-          All plans include a 30-day satisfaction guarantee.{" "}
-          <span className="text-foreground">No long-term lock-in.</span>
+          No follower, lead or income guarantee. Scope, revision and payment terms are agreed in writing before work starts.
         </p>
         <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8">
           <TextLink href="/pricing">
@@ -122,7 +121,7 @@ export function Pricing() {
             <ArrowRight className="size-4 stroke-[1.5]" />
           </TextLink>
           <TextLink href="/contact#scheduling" className="text-primary">
-            Book strategy call
+            Request a profile audit
             <ArrowRight className="size-4 stroke-[1.5]" />
           </TextLink>
         </div>

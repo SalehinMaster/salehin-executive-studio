@@ -14,7 +14,7 @@ export default function ClientIntakePage() {
   return (
     <PageShell
       title="Executive onboarding"
-      description="A confidential, white-glove intake for leaders ready to install an authority operating system. Four steps — under five minutes."
+      description="A short intake for leaders who want a profile audit and clear starting scope."
     >
       <FunnelTracker step="client" />
       <ClientIntakeWizard />

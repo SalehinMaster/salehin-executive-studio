@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Services",
   description:
-    "LinkedIn ghostwriting, personal branding strategy, AI content systems, carousel design, and social media authority building.",
+    "Executive profile positioning, content drafting, carousel support and company Page support.",
   path: "/services",
 });
 
@@ -14,7 +14,7 @@ export default function ServicesPage() {
       pathname="/services"
       ctaLocation="services"
       title="Services"
-      description="Five integrated capabilities — LinkedIn Ghostwriting, Personal Branding Strategy, AI Content Systems, Carousel Design, and Social Media Authority Building — unified under one operating system for growth and trust."
+      description="Start with an Executive Profile Starter, then choose a fuller sprint or monthly support only if the first delivery is useful."
     />
   );
 }

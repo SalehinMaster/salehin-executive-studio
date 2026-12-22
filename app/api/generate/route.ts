@@ -3,6 +3,8 @@ import {
   generateLinkedInPostWithAi,
   isAiConfigured,
 } from "@/lib/ai/generate-linkedin-post";
+import { getSessionUser } from "@/lib/auth/session";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 import type {
   GeneratePostError,
   GeneratePostRequest,
@@ -12,12 +14,26 @@ import type {
 const MAX_TOPIC_LENGTH = 280;
 
 export async function POST(request: Request) {
+  const { user } = await getSessionUser();
+
+  if (!user) {
+    return NextResponse.json<GeneratePostError>(
+      { error: "Sign in to generate content." },
+      { status: 401 },
+    );
+  }
+
+  const rateLimit = checkRateLimit(`ai-generate:${user.id}`, 10, 60 * 60 * 1000);
+  if (!rateLimit.allowed) {
+    return NextResponse.json<GeneratePostError>(
+      { error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
+
   if (!isAiConfigured()) {
     return NextResponse.json<GeneratePostError>(
-      {
-        error:
-          "AI generation is not configured. Add OPENAI_API_KEY or GEMINI_API_KEY to your environment.",
-      },
+      { error: "AI generation is temporarily unavailable." },
       { status: 503 },
     );
   }

@@ -8,9 +8,9 @@ export const PROPOSAL_TEMPLATES: readonly ProposalTemplate[] = [
   {
     id: "executive_partnership",
     name: "Executive Partnership",
-    subtitle: "Full-stack authority OS",
+    subtitle: "Profile + content support",
     description:
-      "White-glove engagement for C-suite leaders — strategy, ghostwriting, AI systems, and carousel creative under one partnership.",
+      "Profile positioning, approval-ready content and visual support for busy leaders.",
     recommendedServices: [
       "linkedin_ghostwriting",
       "personal_branding",
@@ -22,20 +22,20 @@ export const PROPOSAL_TEMPLATES: readonly ProposalTemplate[] = [
   },
   {
     id: "authority_sprint",
-    name: "Authority Sprint",
-    subtitle: "90-day positioning launch",
+    name: "Starter Sprint",
+    subtitle: "14-day starter sprint",
     description:
-      "Focused repositioning and publishing cadence to establish category leadership fast — ideal before fundraise, launch, or keynote season.",
+      "A fuller starter with profile positioning, four drafts, one visual and a content calendar.",
     recommendedServices: ["personal_branding", "linkedin_ghostwriting", "carousel_design"],
     defaultCadence: "project",
     accent: "secondary",
   },
   {
     id: "content_os_launch",
-    name: "Content OS Launch",
-    subtitle: "AI infrastructure + scale",
+    name: "Content Support",
+    subtitle: "Approval-ready drafting",
     description:
-      "Install voice-calibrated AI pipelines and publishing operations so your team ships executive-grade content without calendar drag.",
+      "Human-reviewed drafts from your brief or voice note, approved by you before publishing.",
     recommendedServices: ["ai_content_systems", "linkedin_ghostwriting"],
     defaultCadence: "monthly",
     accent: "primary",
@@ -47,13 +47,13 @@ export const PROPOSAL_SERVICE_BLOCKS: readonly ProposalServiceBlock[] = [
   {
     id: "linkedin_ghostwriting",
     title: "LinkedIn Ghostwriting",
-    tagline: "Turn feed presence into qualified pipeline",
+    tagline: "Approval-ready posts in your voice",
     icon: "pen",
     tiers: [
       {
         id: "ghost_starter",
         name: "Cadence",
-        price: "$2,500",
+        price: "Custom",
         period: "/mo",
         description: "Consistent authority publishing in your voice.",
         deliverables: [
@@ -66,7 +66,7 @@ export const PROPOSAL_SERVICE_BLOCKS: readonly ProposalServiceBlock[] = [
       {
         id: "ghost_pro",
         name: "Pipeline",
-        price: "$4,200",
+        price: "Custom",
         period: "/mo",
         description: "Higher volume with engagement-aware scripting.",
         deliverables: [
@@ -95,13 +95,13 @@ export const PROPOSAL_SERVICE_BLOCKS: readonly ProposalServiceBlock[] = [
   {
     id: "personal_branding",
     title: "Personal Branding",
-    tagline: "Own your category before buyers compare options",
+    tagline: "Clear positioning from verified facts",
     icon: "target",
     tiers: [
       {
         id: "brand_foundation",
         name: "Foundation",
-        price: "$3,800",
+        price: "Custom",
         period: "project",
         description: "Positioning, narrative, and profile transformation.",
         deliverables: [
@@ -114,7 +114,7 @@ export const PROPOSAL_SERVICE_BLOCKS: readonly ProposalServiceBlock[] = [
       {
         id: "brand_growth",
         name: "Growth",
-        price: "$2,800",
+        price: "Custom",
         period: "/mo",
         description: "Ongoing brand stewardship and market signals.",
         deliverables: [
@@ -142,14 +142,14 @@ export const PROPOSAL_SERVICE_BLOCKS: readonly ProposalServiceBlock[] = [
   },
   {
     id: "ai_content_systems",
-    title: "AI Content Systems",
-    tagline: "Ship authority-grade content without calendar drag",
+    title: "Content Support",
+    tagline: "Consistent drafts without extra writing time",
     icon: "bot",
     tiers: [
       {
         id: "ai_build",
         name: "Build",
-        price: "$6,500",
+        price: "Custom",
         period: "project",
         description: "Voice-trained AI pipeline installation.",
         deliverables: [
@@ -163,7 +163,7 @@ export const PROPOSAL_SERVICE_BLOCKS: readonly ProposalServiceBlock[] = [
       {
         id: "ai_operate",
         name: "Operate",
-        price: "$1,800",
+        price: "Custom",
         period: "/mo",
         description: "Managed optimization and model refinement.",
         deliverables: [
@@ -191,13 +191,13 @@ export const PROPOSAL_SERVICE_BLOCKS: readonly ProposalServiceBlock[] = [
   {
     id: "carousel_design",
     title: "Carousel Design",
-    tagline: "Stop the scroll. Hold attention. Drive action.",
+    tagline: "Clean visuals that support your message",
     icon: "layout",
     tiers: [
       {
         id: "carousel_essentials",
         name: "Essentials",
-        price: "$1,200",
+        price: "Custom",
         period: "/mo",
         description: "Premium slide narratives on a reliable cadence.",
         deliverables: [
@@ -210,7 +210,7 @@ export const PROPOSAL_SERVICE_BLOCKS: readonly ProposalServiceBlock[] = [
       {
         id: "carousel_scale",
         name: "Scale",
-        price: "$2,400",
+        price: "Custom",
         period: "/mo",
         description: "High-volume carousel engine for campaigns.",
         deliverables: [

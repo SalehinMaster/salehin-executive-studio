@@ -41,30 +41,6 @@ const Portfolio = dynamic(
   { loading: () => <SectionPlaceholder /> },
 );
 
-const SocialProof = dynamic(
-  () =>
-    import("@/components/sections/social-proof").then(
-      (mod) => mod.SocialProof,
-    ),
-  { loading: () => <SectionPlaceholder /> },
-);
-
-const CaseStudies = dynamic(
-  () =>
-    import("@/components/sections/case-studies").then(
-      (mod) => mod.CaseStudies,
-    ),
-  { loading: () => <SectionPlaceholder /> },
-);
-
-const Testimonials = dynamic(
-  () =>
-    import("@/components/sections/testimonials").then(
-      (mod) => mod.Testimonials,
-    ),
-  { loading: () => <SectionPlaceholder /> },
-);
-
 const FAQ = dynamic(
   () => import("@/components/sections/faq").then((mod) => mod.FAQ),
   { loading: () => <SectionPlaceholder /> },
@@ -108,9 +84,6 @@ export function HomeSections() {
       <LeadMagnet />
       <FeaturesGrid />
       <Portfolio />
-      <SocialProof />
-      <CaseStudies />
-      <Testimonials />
       <Pricing />
       <FAQ />
       <NewsletterSection />

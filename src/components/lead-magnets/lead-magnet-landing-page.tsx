@@ -33,7 +33,7 @@ export function LeadMagnetLandingPage({
           </ul>
           <div className="mt-8 rounded-xl border border-border/70 bg-surface/40 p-4">
             <p className="text-sm text-muted">
-              Prefer guided implementation? <TextLink href="/contact#scheduling">Book a strategy call</TextLink>.
+              Prefer guided implementation? <TextLink href="/contact#scheduling">Request a profile audit</TextLink>.
             </p>
           </div>
         </GlassCard>

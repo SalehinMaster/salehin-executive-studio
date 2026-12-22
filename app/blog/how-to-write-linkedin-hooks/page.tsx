@@ -38,7 +38,7 @@ const hookPatterns = [
   {
     label: "Statistic/Insight",
     description:
-      "Using surprising numbers or research up front. ('92% of leaders forget this about LinkedIn…')",
+      "Using a specific, verified detail up front instead of a vague claim.",
     template: "{impressive stat} of {group} ignore this {problem}—are you missing out?",
   },
   {

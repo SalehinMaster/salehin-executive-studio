@@ -10,6 +10,7 @@ import {
   generateLinkedInPostTool,
 } from "@/lib/ai/tools/generate";
 import { getSessionUser } from "@/lib/auth/session";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 import {
   buildAccessContext,
   canAccessTool,
@@ -62,9 +63,17 @@ export async function POST(request: Request) {
     );
   }
 
+  const rateLimit = checkRateLimit(`ai-tools:${user.id}`, 10, 10 * 60 * 1000);
+  if (!rateLimit.allowed) {
+    return NextResponse.json<AiToolsGenerateError>(
+      { error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
+
   if (!isOpenRouterConfigured()) {
     return NextResponse.json<AiToolsGenerateError>(
-      { error: "AI generation is not configured. Add OPENROUTER_API_KEY to your environment." },
+      { error: "AI generation is temporarily unavailable." },
       { status: 503 },
     );
   }

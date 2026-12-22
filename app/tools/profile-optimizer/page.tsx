@@ -327,7 +327,7 @@ export default function Page() {
       {/* --- Minimal Footer --- */}
       <footer className="w-full max-w-2xl mt-auto mb-3 flex justify-center items-center opacity-90 absolute left-1/2 -translate-x-1/2 bottom-0">
         <span className="text-xs text-neutral-500 text-center mx-auto py-6">
-          © 2026 Executive Studio. Elevating LinkedIn leaders with AI-powered authority.
+          Salehin Executive Studio — approval-ready content support.
         </span>
       </footer>
 

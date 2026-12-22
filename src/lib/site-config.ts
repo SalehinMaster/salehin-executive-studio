@@ -5,27 +5,24 @@ export const siteConfig = {
   name: "Salehin Executive Studio",
   shortName: "Salehin",
   legalName: "Salehin Executive Studio",
-  tagline: "AI-Powered Personal Branding OS",
+  tagline: "Done-for-you personal branding for busy leaders",
   description:
-    "Premium personal branding infrastructure for founders, CEOs, and leaders — LinkedIn ghostwriting, strategy, AI content systems, and authority building.",
+    "Done-for-you personal branding and content systems for company owners, founders, CEOs and senior executives who have experience to share but no time to manage content.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "https://salehin.studio",
+    "https://salehin-executive-studio.vercel.app",
   locale: "en_US",
   language: "en",
   founder: "Salehin",
-  contactEmail: "hello@salehin.studio",
-  twitterHandle: "@salehinstudio",
-  sameAs: [
-    "https://linkedin.com",
-    "https://x.com",
-    "https://instagram.com",
-  ] as const,
+  contactEmail: "salehinss71@gmail.com",
+  // Only social profiles confirmed by Salehin are listed.
+  twitterHandle: "",
+  sameAs: ["https://www.linkedin.com/in/shahriar-salehin7/"] as const,
   keywords: [
     "personal branding",
     "LinkedIn ghostwriting",
     "executive branding",
-    "AI content systems",
+    "executive content support",
     "founder marketing",
     "authority building",
     "CEO personal brand",

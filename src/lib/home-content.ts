@@ -1,494 +1,197 @@
 export const problemSolutionPairs = [
   {
-    problem: {
-      title: "Inconsistent content",
-      description:
-        "Sporadic posts that never compound. Your audience forgets you between bursts of activity.",
-    },
-    solution: {
-      title: "AI-powered content systems",
-      description:
-        "Always-on pipelines that publish in your voice — calibrated, on-brand, and on schedule.",
-    },
+    problem: { title: "No time to write", description: "You have experience worth sharing, but daily business leaves no time to plan and write content." },
+    solution: { title: "Done-for-you drafting", description: "Share a short brief or voice note. We prepare approval-ready drafts in your voice." },
   },
   {
-    problem: {
-      title: "Low visibility",
-      description:
-        "Great work stays invisible. Competitors with weaker expertise dominate the feed.",
-    },
-    solution: {
-      title: "LinkedIn authority building",
-      description:
-        "Strategic narratives and formats engineered to grow reach, trust, and inbound pipeline.",
-    },
+    problem: { title: "Weak or inactive profile", description: "Your LinkedIn or Facebook profile does not clearly show your role, experience and credibility." },
+    solution: { title: "Profile positioning", description: "We audit the profile and rewrite the headline and About section around verified facts." },
   },
   {
-    problem: {
-      title: "Weak positioning",
-      description:
-        "Your profile reads like a résumé, not a category leader. Buyers can't tell why you're different.",
-    },
-    solution: {
-      title: "Personal branding strategy",
-      description:
-        "Clear positioning, proof, and story architecture that makes you the obvious choice.",
-    },
+    problem: { title: "Inconsistent presence", description: "Occasional posts make it hard for people to understand what you stand for." },
+    solution: { title: "Simple content rhythm", description: "A practical content plan built around your experience, audience and available time." },
   },
   {
-    problem: {
-      title: "Slow content creation",
-      description:
-        "Every post steals hours from building the business. Quality suffers when you're rushed.",
-    },
-    solution: {
-      title: "Content automation",
-      description:
-        "AI workflows for research, drafting, and refinement — executive-grade output at scale.",
-    },
+    problem: { title: "Fear of wrong words", description: "One inaccurate or generic post can damage trust in your name and company." },
+    solution: { title: "Approval first", description: "Nothing is published without your review. Facts and opinions must come from you." },
   },
 ] as const;
+
 export const services = [
   {
-    title: "LinkedIn Ghostwriting",
-    outcomeHeadline: "Turn feed presence into qualified pipeline",
+    title: "Executive Profile Starter",
+    outcomeHeadline: "Start with a clear profile and approval-ready content",
     outcomes: [
-      { metric: "4×", label: "inbound DMs & calls" },
-      { metric: "12K+", label: "avg. monthly impressions" },
-      { metric: "92%", label: "voice-match approval" },
+      { metric: "7–10", label: "days" },
+      { metric: "2", label: "post drafts" },
+      { metric: "1", label: "revision round" },
     ],
   },
   {
-    title: "Personal Branding Strategy",
-    outcomeHeadline: "Own your category before buyers compare options",
+    title: "Profile Positioning",
+    outcomeHeadline: "Make your experience easy to understand",
     outcomes: [
-      { metric: "3×", label: "profile visit → lead rate" },
-      { metric: "#1", label: "positioning clarity score" },
-      { metric: "48h", label: "to revised authority narrative" },
+      { metric: "3", label: "headline options" },
+      { metric: "1", label: "About rewrite" },
+      { metric: "5", label: "priority fixes" },
     ],
   },
   {
-    title: "AI Content Systems",
-    outcomeHeadline: "Ship authority-grade content without calendar drag",
+    title: "Executive Content Support",
+    outcomeHeadline: "Consistent drafts without adding writing to your schedule",
     outcomes: [
-      { metric: "85%", label: "less exec drafting time" },
-      { metric: "24", label: "on-brand posts / month" },
-      { metric: "340%", label: "reach lift in 90 days" },
+      { metric: "Brief", label: "voice note or notes" },
+      { metric: "Draft", label: "human reviewed" },
+      { metric: "Approve", label: "before publishing" },
     ],
   },
   {
-    title: "Carousel Design",
-    outcomeHeadline: "Stop the scroll. Hold attention. Drive action.",
+    title: "Carousel & Visual Support",
+    outcomeHeadline: "Clean visuals that support your message",
     outcomes: [
-      { metric: "2.8×", label: "higher save & share rate" },
-      { metric: "67%", label: "more profile clicks" },
-      { metric: "5.2%", label: "avg. engagement rate" },
+      { metric: "1", label: "visual in full sprint" },
+      { metric: "Clear", label: "executive design" },
+      { metric: "Yours", label: "final approval" },
     ],
   },
   {
-    title: "Social Media Management",
-    outcomeHeadline: "Compound visibility into trust — and trust into revenue",
+    title: "Company Page Support",
+    outcomeHeadline: "Align leadership and company presence",
     outcomes: [
-      { metric: "2×", label: "inbound opportunity volume" },
-      { metric: "180%", label: "follower quality index" },
-      { metric: "Always-on", label: "authority cadence" },
+      { metric: "Audit", label: "page clarity" },
+      { metric: "Plan", label: "content ideas" },
+      { metric: "Role", label: "based access only" },
     ],
   },
 ] as const;
 
 export const featureTools = [
-  {
-    id: "linkedin-generator",
-    title: "LinkedIn Generator",
-    description:
-      "Full posts engineered for reach, saves, and inbound — from a single strategic prompt.",
-    span: "large" as const,
-  },
-  {
-    id: "hook-generator",
-    title: "Hook Generator",
-    description: "Scroll-stopping openers calibrated to your audience and offer.",
-    span: "default" as const,
-  },
-  {
-    id: "bio-optimizer",
-    title: "Bio Optimizer",
-    description: "Profile copy that converts visitors into followers and leads.",
-    span: "default" as const,
-  },
-  {
-    id: "carousel-generator",
-    title: "Carousel Generator",
-    description: "Slide-by-slide narratives with premium visual hierarchy.",
-    span: "wide" as const,
-  },
-  {
-    id: "content-rewriter",
-    title: "Content Rewriter",
-    description: "Refine tone, tighten proof, and elevate clarity in one pass.",
-    span: "default" as const,
-  },
-  {
-    id: "cta-generator",
-    title: "CTA Generator",
-    description: "High-converting closes that drive comments, DMs, and bookings.",
-    span: "default" as const,
-  },
+  { id: "linkedin-generator", title: "Post Draft Helper", description: "A starting draft from your brief — always reviewed and approved by you.", span: "large" as const },
+  { id: "hook-generator", title: "Hook Ideas", description: "Opening lines matched to your topic and audience.", span: "default" as const },
+  { id: "bio-optimizer", title: "Bio Review", description: "Clearer profile wording based on your real role and experience.", span: "default" as const },
+  { id: "carousel-generator", title: "Carousel Outline", description: "A simple slide-by-slide structure for one clear idea.", span: "wide" as const },
+  { id: "content-rewriter", title: "Content Rewrite", description: "Tighten tone and clarity while keeping your meaning.", span: "default" as const },
+  { id: "cta-generator", title: "Closing Line Ideas", description: "Natural endings without hype or false promises.", span: "default" as const },
 ] as const;
 
+// Illustrative concepts only — not client work and not results.
 export const portfolioItems = [
-  {
-    title: "Meridian Capital",
-    category: "LinkedIn · AI Systems",
-    description:
-      "Full personal branding OS for a fintech CEO — 4× inbound pipeline in 90 days through authority-led content.",
-  },
-  {
-    title: "Northline Health",
-    category: "Strategy · Carousels",
-    description:
-      "Unified executive narrative and carousel engine across product launches, press, and investor communications.",
-  },
-  {
-    title: "Atlas Ventures",
-    category: "Authority Building",
-    description:
-      "Social authority system supporting a Series B fundraise — investors engaged before the first meeting.",
-  },
+  { title: "Sample: Founder Profile", category: "Sample concept · Profile", description: "Illustrative headline, About section and first-post direction for a busy founder. Not commissioned client work." },
+  { title: "Sample: Corporate Executive", category: "Sample concept · Content", description: "Illustrative leadership post and carousel outline based on a fictional brief. Not a client result." },
+  { title: "Sample: Business Owner", category: "Sample concept · Starter", description: "Illustrative profile audit and seven-day content idea list. Not commissioned client work." },
 ] as const;
 
-export const socialProofMetrics = [
-  { value: "10M+", label: "Content impressions delivered", trend: "+127% YoY" },
-  { value: "200+", label: "Founders & executives served", trend: "Across 14 industries" },
-  { value: "4.2×", label: "Avg. engagement lift", trend: "Within 90 days" },
-  { value: "92%", label: "Client retention rate", trend: "12-month rolling" },
-] as const;
-
-export const socialProofClients = [
-  { initials: "EV", name: "Elena V.", company: "Meridian Capital" },
-  { initials: "JO", name: "James O.", company: "Northline Health" },
-  { initials: "PS", name: "Priya S.", company: "Atlas Ventures" },
-  { initials: "MR", name: "Marcus R.", company: "Vertex AI" },
-  { initials: "AL", name: "Amira L.", company: "ScaleForge" },
-  { initials: "DK", name: "David K.", company: "Summit Labs" },
-] as const;
-
-export const authorityBadges = [
-  "LinkedIn Top Voice",
-  "Forbes Council",
-  "TechCrunch Featured",
-  "Y Combinator Alumni",
-] as const;
-
-export const engagementImprovements = [
-  { metric: "Profile views", before: 820, after: 12400, unit: "/mo" },
-  { metric: "Post engagement", before: 1.2, after: 5.8, unit: "% rate" },
-  { metric: "Inbound DMs", before: 3, after: 28, unit: "/mo" },
-] as const;
-
-export const caseStudies = [
-  {
-    client: "Elena Vasquez",
-    role: "CEO, Meridian Capital",
-    industry: "Fintech",
-    before:
-      "2.1K followers, sporadic posting, zero inbound pipeline from LinkedIn despite $40M AUM.",
-    strategy:
-      "Authority narrative repositioning, AI content pipeline, weekly thought-leadership carousels targeting CFO personas.",
-    after:
-      "18.4K followers, consistent 3× weekly publishing, recognized voice in fintech leadership.",
-    results: [
-      { metric: "4×", label: "inbound pipeline" },
-      { metric: "340%", label: "reach increase" },
-      { metric: "12", label: "speaking invites" },
-    ],
-  },
-  {
-    client: "James Okonkwo",
-    role: "Founder, Northline Health",
-    industry: "HealthTech",
-    before:
-      "Strong clinical expertise invisible online. Competitors with less depth dominated the feed.",
-    strategy:
-      "Personal brand architecture, hook-first content system, investor-grade narrative for Series A positioning.",
-    after:
-      "Category authority in digital health innovation with 2.8× profile-to-lead conversion.",
-    results: [
-      { metric: "2.8×", label: "profile → lead rate" },
-      { metric: "890%", label: "impression growth" },
-      { metric: "$4.2M", label: "Series A raised" },
-    ],
-  },
-  {
-    client: "Priya Shah",
-    role: "Managing Partner, Atlas Ventures",
-    industry: "Venture Capital",
-    before:
-      "Deal flow dependent on warm intros. LinkedIn presence read like a static résumé.",
-    strategy:
-      "Thesis-led content engine, LP-facing authority posts, AI-assisted deal memo summaries as content.",
-    after:
-      "Top-of-mind for founders pre-fundraise. Inbound deal flow doubled within two quarters.",
-    results: [
-      { metric: "2×", label: "inbound deal flow" },
-      { metric: "67%", label: "LP engagement lift" },
-      { metric: "#1", label: "VC voice index" },
-    ],
-  },
-] as const;
-
-export const testimonials = [
-  {
-    quote:
-      "They didn't sell us posts. They installed an operating system. My visibility finally matches the company I'm building.",
-    name: "Elena Vasquez",
-    role: "CEO, Meridian Capital",
-    initials: "EV",
-    hasVideo: true,
-    videoDuration: "2:14",
-  },
-  {
-    quote:
-      "AI-powered execution with zero generic output. Every piece sounds like me — because the infrastructure was built first.",
-    name: "James Okonkwo",
-    role: "Founder, Northline Health",
-    initials: "JO",
-    hasVideo: true,
-    videoDuration: "1:48",
-  },
-  {
-    quote:
-      "Inbound doubled. Speaking invites tripled. That's what happens when your personal brand runs like infrastructure.",
-    name: "Priya Shah",
-    role: "Managing Partner, Atlas Ventures",
-    initials: "PS",
-    hasVideo: false,
-    videoDuration: null,
-  },
-  {
-    quote:
-      "Within 90 days my LinkedIn became our top inbound channel. The ROI on this system is absurd compared to paid ads.",
-    name: "Marcus Reid",
-    role: "Founder & CEO, Vertex AI",
-    initials: "MR",
-    hasVideo: true,
-    videoDuration: "3:02",
-  },
-] as const;
+// No verified Studio metrics, clients, badges or testimonials are claimed yet.
+export const socialProofMetrics = [] as const;
+export const socialProofClients = [] as const;
+export const authorityBadges = [] as const;
+export const engagementImprovements = [] as const;
+export const caseStudies = [] as const;
+export const testimonials = [] as const;
 
 export const pricingTiers = [
   {
     id: "starter",
-    name: "Starter",
-    description: "For founders ready to establish authority with a consistent content engine.",
-    price: "$2,500",
-    period: "/month",
+    name: "Executive Profile Starter",
+    description: "A small first step for busy owners, founders and executives. Final quote depends on scope.",
+    price: "৳7,500",
+    period: "starting · US$99 intl.",
     features: [
-      "8 LinkedIn posts per month",
-      "AI content pipeline setup",
-      "Profile & bio optimization",
-      "Monthly strategy sync",
-      "Basic analytics dashboard",
+      "7–10 day starter",
+      "LinkedIn or Facebook profile audit",
+      "Headline options + About rewrite",
+      "Short positioning note",
+      "2 executive post drafts",
+      "7-day content idea list",
+      "1 consolidated revision round",
     ],
-    cta: "Get Started",
+    cta: "Request a Profile Audit",
+    highlighted: true,
+    badge: "Start here",
+  },
+  {
+    id: "sprint",
+    name: "Executive Brand Starter Sprint",
+    description: "A fuller 14-day sprint when you want more content and a visual.",
+    price: "৳12,000",
+    period: "· US$199 intl.",
+    features: [
+      "Profile audit + positioning rewrite",
+      "One-page voice guide",
+      "4 executive post drafts",
+      "1 carousel or visual",
+      "30-day content calendar",
+      "Approval-ready delivery pack",
+    ],
+    cta: "Discuss the Sprint",
     highlighted: false,
   },
   {
-    id: "professional",
-    name: "Professional",
-    description: "The complete authority system — strategy, content, design, and optimization.",
-    price: "$5,000",
-    period: "/month",
-    features: [
-      "16 posts + 4 carousels per month",
-      "Full personal brand strategy",
-      "AI content OS with voice training",
-      "Engagement & DM management",
-      "Bi-weekly strategy calls",
-      "Priority support & revisions",
-    ],
-    cta: "Start Professional",
-    highlighted: true,
-    badge: "Most Popular",
-  },
-  {
-    id: "executive",
-    name: "Executive",
-    description: "White-glove partnership for C-suite leaders who need maximum market presence.",
+    id: "monthly",
+    name: "Monthly Content Support",
+    description: "Discussed after a successful starter, based on volume and delivery load.",
     price: "Custom",
     period: "",
     features: [
-      "Unlimited content & formats",
-      "Dedicated brand strategist",
-      "Multi-platform distribution",
-      "PR & media positioning",
-      "Executive ghostwriting",
-      "Quarterly brand audits",
+      "Content planning",
+      "Approval-ready post drafts",
+      "Profile support",
+      "Optional visual support",
+      "Monthly review",
+      "No follower, lead or income guarantee",
     ],
-    cta: "Book Executive Call",
+    cta: "Start With the Starter",
     highlighted: false,
   },
 ] as const;
 
 export const faqs = [
-  {
-    id: "pricing-investment",
-    category: "Pricing",
-    question: "How much does a personal branding engagement cost?",
-    answer:
-      "Plans start at $2,500/month for founders establishing authority, $5,000/month for the full Professional system, and custom Executive partnerships for C-suite leaders. Every tier includes strategy, AI infrastructure, and measurable outcomes — with a 30-day satisfaction guarantee and no long-term lock-in.",
-  },
-  {
-    id: "pricing-included",
-    category: "Pricing",
-    question: "What's included vs. what costs extra?",
-    answer:
-      "All plans include voice-calibrated AI pipelines, profile optimization, strategy syncs, and analytics. Add-ons like PR positioning, multi-platform distribution, or dedicated ghostwriting are scoped during your strategy call — never hidden in fine print.",
-  },
-  {
-    id: "delivery-timeline",
-    category: "Delivery",
-    question: "How quickly can we go live?",
-    answer:
-      "Most Personal Branding OS builds launch in 8–12 weeks: two weeks for diagnosis and positioning, four to six for content architecture and AI training, then two to four for publishing cadence and optimization. Retainer clients often see first posts within 14 days of kickoff.",
-  },
-  {
-    id: "delivery-onboarding",
-    category: "Delivery",
-    question: "What does onboarding look like?",
-    answer:
-      "We start with a deep-dive strategy session, voice and audience audit, competitive positioning review, and content pillar mapping. You receive a documented brand architecture, approval workflows, and a live publishing calendar before a single post goes out.",
-  },
-  {
-    id: "linkedin-growth",
-    category: "LinkedIn Growth",
-    question: "How fast will I see growth on LinkedIn?",
-    answer:
-      "Clients typically see measurable lift within 30–45 days — profile views, engagement rate, and inbound DMs. Compounding authority results (4× pipeline, speaking invites, category recognition) land in the 90-day window when cadence and narrative stay consistent.",
-  },
-  {
-    id: "linkedin-voice",
-    category: "LinkedIn Growth",
-    question: "Do you ghostwrite in my actual voice?",
-    answer:
-      "Yes. We build a voice model from your existing content, calls, and approved samples — then run every draft through human editorial review. Our 92% voice-match approval rate exists because the infrastructure is trained on you, not a template.",
-  },
-  {
-    id: "branding-difference",
-    category: "Personal Branding",
-    question: "How is this different from a marketing agency?",
-    answer:
-      "Agencies ship campaigns. We install operating systems — strategy, AI workflows, design systems, and publishing infrastructure that compound without you in every draft. You're building category authority, not renting attention.",
-  },
-  {
-    id: "branding-results",
-    category: "Personal Branding",
-    question: "What results should I expect in 90 days?",
-    answer:
-      "Profile visits up 3–10×, engagement rates above 4%, consistent inbound DMs, and a recognizable point of view in your market. Exact metrics depend on your starting point — we benchmark in week one and report against it monthly.",
-  },
-  {
-    id: "ai-generic",
-    category: "AI Systems",
-    question: "Will AI make my content sound generic?",
-    answer:
-      "Not when it's built correctly. Generic output comes from generic prompts. Our systems use your voice profile, proof library, audience personas, and editorial guardrails — AI handles speed; humans own strategy and final approval.",
-  },
-  {
-    id: "ai-ownership",
-    category: "AI Systems",
-    question: "Who owns the content and systems we build?",
-    answer:
-      "You do. All content, brand assets, prompt libraries, and workflow documentation belong to you. We hand off the full stack at engagement end — no platform lock-in, no hostage data.",
-  },
+  { id: "pricing", category: "Pricing", question: "How much does it cost to start?", answer: "The Executive Profile Starter starts at ৳7,500 for local clients and US$99 for international clients. The final quote depends on the actual scope. A fuller 14-day sprint is ৳12,000 / US$199." },
+  { id: "included", category: "Pricing", question: "What is included in the starter?", answer: "A profile audit, headline options, About rewrite, short positioning note, two post drafts, a seven-day content idea list and one consolidated revision round over 7–10 days." },
+  { id: "timeline", category: "Delivery", question: "How long does the starter take?", answer: "Usually 7–10 days after payment and your input are received. If feedback takes longer, the delivery date moves accordingly." },
+  { id: "input", category: "Delivery", question: "What do you need from me?", answer: "A short questionnaire, a brief or voice note, your profile link, verified facts about your role and company, and your feedback on drafts. We never ask for your password." },
+  { id: "approval", category: "Trust", question: "Will anything be published without my approval?", answer: "No. Drafts are prepared for your review, and nothing should be published until you approve the exact wording." },
+  { id: "voice", category: "Trust", question: "Will the content sound like me?", answer: "We use your brief, real experience and preferred tone, then revise with your feedback. We do not invent stories, achievements or opinions in your name." },
+  { id: "ai", category: "Trust", question: "Do you use AI?", answer: "AI may assist with research or early drafting, but final content is human-reviewed and must be approved by you. Confidential information should be marked clearly before sharing." },
+  { id: "results", category: "Results", question: "Do you guarantee followers, leads or income?", answer: "No. We promise the agreed deliverables, clear communication and approval-first process — not follower growth, leads, sales or income." },
+  { id: "proof", category: "Results", question: "Do you have client case studies?", answer: "Salehin Executive Studio is new and does not claim verified client case studies yet. Anything labelled Sample is an illustrative concept, not client work." },
+  { id: "ownership", category: "Delivery", question: "Who owns the final content?", answer: "After payment, the final approved deliverables are yours to use. We will not use your name, photo or work in a portfolio without your permission." },
 ] as const;
 
 export const leadMagnetResources = [
-  {
-    id: "linkedin-hooks-pdf",
-    title: "100 LinkedIn Hooks PDF",
-    subtitle: "Scroll-stopping openers for every post format",
-    format: "PDF · 24 pages",
-    accent: "from-primary/80 via-primary/50 to-secondary/40",
-    highlights: ["Hook formulas", "Industry variants", "CTA pairings"],
-  },
-  {
-    id: "linkedin-profile-checklist",
-    title: "LinkedIn Profile Checklist",
-    subtitle: "Audit every section buyers actually read",
-    format: "Checklist · 12 sections",
-    accent: "from-secondary/70 via-cyan-500/40 to-primary/30",
-    highlights: ["Headline scorecard", "Proof blocks", "SEO keywords"],
-  },
-  {
-    id: "personal-branding-guide",
-    title: "Personal Branding Guide",
-    subtitle: "Position, narrative, and content pillars in one playbook",
-    format: "Guide · 36 pages",
-    accent: "from-violet-600/70 via-primary/50 to-fuchsia-500/30",
-    highlights: ["Positioning map", "Voice framework", "90-day plan"],
-  },
+  { id: "linkedin-hooks-pdf", title: "100 LinkedIn Hooks PDF", subtitle: "Opening-line ideas for common post formats", format: "PDF", accent: "from-primary/80 via-primary/50 to-secondary/40", highlights: ["Hook formulas", "Topic variants", "Closing-line pairings"] },
+  { id: "linkedin-profile-checklist", title: "LinkedIn Profile Checklist", subtitle: "Review the sections visitors read first", format: "Checklist", accent: "from-secondary/70 via-cyan-500/40 to-primary/30", highlights: ["Headline review", "Proof blocks", "Keyword clarity"] },
+  { id: "personal-branding-guide", title: "Personal Branding Guide", subtitle: "Positioning, narrative and content pillars in plain language", format: "Guide", accent: "from-violet-600/70 via-primary/50 to-fuchsia-500/30", highlights: ["Positioning map", "Voice framework", "Content plan"] },
 ] as const;
 
 export const footerBrandStatement =
-  "We install personal branding operating systems for founders and executives who need market trust at scale — strategy, AI content infrastructure, and LinkedIn authority that compounds.";
+  "Done-for-you personal branding for busy leaders — profile positioning and approval-ready content, prepared with human review.";
 
 export const footerNavColumns = [
-  {
-    title: "Product",
-    links: [
-      { label: "Services", href: "/services" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Portfolio", href: "/portfolio" },
-      { label: "Insights & Blog", href: "/blog" },
-      { label: "AI Demo", href: "/#ai-demo" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", href: "/about" },
-      { label: "Case Studies", href: "/portfolio" },
-      { label: "Book Strategy Call", href: "/contact#scheduling" },
-      { label: "Contact", href: "/contact" },
-      { label: "Dashboard", href: "/dashboard" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Free Resources", href: "/#lead-magnet" },
-      { label: "LinkedIn Tools", href: "/#tools" },
-      { label: "Testimonials", href: "/#testimonials" },
-      { label: "FAQ", href: "/#faq" },
-      { label: "Newsletter", href: "/#cta" },
-      { label: "Pitch Deck", href: "/pitch" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Cookie Policy", href: "/cookies" },
-    ],
-  },
+  { title: "Studio", links: [
+    { label: "Services", href: "/services" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "Sample Concepts", href: "/portfolio" },
+    { label: "Insights & Blog", href: "/blog" },
+  ]},
+  { title: "Company", links: [
+    { label: "About", href: "/about" },
+    { label: "Request a Profile Audit", href: "/contact" },
+    { label: "Contact", href: "/contact" },
+  ]},
+  { title: "Resources", links: [
+    { label: "Free Resources", href: "/#lead-magnet" },
+    { label: "FAQ", href: "/#faq" },
+    { label: "Pitch", href: "/pitch" },
+  ]},
+  { title: "Legal", links: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
+    { label: "Cookie Policy", href: "/cookies" },
+  ]},
 ] as const;
 
-export const footerSocialLinks = [
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com",
-    icon: "linkedin" as const,
-  },
-  {
-    label: "X (Twitter)",
-    href: "https://x.com",
-    icon: "x" as const,
-  },
-  {
-    label: "Instagram",
-    href: "https://instagram.com",
-    icon: "instagram" as const,
-  },
-] as const;
+// Only social profiles confirmed by Salehin are shown.
+export const footerSocialLinks: readonly { label: string; href: string; icon: "linkedin" | "x" | "instagram" }[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/shahriar-salehin7/", icon: "linkedin" },
+];

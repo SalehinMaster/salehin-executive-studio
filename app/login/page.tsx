@@ -7,7 +7,7 @@ import { signupHref } from "@/lib/routes";
 
 export const metadata = {
   title: "Sign in | Salehin Executive Studio",
-  description: "Access your AI personal branding operating system.",
+  description: "Sign in to Salehin Executive Studio.",
 };
 
 export default function LoginPage() {

@@ -11,8 +11,8 @@ export function Portfolio() {
       <FadeIn>
         <SectionHeading
           eyebrow="Portfolio"
-          title="Leaders who turned visibility into revenue."
-          description="CEOs, founders, and operators who installed a personal branding OS — and let it compound."
+          title="Sample concepts, clearly labelled"
+          description="Salehin Executive Studio is new, so these are illustrative samples — not client work or results."
         />
       </FadeIn>
       <div className="mt-12 divide-y divide-border md:mt-20">
@@ -40,7 +40,7 @@ export function Portfolio() {
           <ArrowRight className="size-4 stroke-[1.5]" />
         </TextLink>
         <TextLink href="/contact#scheduling" className="text-primary">
-          Book strategy call
+          Request a profile audit
           <ArrowRight className="size-4 stroke-[1.5]" />
         </TextLink>
       </FadeIn>

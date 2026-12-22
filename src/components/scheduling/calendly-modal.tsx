@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
 import { CalendlyEmbed } from "@/components/scheduling/calendly-embed";
 import { useCalendly } from "@/components/scheduling/calendly-provider";
+import { ButtonLink } from "@/components/ui/button-link";
 import { GlassCard } from "@/components/ui/glass-card";
 import { hasCalendlyConfig } from "@/lib/calendly-config";
 
@@ -114,24 +115,20 @@ export function CalendlyModal() {
 
 function CalendlyPlaceholder() {
   return (
-    <div className="flex min-h-[520px] flex-col items-center justify-center rounded-xl border border-dashed border-primary/30 bg-surface/30 px-6 py-16 text-center sm:min-h-[640px]">
+    <div className="flex min-h-[420px] flex-col items-center justify-center rounded-xl border border-primary/20 bg-surface/30 px-6 py-16 text-center sm:min-h-[520px]">
       <div className="flex size-14 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary">
         <Calendar className="size-7" aria-hidden />
       </div>
-      <h3 className="mt-6 font-display text-xl font-medium text-foreground">
-        Scheduling embed ready
+      <h3 className="mt-6 font-display text-2xl font-medium text-foreground">
+        Start with a profile audit
       </h3>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-        Add your Calendly link to{" "}
-        <code className="rounded bg-surface px-1.5 py-0.5 text-xs text-secondary">
-          NEXT_PUBLIC_CALENDLY_URL
-        </code>{" "}
-        in <code className="rounded bg-surface px-1.5 py-0.5 text-xs text-secondary">.env.local</code>.
-        A demo scheduler is shown until then.
+        Online scheduling is not open yet. Send us your role, company and
+        profile link, and we will reply with the most suitable next step.
       </p>
-      <div className="mt-8 w-full max-w-xl">
-        <CalendlyEmbed minHeight={480} />
-      </div>
+      <ButtonLink href="/contact" className="mt-8 min-w-52">
+        Request a Profile Audit
+      </ButtonLink>
     </div>
   );
 }

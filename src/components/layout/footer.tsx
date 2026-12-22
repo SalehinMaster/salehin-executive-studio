@@ -60,10 +60,13 @@ export function Footer() {
                 href="/"
                 className="focus-ring font-display text-2xl font-medium tracking-tight text-foreground transition-opacity hover:opacity-90"
               >
-                Salehin
+                Salehin Executive Studio
               </Link>
               <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
                 {footerBrandStatement}
+              </p>
+              <p className="mt-4 text-sm text-muted">
+                <a className="underline-offset-4 hover:underline" href="mailto:salehinss71@gmail.com">salehinss71@gmail.com</a>
               </p>
             </div>
 

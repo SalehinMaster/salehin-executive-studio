@@ -13,36 +13,35 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Section } from "@/components/ui/section";
-import { StrategyCallButton } from "@/components/ui/strategy-call-button";
 import { cn } from "@/lib/utils";
 
 const trustStats = [
-  { icon: Users, label: "200+ founders & CEOs" },
-  { icon: TrendingUp, label: "4× avg. inbound lift" },
-  { icon: Zap, label: "8–12 week go-live" },
+  { icon: Users, label: "For owners, founders & executives" },
+  { icon: TrendingUp, label: "Done-for-you content system" },
+  { icon: Zap, label: "Founder-led · Human-reviewed" },
 ] as const;
 
 const floatingCards = [
   {
-    title: "AI Content Pipeline",
-    metric: "+340%",
-    sub: "reach in 90 days",
+    title: "Step 01",
+    metric: "Voice note",
+    sub: "Share your idea briefly",
     delay: 0,
     className: "right-0 top-8 md:right-4 lg:right-8",
     floatDelay: "0s",
   },
   {
-    title: "Authority Score",
-    metric: "92",
-    sub: "LinkedIn brand index",
+    title: "Step 02",
+    metric: "We create",
+    sub: "Posts, carousels & scripts",
     delay: 0.15,
     className: "left-0 top-32 md:left-4 lg:left-8",
     floatDelay: "1.5s",
   },
   {
-    title: "Posts / month",
-    metric: "24",
-    sub: "on-brand, automated",
+    title: "Step 03",
+    metric: "You approve",
+    sub: "Nothing publishes without you",
     delay: 0.3,
     className: "right-4 bottom-4 md:right-12 md:bottom-8",
     floatDelay: "3s",
@@ -79,40 +78,46 @@ export function Hero() {
             <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1.5 backdrop-blur-sm sm:px-4">
               <Sparkles className="size-3.5 shrink-0 text-secondary" aria-hidden />
               <span className="text-eyebrow truncate text-muted">
-                AI-Powered Personal Branding OS
+                Done-for-you personal branding for busy leaders
               </span>
             </div>
 
             <h1 className="mt-6 text-display-hero font-display font-medium tracking-tight text-balance text-foreground sm:mt-8">
-              Build LinkedIn Authority{" "}
-              <span className="text-gradient-brand">Faster With AI</span>
+              Your experience deserves{" "}
+              <span className="text-gradient-brand">to be visible.</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-body-fluid text-pretty text-muted sm:mt-6">
-              Help founders, CEOs and creators build authority using AI-powered
-              content systems.
+              We help company owners, founders, CEOs and senior executives turn
+              their experience into a credible LinkedIn and Facebook presence—
+              without writing or managing content every day.
             </p>
 
             <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-5">
-              <StrategyCallButton
-                className="w-full sm:w-auto sm:min-w-[200px]"
-                analyticsLocation="home-hero"
-              >
-                Book Strategy Call
-                <ArrowRight className="size-4 stroke-[1.5]" />
-              </StrategyCallButton>
               <ButtonLink
-                href="#ai-demo"
+                href="/contact"
+                className="w-full sm:w-auto sm:min-w-[220px]"
+                analytics={{
+                  ctaLabel: "Request a Profile Audit",
+                  ctaLocation: "home-hero",
+                  destination: "/contact",
+                }}
+              >
+                Request a Profile Audit
+                <ArrowRight className="size-4 stroke-[1.5]" />
+              </ButtonLink>
+              <ButtonLink
+                href="/services"
                 variant="secondary"
                 className="group w-full sm:w-auto sm:min-w-[200px]"
                 analytics={{
-                  ctaLabel: "Try AI Demo",
+                  ctaLabel: "Explore Services",
                   ctaLocation: "home-hero",
-                  destination: "#ai-demo",
+                  destination: "/services",
                 }}
               >
                 <Bot className="size-4 stroke-[1.5] transition-transform group-hover:scale-110" />
-                Try AI Demo
+                Explore Services
               </ButtonLink>
             </div>
           </FadeIn>

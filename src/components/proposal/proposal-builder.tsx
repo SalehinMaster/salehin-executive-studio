@@ -163,7 +163,7 @@ export function ProposalBuilder() {
                   className={inputClassName}
                   value={draft.clientName}
                   onChange={(e) => setDraft((p) => ({ ...p, clientName: e.target.value }))}
-                  placeholder="Elena Vasquez"
+                  placeholder="Client name"
                 />
               </label>
               <label className="block space-y-2">
@@ -174,7 +174,7 @@ export function ProposalBuilder() {
                   className={inputClassName}
                   value={draft.company}
                   onChange={(e) => setDraft((p) => ({ ...p, company: e.target.value }))}
-                  placeholder="Meridian Capital"
+                  placeholder="Company name"
                 />
               </label>
             </div>

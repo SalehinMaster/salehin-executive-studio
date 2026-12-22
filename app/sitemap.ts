@@ -1,0 +1,41 @@
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/lib/site-config";
+
+const publicPaths = [
+  "/",
+  "/about",
+  "/services",
+  "/pricing",
+  "/portfolio",
+  "/contact",
+  "/pitch",
+  "/blog",
+  "/blog/10-linkedin-post-frameworks",
+  "/blog/best-ai-tools-linkedin",
+  "/blog/complete-personal-branding-roadmap",
+  "/blog/how-ai-improves-linkedin-content",
+  "/blog/how-founders-build-authority-2026",
+  "/blog/how-to-write-linkedin-hooks",
+  "/blog/linkedin-content-calendar-founders",
+  "/blog/linkedin-ghostwriting-vs-diy",
+  "/blog/linkedin-strategy-ceos",
+  "/blog/why-personal-branding-matters",
+  "/lead-magnets/100-hooks-pdf",
+  "/lead-magnets/profile-checklist",
+  "/lead-magnets/30-day-branding-plan",
+  "/tools/content-scheduler",
+  "/tools/hook-generator",
+  "/tools/profile-optimizer",
+  "/support",
+  "/privacy",
+  "/terms",
+  "/cookies",
+] as const;
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return publicPaths.map((path) => ({
+    url: `${siteConfig.url}${path === "/" ? "" : path}`,
+    changeFrequency: path === "/" ? "weekly" : "monthly",
+    priority: path === "/" ? 1 : 0.7,
+  }));
+}

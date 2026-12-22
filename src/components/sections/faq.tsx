@@ -19,7 +19,7 @@ export function FAQ() {
         <SectionHeading
           eyebrow="FAQ"
           title="Direct answers. No performance."
-          description="Everything founders ask before investing in authority — pricing, delivery, LinkedIn growth, personal branding, and our AI systems."
+          description="Pricing, delivery, approval, confidentiality and what we do — and do not — promise."
           align="center"
           className="mx-auto"
         />

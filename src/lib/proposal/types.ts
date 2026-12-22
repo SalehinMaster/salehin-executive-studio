@@ -64,7 +64,7 @@ export const DEFAULT_PROPOSAL_DRAFT: ProposalDraft = {
   selectedServices: ["linkedin_ghostwriting", "personal_branding"],
   selectedTierByService: {},
   executiveSummary:
-    "A white-glove authority partnership designed to compound your LinkedIn presence into qualified pipeline — with strategy, AI infrastructure, and premium creative execution.",
+    "Done-for-you profile and content support for a busy leader, prepared with human review and approved before publishing.",
   termsNote:
-    "30-day satisfaction guarantee · No long-term lock-in · All assets and workflows transfer to you at engagement end.",
+    "Scope, payment, revision and refund terms agreed in writing before work starts. No follower, lead or income guarantee.",
 };

@@ -46,8 +46,8 @@ export function LeadMagnet() {
       <FadeIn>
         <SectionHeading
           eyebrow="Free resources"
-          title="Executive-grade playbooks — yours after one email."
-          description="Three premium guides used with founders and C-suite clients. Enter your work email below to unlock instant download links."
+          title="Free resources for busy leaders"
+          description="Practical checklists and ideas you can review before deciding whether to work with us."
           align="center"
           className="mx-auto max-w-3xl"
         />

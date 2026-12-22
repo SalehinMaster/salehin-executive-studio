@@ -92,10 +92,10 @@ export const BUDGET_RANGE_OPTIONS: readonly {
   value: BudgetRange;
   label: string;
 }[] = [
-  { value: "under_2500", label: "Under $2,500 / month" },
-  { value: "2500_5000", label: "$2,500 – $5,000 / month" },
-  { value: "5000_10000", label: "$5,000 – $10,000 / month" },
-  { value: "over_10000", label: "$10,000+ / month" },
+  { value: "under_2500", label: "Starter — from ৳7,500 / US$99" },
+  { value: "2500_5000", label: "Full sprint — ৳12,000 / US$199" },
+  { value: "5000_10000", label: "Monthly support — discuss scope" },
+  { value: "over_10000", label: "Larger custom scope" },
   { value: "not_sure", label: "Not sure yet" },
   { value: "custom", label: "Custom / Enterprise" },
 ] as const;

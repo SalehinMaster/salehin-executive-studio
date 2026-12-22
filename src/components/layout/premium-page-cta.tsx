@@ -40,11 +40,10 @@ export function PremiumPageCta({
           id={`premium-cta-${location}`}
           className="mt-3 max-w-xl font-display text-2xl font-medium text-foreground sm:text-3xl"
         >
-          Ready to install your authority system?
+          Start with a profile audit
         </h2>
         <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
-          Book a strategy call for fit and scope, or capture your email for
-          executive playbooks — every path leads to pipeline, not fluff.
+          Tell us about your role and profile. We will reply with fit, scope and a clear starting price.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -53,7 +52,7 @@ export function PremiumPageCta({
             analyticsLocation={location}
           >
             <Calendar className="size-4 stroke-[1.5]" aria-hidden />
-            Book strategy call
+            Request a profile audit
             <ArrowRight className="size-4 stroke-[1.5]" aria-hidden />
           </StrategyCallButton>
 
@@ -95,7 +94,7 @@ export function PremiumPageCta({
               layout="inline"
               eyebrow="Newsletter"
               title="Prefer email first?"
-              description="Weekly authority briefings — LinkedIn systems and AI workflows."
+              description="Occasional profile and content ideas for busy leaders."
             />
           </div>
         ) : null}

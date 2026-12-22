@@ -17,11 +17,11 @@ import { services } from "@/lib/home-content";
 import { cn } from "@/lib/utils";
 
 const serviceIcons: Record<(typeof services)[number]["title"], LucideIcon> = {
-  "LinkedIn Ghostwriting": PenLine,
-  "Personal Branding Strategy": Target,
-  "AI Content Systems": Bot,
-  "Carousel Design": LayoutGrid,
-  "Social Media Management": Share2,
+  "Executive Profile Starter": PenLine,
+  "Profile Positioning": Target,
+  "Executive Content Support": Bot,
+  "Carousel & Visual Support": LayoutGrid,
+  "Company Page Support": Share2,
 };
 
 export function Services() {
@@ -34,9 +34,9 @@ export function Services() {
 
       <FadeIn>
         <SectionHeading
-          eyebrow="Value delivery"
-          title="Outcomes you can measure — not tasks you can outsource"
-          description="Every capability is built to move reach, leads, and authority. No filler deliverables."
+          eyebrow="Services"
+          title="Practical help, clearly scoped"
+          description="Start small, review the work, and decide the next step from real delivery."
           align="center"
           className="mx-auto"
         />

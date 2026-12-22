@@ -219,7 +219,7 @@ export default function WhyPersonalBrandingMattersPage() {
             </li>
           </ul>
           <div className="text-cyan-100/80 text-xs italic mt-1">
-            “AI crisis management data shows: founder-led responses outperform corporate comms by 4x in restoring reputation post-incident.”
+            A calm, factual response from a named leader can be easier for people to trust than a generic company statement.
           </div>
         </GlassCard>
       </section>

@@ -14,7 +14,7 @@ export const conversionPaths = {
   services: "/services",
   portfolio: "/portfolio",
   blog: "/blog",
-  caseStudiesHome: "/#case-studies",
+  caseStudiesHome: "/portfolio",
   aiDemo: "/#ai-demo",
 } as const;
 
@@ -28,32 +28,32 @@ export const coreHubLinks: InternalLinkItem[] = [
   {
     href: conversionPaths.services,
     label: "Services",
-    description: "LinkedIn ghostwriting, AI systems, and authority infrastructure.",
+    description: "Profile positioning and approval-ready executive content.",
   },
   {
     href: conversionPaths.pricing,
     label: "Pricing",
-    description: "Transparent tiers for founders and executives.",
+    description: "A small starter first; fuller support only if useful.",
   },
   {
     href: conversionPaths.portfolio,
-    label: "Portfolio & case studies",
-    description: "Measured outcomes from leaders who compounded visibility.",
+    label: "Sample concepts",
+    description: "Illustrative samples — not client work or results.",
   },
   {
     href: conversionPaths.blog,
     label: "Insights & blog",
-    description: "Playbooks on LinkedIn growth, AI branding, and content marketing.",
+    description: "Practical notes on profiles, content and personal branding.",
   },
   {
     href: conversionPaths.contact,
     label: "Contact",
-    description: "Book a strategy call or start a scoped conversation.",
+    description: "Request a profile audit or start a scoped conversation.",
   },
   {
     href: "/about",
     label: "About",
-    description: "The studio behind executive personal branding systems.",
+    description: "A new, founder-led studio for busy leaders.",
   },
 ];
 
@@ -62,17 +62,17 @@ const pageContextLinks: Record<string, InternalLinkItem[]> = {
     {
       href: conversionPaths.pricing,
       label: "View pricing",
-      description: "Match your stage to the right investment tier.",
+      description: "See the starter, sprint and monthly options.",
     },
     {
       href: conversionPaths.portfolio,
-      label: "See results",
-      description: "Case studies and portfolio proof.",
+      label: "See sample concepts",
+      description: "Clearly labelled illustrative samples.",
     },
     {
       href: conversionPaths.blog,
       label: "Read insights",
-      description: "Authority playbooks from the content hub.",
+      description: "Practical articles from the blog.",
     },
   ],
   "/pricing": [
@@ -83,81 +83,81 @@ const pageContextLinks: Record<string, InternalLinkItem[]> = {
     },
     {
       href: conversionPaths.portfolio,
-      label: "Proof & portfolio",
-      description: "Before-and-after transformations.",
+      label: "Sample concepts",
+      description: "Illustrative concepts, not client results.",
     },
     {
       href: conversionPaths.scheduling,
-      label: "Book a strategy call",
-      description: "30 minutes — fit, scope, and availability.",
+      label: "Request a profile audit",
+      description: "Fit, scope and starting price by email.",
     },
   ],
   "/portfolio": [
     {
       href: conversionPaths.services,
-      label: "Service stack",
-      description: "Five capabilities under one operating system.",
+      label: "Services",
+      description: "Profile, content and visual support.",
     },
     {
       href: conversionPaths.pricing,
-      label: "Investment tiers",
-      description: "Plans built to compound authority.",
+      label: "Pricing",
+      description: "Start small and review real work.",
     },
     {
       href: conversionPaths.blog,
       label: "Latest insights",
-      description: "SEO hub for executive branding topics.",
+      description: "Articles for busy leaders.",
     },
   ],
   "/blog": [
     {
       href: conversionPaths.services,
       label: "Services",
-      description: "Turn insights into an installed authority system.",
+      description: "See how done-for-you support works.",
     },
     {
       href: conversionPaths.pricing,
       label: "Pricing",
-      description: "Pick the tier that matches your growth stage.",
+      description: "See the starter and sprint options.",
     },
     {
       href: conversionPaths.leadMagnet,
       label: "Free resources",
-      description: "Executive playbooks — one email to unlock.",
+      description: "Free checklists and guides.",
     },
   ],
   "/about": [
     {
       href: conversionPaths.services,
       label: "Services",
-      description: "How we install personal branding OS for leaders.",
+      description: "How approval-first support works.",
     },
     {
       href: conversionPaths.portfolio,
       label: "Portfolio",
-      description: "Leaders who turned visibility into pipeline.",
+      description: "Illustrative sample concepts.",
     },
     {
       href: conversionPaths.blog,
       label: "Insights",
-      description: "Weekly authority briefings and playbooks.",
+      description: "Practical profile and content notes.",
     },
   ],
   "/contact": [
     {
       href: conversionPaths.services,
       label: "Services overview",
-      description: "Scope what you need before the call.",
+      description: "See what the starter includes.",
     },
     {
       href: conversionPaths.pricing,
       label: "Pricing",
-      description: "Understand investment before booking.",
+      description: "See starting prices before you write.",
     },
     {
       href: conversionPaths.leadMagnet,
       label: "Free resources",
-      description: "Not ready to book? Start with playbooks.",
+      description: "Start with free resources.",
     },
   ],
 };
@@ -190,7 +190,7 @@ export function getContextualInternalLinks(pathname: string): InternalLinkItem[]
       },
       {
         href: conversionPaths.scheduling,
-        label: "Book a strategy call",
+        label: "Request a profile audit",
         description: "Talk through fit and scope.",
       },
     ];

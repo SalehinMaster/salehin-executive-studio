@@ -24,8 +24,8 @@ export function NewsletterSection() {
       <FadeIn>
         <SectionHeading
           eyebrow="Stay ahead"
-          title="The executive briefing on authority"
-          description="Weekly systems for LinkedIn growth, AI content, and personal branding — written for founders who don't have time for fluff."
+          title="Occasional practical notes"
+          description="Profile and content ideas for busy leaders, without hype or false promises."
           align="center"
           className="mx-auto max-w-2xl"
         />

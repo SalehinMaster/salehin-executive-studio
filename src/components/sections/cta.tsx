@@ -52,17 +52,16 @@ export function CTA() {
           <div className="relative">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-primary backdrop-blur-sm">
               <Sparkles className="size-3.5" aria-hidden />
-              <span className="text-eyebrow">Ready to compound</span>
+              <span className="text-eyebrow">Start with a profile audit</span>
             </div>
 
             <h2 className="mx-auto mt-6 max-w-3xl text-display-section font-display font-medium text-balance text-foreground sm:mt-8">
-              Install the personal brand{" "}
-              <span className="text-gradient-brand">your market expects.</span>
+              Your experience deserves{" "}
+              <span className="text-gradient-brand">to be visible.</span>
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted sm:mt-6 sm:text-base">
-              Strategy, AI content systems, and LinkedIn authority — built as
-              infrastructure, not one-off campaigns. Pick your next step below.
+              Share a short brief or voice note. We prepare the profile and content drafts; you approve before anything is published.
             </p>
 
             <div className="mx-auto mt-10 flex max-w-2xl flex-col items-stretch gap-3 sm:mt-12 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
@@ -73,7 +72,7 @@ export function CTA() {
                 )}
                 analyticsLocation="home-cta"
               >
-                Book Strategy Call
+                Request a Profile Audit
                 <ArrowRight className="size-4 stroke-[1.5]" />
               </StrategyCallButton>
 
@@ -96,19 +95,18 @@ export function CTA() {
                 variant="ghost"
                 className="group w-full border-border-strong bg-surface/30 sm:w-auto sm:min-w-[180px]"
                 analytics={{
-                  ctaLabel: "Try AI Demo",
+                  ctaLabel: "Try Draft Helper",
                   ctaLocation: "home-cta",
                   destination: "/#ai-demo",
                 }}
               >
                 <Bot className="size-4 stroke-[1.5] transition-transform group-hover:scale-110" />
-                Try AI Demo
+                Try Draft Helper
               </ButtonLink>
             </div>
 
             <p className="mx-auto mt-8 max-w-md text-xs leading-relaxed text-muted/90 sm:mt-10">
-              30-minute strategy calls · No obligation · Response within two
-              business days
+              No obligation · We aim to reply within two business days
             </p>
 
             <div className="mx-auto mt-12 max-w-xl border-t border-border/60 pt-10 sm:mt-14">
@@ -118,8 +116,8 @@ export function CTA() {
                 variant="compact"
                 layout="inline"
                 eyebrow="Newsletter"
-                title="Not ready for a call?"
-                description="Get the weekly authority briefing — LinkedIn systems, AI workflows, zero fluff."
+                title="Prefer email first?"
+                description="Get occasional profile and content ideas for busy leaders."
               />
             </div>
           </div>

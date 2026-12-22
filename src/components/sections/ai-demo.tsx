@@ -78,6 +78,16 @@ export function AiDemo() {
   const trimmedTopic = useMemo(() => topic.trim(), [topic]);
 
   const handleGenerate = useCallback(async () => {
+    if (!user) {
+      toast({
+        variant: "error",
+        title: "Sign in to use the AI demo",
+        description: "This protects the studio's AI usage from automated abuse.",
+      });
+      openAuth({ redirectTo: "/#ai-demo" });
+      return;
+    }
+
     if (!trimmedTopic) {
       toast({
         variant: "error",
@@ -150,7 +160,7 @@ export function AiDemo() {
     } finally {
       setIsGenerating(false);
     }
-  }, [trimmedTopic, toast, user]);
+  }, [openAuth, trimmedTopic, toast, user]);
 
   const applySuggestion = (suggestion: string) => {
     setTopic(suggestion);
@@ -243,7 +253,7 @@ export function AiDemo() {
                   >
                     Sign in
                   </button>{" "}
-                  to auto-save every generation to your dashboard.
+                  to use the demo and auto-save generations to your dashboard.
                 </p>
               ) : (
                 <p className="mt-3 text-xs text-subtle">

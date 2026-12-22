@@ -138,7 +138,7 @@ export function ClientIntakeWizard() {
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-muted">
           Thank you, {form.fullName.split(" ")[0]}. Our team will review your goals and
-          reach out within two business days with next steps.
+          aim to reply within two business days with next steps.
         </p>
         <ButtonLink href="/contact#scheduling" className="mt-8">
           Prefer to talk sooner? Book a call

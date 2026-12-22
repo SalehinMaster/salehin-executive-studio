@@ -47,14 +47,15 @@ export function createRootMetadata(): Metadata {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${siteConfig.name} — premium personal branding for executives`,
+          alt: `${siteConfig.name} — done-for-you personal branding for busy leaders`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      site: siteConfig.twitterHandle,
-      creator: siteConfig.twitterHandle,
+      ...(siteConfig.twitterHandle
+        ? { site: siteConfig.twitterHandle, creator: siteConfig.twitterHandle }
+        : {}),
       title: defaultTitle,
       description: siteConfig.description,
       images: [ogImage],
@@ -118,8 +119,9 @@ export function createPageMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      site: siteConfig.twitterHandle,
-      creator: siteConfig.twitterHandle,
+      ...(siteConfig.twitterHandle
+        ? { site: siteConfig.twitterHandle, creator: siteConfig.twitterHandle }
+        : {}),
       title: resolvedOgTitle,
       description,
       images: [ogImage],
@@ -131,7 +133,7 @@ export function createPageMetadata({
 }
 
 export const homeMetadata = createPageMetadata({
-  title: "Personal Branding OS for Founders & CEOs",
+  title: "Done-for-You Personal Branding for Busy Leaders",
   description: siteConfig.description,
   path: "/",
   ogTitle: defaultTitle,

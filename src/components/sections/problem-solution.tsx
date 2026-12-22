@@ -12,8 +12,8 @@ export function ProblemSolution() {
       <FadeIn>
         <SectionHeading
           eyebrow="Problem → Solution"
-          title="From visibility gaps to authority systems"
-          description="The friction holding leaders back — and the AI-powered infrastructure that replaces it."
+          title="Experience is there. Time is not."
+          description="A human, approval-first way to keep your profile and content moving."
         />
       </FadeIn>
 

@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Portfolio",
   description:
-    "Personal branding outcomes for CEOs and founders — authority, visibility, and revenue at scale.",
+    "Clearly labelled sample concepts for executive profiles and content.",
   path: "/portfolio",
 });
 
@@ -14,8 +14,8 @@ export default function PortfolioPage() {
     <PageWithHub
       pathname="/portfolio"
       ctaLocation="portfolio"
-      title="Portfolio"
-      description="Leaders across finance, health, and venture who installed a personal branding operating system — and turned visibility into trust, pipeline, and growth."
+      title="Sample Concepts"
+      description="We are new and do not claim verified client case studies yet. The concepts below are illustrative samples, not commissioned client work or results."
       showNewsletterOnCta={false}
     >
       <NewsletterCapture
@@ -24,8 +24,8 @@ export default function PortfolioPage() {
         variant="compact"
         layout="stacked"
         className="mx-auto max-w-lg"
-        title="Get portfolio drops first"
-        description="New case studies and authority playbooks — delivered before they hit the site."
+        title="Get practical profile ideas"
+        description="Occasional notes for busy leaders. No fake results or hype."
       />
     </PageWithHub>
   );

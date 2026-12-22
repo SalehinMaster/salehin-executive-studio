@@ -1,10 +1,11 @@
 import { PageWithHub } from "@/components/layout/page-with-hub";
+import { Pricing } from "@/components/sections/pricing";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
   title: "Pricing",
   description:
-    "Transparent investment tiers for AI-powered personal branding infrastructure.",
+    "Executive Profile Starter from ৳7,500 / US$99, with a fuller sprint and monthly support after a successful start.",
   path: "/pricing",
 });
 
@@ -14,7 +15,9 @@ export default function PricingPage() {
       pathname="/pricing"
       ctaLocation="pricing"
       title="Pricing"
-      description="Transparent investment tiers for AI-powered personal branding infrastructure. Every plan includes strategy, AI pipelines, and measurable outcomes — book a call or start with free resources."
-    />
+      description="Client reach comes first. Start with a small, clearly scoped starter, review the real work, then decide whether a fuller sprint or monthly support makes sense."
+    >
+      <Pricing />
+    </PageWithHub>
   );
 }

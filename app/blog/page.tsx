@@ -10,7 +10,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 export const metadata = createPageMetadata({
   title: "Insights & Blog",
   description:
-    "Executive insights on LinkedIn growth, personal branding, AI branding, and content marketing — built for founders and CEOs who compound authority.",
+    "Practical notes on executive profiles, personal branding and approval-ready content for busy leaders.",
   path: "/blog",
 });
 
@@ -33,7 +33,7 @@ export default function BlogPage() {
       <BlogListingJsonLd postCount={posts.length} />
       <PageShell
         title="Insights"
-        description="A scalable content hub for operators — search instantly, filter by category, and dive into playbooks engineered for SEO and pipeline."
+        description="Practical articles for busy leaders. Examples are educational and are not Studio client results."
       >
         <div className="space-y-12 md:space-y-16">
           <BlogListing posts={posts} />

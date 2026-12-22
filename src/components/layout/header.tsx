@@ -72,9 +72,15 @@ export function Header({ pathname }: HeaderProps) {
       <div className="mx-auto flex h-[var(--header-height)] max-w-6xl items-center justify-between gap-4 px-container-x md:px-container-x-md">
         <Link
           href="/"
-          className="focus-ring font-display text-lg font-medium tracking-tight text-foreground transition-opacity hover:opacity-90 sm:text-xl"
+          aria-label="Salehin Executive Studio home"
+          className="focus-ring shrink-0 leading-none transition-opacity hover:opacity-90"
         >
-          Salehin
+          <span className="block font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl">
+            Salehin
+          </span>
+          <span className="mt-1 block text-[9px] font-semibold tracking-[0.24em] text-secondary uppercase sm:text-[10px]">
+            Executive Studio
+          </span>
         </Link>
 
         <nav
@@ -116,7 +122,7 @@ export function Header({ pathname }: HeaderProps) {
             className="h-10 px-5 text-[11px]"
             analyticsLocation="header-desktop"
           >
-            Book Strategy Call
+            Request Profile Audit
           </StrategyCallButton>
         </div>
 
@@ -221,7 +227,7 @@ export function Header({ pathname }: HeaderProps) {
               analyticsLocation="header-mobile"
               onClick={closeMobileMenu}
             >
-              Book Strategy Call
+              Request Profile Audit
             </StrategyCallButton>
           </div>
         </nav>

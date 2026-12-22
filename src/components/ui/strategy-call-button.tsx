@@ -23,7 +23,7 @@ export function StrategyCallButton({
   tabIndex,
   onClick,
   analyticsLocation,
-  analyticsLabel = "Book strategy call",
+  analyticsLabel = "Request profile audit",
 }: StrategyCallButtonProps) {
   const { openCalendly } = useCalendly();
 

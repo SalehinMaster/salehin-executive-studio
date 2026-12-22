@@ -74,7 +74,7 @@ const metricData = [
     value: "+420%",
     accent: "from-pink-400 via-violet-400 to-blue-400",
     description:
-      "Data shows a >4x spike in strategic profile visits when thought leadership and social proof are prioritized.",
+      "Clear positioning and consistent, useful posts can make a profile easier to understand and trust.",
   },
 ];
 
