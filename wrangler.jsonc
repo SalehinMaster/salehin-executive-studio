@@ -1,1 +1,23 @@
-{"$schema":"./node_modules/wrangler/config-schema.json","assets":{"binding":"ASSETS","directory":".open-next/assets"},"compatibility_date":"2026-12-22","compatibility_flags":["nodejs_compat"],"main":".open-next/worker.js","name":"salehin-executive-studio","observability":{"enabled":true},"workers_dev":true}
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "compatibility_date": "2026-12-22",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": ".open-next/worker.js",
+  "name": "salehin-executive-studio",
+  "observability": {
+    "enabled": true
+  },
+  "workers_dev": true,
+  "keep_vars": true,
+  "vars": {
+    "CRM_ADMIN_EMAILS": "salehinss71@gmail.com",
+    "NEXT_PUBLIC_SITE_URL": "https://salehin-executive-studio.salehinss71.workers.dev",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://evrpffxwertiarqpgqxi.supabase.co"
+  }
+}
