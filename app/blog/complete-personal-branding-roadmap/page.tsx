@@ -302,7 +302,7 @@ export default function CompletePersonalBrandingRoadmapPage() {
             Build undeniable market authority step-by-step—from your “brand DNA” to monetized multi-channel influence. <span className="font-bold text-cyan-300">Founder-tested playbooks, KPI frameworks, and luxury brand strategy secrets—no fluff.</span>
           </p>
           <div className="mt-2 text-cyan-100/90 text-xs font-mono text-center max-w-lg">
-            Updated for 2026: Position yourself for AI-era market disruption, C-suite buy-in, and inbound deal flow. <br />The strategy trusted by founders, VCs, and high-growth executives worldwide.
+            Updated for 2026: Position yourself for AI-era market disruption, C-suite buy-in, and inbound deal flow. <br />A practical strategy for founders and senior executives.
           </div>
         </GlassCard>
       </section>
