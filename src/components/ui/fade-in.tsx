@@ -16,12 +16,12 @@ export function FadeIn({ children, className, delay = 0 }: FadeInProps) {
     <motion.div
       className={cn(className)}
       initial={
-        prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }
+        prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }
       }
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, margin: "-40px" }}
       transition={{
-        duration: prefersReducedMotion ? 0 : 0.6,
+        duration: prefersReducedMotion ? 0 : 0.7,
         delay: prefersReducedMotion ? 0 : delay,
         ease: [0.22, 1, 0.36, 1],
       }}

@@ -15,7 +15,7 @@ export function Portfolio() {
           description="Salehin Executive Studio is new, so these are illustrative samples — not client work or results."
         />
       </FadeIn>
-      <div className="mt-12 divide-y divide-border md:mt-20">
+      <div className="mt-8 divide-y divide-border md:mt-10">
         {portfolioItems.map((item, index) => (
           <FadeIn key={item.title} delay={index * 0.08}>
             <article className="grid gap-3 py-8 md:grid-cols-[12rem_1fr_2fr] md:items-baseline md:gap-10 md:py-10">

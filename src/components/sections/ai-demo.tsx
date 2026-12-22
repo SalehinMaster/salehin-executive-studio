@@ -183,7 +183,7 @@ export function AiDemo() {
         />
       </FadeIn>
 
-      <FadeIn delay={0.1} className="relative mt-12 md:mt-16">
+      <FadeIn delay={0.1} className="relative mt-8 md:mt-10">
         <GlassCard variant="strong" glow="soft" className="overflow-hidden p-1">
           <div className="flex flex-wrap items-center gap-2 border-b border-border bg-surface/60 px-3 py-2.5 sm:px-4 sm:py-3">
             <span className="size-2.5 shrink-0 rounded-full bg-red-500/70" aria-hidden />

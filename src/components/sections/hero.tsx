@@ -18,19 +18,19 @@ const trustPoints = [
 
 const dossierRows = [
   {
-    label: "Profile positioning",
-    detail: "Headline and About, grounded in verified facts",
-    status: "Prepared",
+    label: "Voice note",
+    detail: "Share your idea, experience or brief in a few minutes",
+    status: "You share",
   },
   {
-    label: "Executive content",
-    detail: "Posts and carousels drafted from your brief",
+    label: "We create",
+    detail: "Profile, posts and carousels prepared in your voice",
     status: "Human reviewed",
   },
   {
-    label: "Final decision",
-    detail: "You review the exact wording before anything goes live",
-    status: "Your approval",
+    label: "You approve",
+    detail: "Review the exact wording before anything goes live",
+    status: "Final decision",
   },
 ] as const;
 
@@ -38,7 +38,7 @@ export function Hero() {
   return (
     <Section
       id="hero"
-      className="relative overflow-hidden pt-14 pb-16 sm:pt-20 md:pt-24 md:pb-24"
+      className="relative overflow-hidden pt-10 pb-12 sm:pt-14 md:pt-16 md:pb-16"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/35 to-transparent"
@@ -46,7 +46,7 @@ export function Hero() {
       />
       <div className="royal-aurora" aria-hidden />
 
-      <div className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:gap-16">
+      <div className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:gap-12">
         <FadeIn>
           <div className="flex items-center gap-4">
             <span className="royal-line h-px w-10 bg-primary" aria-hidden />
@@ -113,7 +113,7 @@ export function Hero() {
             aria-label="Approval-first workflow"
             className="royal-dossier relative overflow-hidden rounded-2xl border border-border-strong bg-surface/80 shadow-lg"
           >
-            <div className="border-b border-border px-6 py-5 sm:px-8">
+            <div className="border-b border-border px-5 py-4 sm:px-7">
               <div className="flex items-start justify-between gap-6">
                 <div>
                   <p className="text-eyebrow text-primary">The studio dossier</p>
@@ -151,7 +151,7 @@ export function Hero() {
               ))}
             </ol>
 
-            <div className="border-t border-border bg-background/40 px-6 py-5 sm:px-8">
+            <div className="border-t border-border bg-background/40 px-5 py-4 sm:px-7">
               <p className="text-sm leading-relaxed text-muted">
                 <span className="font-medium text-foreground">Approval first.</span>{" "}
                 Your name, facts and opinions stay yours.

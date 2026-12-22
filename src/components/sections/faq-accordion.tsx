@@ -34,7 +34,7 @@ export function FAQAccordion() {
   }, []);
 
   return (
-    <div className="mt-12 md:mt-16">
+    <div className="mt-8 md:mt-10">
       <div
         className="flex flex-wrap gap-2"
         role="tablist"

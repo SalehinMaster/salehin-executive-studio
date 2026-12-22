@@ -61,8 +61,8 @@
   --space-20: 5rem; /* 80 */
   --space-24: 6rem; /* 96 */
   --space-32: 8rem; /* 128 */
-  --space-section: clamp(4rem, 8vw, 6rem);
-  --space-section-lg: clamp(5rem, 10vw, 9rem);
+  --space-section: clamp(3rem, 6vw, 4.5rem);
+  --space-section-lg: clamp(3.5rem, 7vw, 6rem);
   --space-container-x: clamp(1.125rem, 4vw, 1.5rem);
   --space-container-x-md: 2.5rem;
   --header-height: 4.5rem;
