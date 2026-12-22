@@ -9,7 +9,7 @@
     "nodejs_compat"
   ],
   "main": ".open-next/worker.js",
-  "name": "salehin-executive-studio",
+  "name": "studio",
   "observability": {
     "enabled": true
   },
@@ -17,7 +17,7 @@
   "keep_vars": true,
   "vars": {
     "CRM_ADMIN_EMAILS": "salehinss71@gmail.com",
-    "NEXT_PUBLIC_SITE_URL": "https://salehin-executive-studio.salehinss71.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://studio.salehinss71.workers.dev",
     "NEXT_PUBLIC_SUPABASE_URL": "https://evrpffxwertiarqpgqxi.supabase.co"
   }
 }
