@@ -16,7 +16,7 @@ export function Hero(){return <section id="hero" className="relative overflow-hi
 <p className="mt-8 text-[11px] font-medium uppercase tracking-[.22em] text-subtle">LinkedIn · Strategy · Content · Design</p>
 </FadeIn>
 <FadeIn delay={.15}><div className="relative mx-auto w-full max-w-[42rem] lg:mx-0">
-<div className="demo-floating-layer absolute inset-3 -rotate-2 rounded-[2rem]" aria-hidden/><div className="demo-floating-layer absolute inset-1 rotate-1 rounded-[2rem] opacity-80" aria-hidden/>
+<div className="demo-floating-layer live-float-slow absolute inset-3 -rotate-2 rounded-[2rem]" aria-hidden/><div className="demo-floating-layer live-float-slower absolute inset-1 rotate-1 rounded-[2rem] opacity-80" aria-hidden/>
 <aside aria-label="Studio dossier sample concept" className="royal-dossier demo-dossier relative overflow-hidden rounded-[1.65rem] p-5 md:p-7">
 <div className="absolute -right-24 -top-24 size-72 rounded-full bg-secondary/20 blur-3xl" aria-hidden/><div className="absolute -bottom-28 -left-20 size-72 rounded-full bg-primary/25 blur-3xl" aria-hidden/>
 <div className="relative flex items-center justify-between gap-4"><div className="flex items-center gap-3"><Sparkles className="size-4 text-secondary"/><p className="text-eyebrow text-secondary">Studio dossier</p></div><span className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-background/50 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted"><span className="size-1.5 rounded-full bg-secondary"/>Private review</span></div>

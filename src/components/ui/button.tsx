@@ -18,7 +18,7 @@ export function Button({
       type="button"
       disabled={disabled || loading}
       className={cn(
-        "focus-ring touch-target inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 text-label transition-all disabled:pointer-events-none disabled:opacity-50",
+        "live-button focus-ring touch-target inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 text-label transition-all disabled:pointer-events-none disabled:opacity-50",
         variant === "primary" &&
           "bg-primary text-foreground shadow-glow-primary hover:bg-primary-hover hover:shadow-[var(--shadow-glow-primary),0_0_60px_rgba(124,58,237,0.4)]",
         variant === "secondary" &&

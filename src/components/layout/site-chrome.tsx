@@ -22,6 +22,12 @@ function SiteChromeInner({ children }: SiteChromeProps) {
 
   return (
     <>
+      <div className="live-ambient" aria-hidden="true">
+        <span className="live-shape live-shape-diamond" />
+        <span className="live-shape live-shape-ring" />
+        <span className="live-shape live-shape-orb" />
+        <span className="live-shape live-shape-line" />
+      </div>
       <Suspense fallback={null}>
         <AnalyticsPageView />
       </Suspense>
