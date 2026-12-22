@@ -58,9 +58,9 @@ export function Footer() {
             <div className="max-w-xl">
               <Link
                 href="/"
-                className="focus-ring flex items-center gap-3 font-display text-xl font-semibold tracking-[0.08em] text-foreground uppercase transition-opacity hover:opacity-90"
+                className="focus-ring flex items-center gap-3 font-display text-xl font-semibold tracking-[0.14em] text-foreground uppercase transition-opacity hover:opacity-90"
               >
-                <img src="/logo-mark.svg" alt="" className="h-11 w-11 rounded-full object-cover" /><span>SALEHIN<span className="mt-1 block font-sans text-[10px] font-semibold tracking-[0.24em] text-secondary">EXECUTIVE STUDIO</span></span></Link>
+                <img src="/logo-mark.svg" alt="" className="h-11 w-11 rounded-full object-cover" /><span>SALEHIN<span className="mt-1 block font-sans text-[9px] font-semibold tracking-[0.185em] text-secondary">EXECUTIVE STUDIO</span></span></Link>
               <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
                 {footerBrandStatement}
               </p>

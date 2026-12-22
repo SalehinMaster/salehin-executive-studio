@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  BarChart3,
   Bot,
   LayoutGrid,
   PenLine,
@@ -26,24 +25,27 @@ const serviceIcons: Record<(typeof services)[number]["title"], LucideIcon> = {
 
 export function Services() {
   return (
-    <Section id="services" lazy className="relative border-t border-border">
+    <Section id="services" lazy wide className="relative border-t border-border">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent"
         aria-hidden
       />
 
-      <FadeIn>
+      <FadeIn className="flex flex-wrap items-end justify-between gap-5">
         <SectionHeading
-          eyebrow="Services"
-          title="Practical help, clearly scoped"
-          description="Start small, review the work, and decide the next step from real delivery."
-          align="center"
-          className="mx-auto"
+          eyebrow="What we do"
+          title="Everything you need to look as credible online as you are in the room."
+          align="left"
+          className="max-w-4xl"
         />
+        <TextLink href="/services" className="mb-1 text-secondary">
+          View all services
+          <ArrowRight className="size-4 stroke-[1.5]" />
+        </TextLink>
       </FadeIn>
 
-      <div className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 md:mt-16 lg:grid-cols-6 lg:gap-6">
-        {services.map((item, index) => {
+      <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {services.slice(0,4).map((item, index) => {
           const Icon = serviceIcons[item.title];
           const isFeatured = index === 0;
 
@@ -51,9 +53,7 @@ export function Services() {
             <FadeIn
               key={item.title}
               delay={index * 0.06}
-              className={cn(
-                isFeatured ? "sm:col-span-2 lg:col-span-3" : "lg:col-span-3",
-              )}
+              
             >
               <GlassCard
                 as="article"
@@ -61,8 +61,8 @@ export function Services() {
                 glow={isFeatured ? "soft" : "none"}
                 variant={isFeatured ? "strong" : "default"}
                 className={cn(
-                  "group relative h-full overflow-hidden p-6 md:p-8",
-                  isFeatured && "lg:p-9",
+                  "demo-service-card group relative h-full overflow-hidden rounded-2xl p-5",
+                  
                 )}
               >
                 <div
@@ -70,41 +70,21 @@ export function Services() {
                   aria-hidden
                 />
 
-                <div className="relative flex items-start justify-between gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 transition-colors duration-300 group-hover:border-primary/40 group-hover:bg-primary/15">
-                    <Icon className="size-5 text-primary" aria-hidden />
+                <div className="relative flex items-start gap-4">
+                  <span className="demo-icon-tile flex size-12 shrink-0 items-center justify-center rounded-xl">
+                    <Icon className="size-5 text-foreground" aria-hidden />
                   </span>
-                  <BarChart3
-                    className="size-4 text-subtle opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:text-secondary"
-                    aria-hidden
-                  />
+                  <div className="min-w-0 pb-5">
+                    <h3 className="text-[1.05rem] font-semibold leading-snug text-foreground">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      {item.outcomeHeadline}
+                    </p>
+                  </div>
+                  <ArrowRight className="absolute bottom-0 right-0 size-4 text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-secondary" aria-hidden />
                 </div>
 
-                <h3
-                  className={cn(
-                    "mt-5 text-display-card font-display font-medium text-foreground md:mt-6",
-                    isFeatured && "md:text-[clamp(1.5rem,3vw,1.875rem)]",
-                  )}
-                >
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {item.outcomeHeadline}
-                </p>
-
-                <ul className="mt-5 grid gap-4 border-t border-border/80 pt-5 sm:grid-cols-3 md:mt-6 md:pt-6">
-                  {item.outcomes.map((outcome) => (
-                    <li key={outcome.label} className="text-center sm:text-left">
-                      <p className="font-display text-2xl font-medium tracking-tight text-gradient-brand">
-                        {outcome.metric}
-                      </p>
-                      <p className="mt-1 text-[11px] leading-snug text-subtle uppercase tracking-[0.12em]">
-                        {outcome.label}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
               </GlassCard>
             </FadeIn>
           );

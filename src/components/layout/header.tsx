@@ -69,15 +69,15 @@ export function Header({ pathname }: HeaderProps) {
         scrolled && "glass-nav-scrolled",
       )}
     >
-      <div className="mx-auto flex h-[var(--header-height)] max-w-6xl items-center justify-between gap-4 px-container-x md:px-container-x-md">
+      <div className="mx-auto flex h-[var(--header-height)] max-w-[88rem] items-center justify-between gap-4 px-container-x md:px-container-x-md">
         <Link
           href="/"
           aria-label="Salehin Executive Studio home"
           className="focus-ring flex shrink-0 items-center gap-2.5 leading-none transition-opacity hover:opacity-90"
         >
           <img src="/logo-mark.svg" alt="" className="h-9 w-9 shrink-0 rounded-full object-cover sm:h-10 sm:w-10" />
-          <span><span className="block font-display text-lg font-semibold tracking-[0.08em] text-foreground uppercase sm:text-xl">SALEHIN</span>
-          <span className="mt-1 block text-[9px] font-semibold tracking-[0.24em] text-secondary uppercase sm:text-[10px]">
+          <span className="block w-[8.9rem]"><span className="block font-display text-xl font-semibold tracking-[0.16em] text-foreground uppercase sm:text-xl">SALEHIN</span>
+          <span className="mt-1 block text-[8px] font-semibold tracking-[0.19em] text-secondary uppercase sm:text-[9px]">
             Executive Studio
           </span></span>
         </Link>

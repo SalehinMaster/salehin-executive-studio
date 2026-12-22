@@ -78,8 +78,8 @@ export function HomeSections() {
     <>
       <FunnelTracker step="homepage" />
       <Hero />
-      <ProblemSolution />
       <Services />
+      <ProblemSolution />
       <Portfolio />
       <Pricing />
       <FAQ />

@@ -1,183 +1,31 @@
 "use client";
-
-import {
-  ArrowRight,
-  Bot,
-  Sparkles,
-  TrendingUp,
-  Users,
-  Zap,
-} from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, BadgeCheck, CheckCircle2, LockKeyhole, Mic, PenLine, ShieldCheck, Sparkles } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
-import { GlassCard } from "@/components/ui/glass-card";
-import { Section } from "@/components/ui/section";
-
-const trustStats = [
-  { icon: Users, label: "For owners, founders & executives" },
-  { icon: TrendingUp, label: "Done-for-you content system" },
-  { icon: Zap, label: "Founder-led · Human-reviewed" },
-] as const;
-
-const floatingCards = [
-  {
-    title: "Step 01",
-    metric: "Voice note",
-    sub: "Share your idea briefly",
-    delay: 0,
-    className: "right-0 top-8 md:right-4 lg:right-8",
-    floatDelay: "0s",
-  },
-  {
-    title: "Step 02",
-    metric: "We create",
-    sub: "Posts, carousels & scripts",
-    delay: 0.15,
-    className: "left-0 top-32 md:left-4 lg:left-8",
-    floatDelay: "1.5s",
-  },
-  {
-    title: "Step 03",
-    metric: "You approve",
-    sub: "Nothing publishes without you",
-    delay: 0.3,
-    className: "right-4 bottom-4 md:right-12 md:bottom-8",
-    floatDelay: "3s",
-  },
-] as const;
-
-export function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-
-  return (
-    <Section
-      id="hero"
-      className="relative overflow-hidden pt-12 pb-10 sm:pt-16 md:pt-20 md:pb-14"
-    >
-      <div className="hero-mesh" aria-hidden>
-        <div
-          className="hero-mesh-blob left-1/2 top-0 size-[min(90vw,42rem)] -translate-x-1/2 bg-primary/30"
-          style={{ animationDelay: "0s" }}
-        />
-        <div
-          className="hero-mesh-blob right-[-10%] top-[20%] size-[min(70vw,28rem)] bg-secondary/20"
-          style={{ animationDelay: "-6s" }}
-        />
-        <div
-          className="hero-mesh-blob bottom-0 left-[-15%] size-[min(60vw,24rem)] bg-primary/15"
-          style={{ animationDelay: "-12s" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/40 to-background" />
-      </div>
-
-      <div className="relative">
-        <div className="relative mx-auto max-w-4xl text-center">
-          <FadeIn>
-            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1.5 backdrop-blur-sm sm:px-4">
-              <Sparkles className="size-3.5 shrink-0 text-secondary" aria-hidden />
-              <span className="text-eyebrow truncate text-muted">
-                Done-for-you personal branding for busy leaders
-              </span>
-            </div>
-
-            <h1 className="mt-6 text-display-hero font-display font-medium tracking-tight text-balance text-foreground sm:mt-8">
-              Your experience deserves{" "}
-              <span className="text-gradient-brand">to be visible.</span>
-            </h1>
-
-            <p className="mx-auto mt-5 max-w-2xl text-body-fluid text-pretty text-muted sm:mt-6">
-              We help company owners, founders, CEOs and senior executives turn
-              their experience into a credible LinkedIn and Facebook presence—
-              without writing or managing content every day.
-            </p>
-
-            <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-5">
-              <ButtonLink
-                href="/contact"
-                className="w-full sm:w-auto sm:min-w-[220px]"
-                analytics={{
-                  ctaLabel: "Request a Profile Audit",
-                  ctaLocation: "home-hero",
-                  destination: "/contact",
-                }}
-              >
-                Request a Profile Audit
-                <ArrowRight className="size-4 stroke-[1.5]" />
-              </ButtonLink>
-              <ButtonLink
-                href="/services"
-                variant="secondary"
-                className="group w-full sm:w-auto sm:min-w-[200px]"
-                analytics={{
-                  ctaLabel: "Explore Services",
-                  ctaLocation: "home-hero",
-                  destination: "/services",
-                }}
-              >
-                <Bot className="size-4 stroke-[1.5] transition-transform group-hover:scale-110" />
-                Explore Services
-              </ButtonLink>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.2}>
-            <ul className="mt-8 flex flex-col items-center justify-center gap-3 border-t border-border/60 pt-6 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3 sm:pt-7">
-              {trustStats.map(({ icon: Icon, label }) => (
-                <li
-                  key={label}
-                  className="flex items-center gap-2.5 text-sm text-muted"
-                >
-                  <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface/80">
-                    <Icon className="size-3.5 text-secondary" aria-hidden />
-                  </span>
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </FadeIn>
-        </div>
-
-        <FadeIn delay={0.25} className="mx-auto mt-10 max-w-5xl md:mt-12">
-          <aside
-            aria-label="Approval-first workflow"
-            className="royal-dossier relative overflow-hidden rounded-2xl border border-border-strong bg-surface/70 shadow-lg backdrop-blur"
-          >
-            <div className="flex flex-col items-center justify-between gap-3 border-b border-border px-6 py-5 text-center sm:flex-row sm:px-8 sm:text-left">
-              <div>
-                <p className="text-eyebrow text-secondary">The studio dossier</p>
-                <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-foreground md:text-3xl">
-                  Prepared for your review
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-relaxed text-muted">
-                One clear process, from your first idea to final approval.
-              </p>
-            </div>
-
-            <ol className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              {floatingCards.map((card) => (
-                <li key={card.title} className="royal-row px-6 py-6 text-center sm:px-7">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-secondary">
-                    {card.title}
-                  </p>
-                  <h3 className="mt-3 font-display text-2xl font-medium text-foreground md:text-3xl">
-                    {card.metric}
-                  </h3>
-                  <p className="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">
-                    {card.sub}
-                  </p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="border-t border-border bg-background/40 px-6 py-4 text-center text-sm text-muted sm:px-8">
-              <span className="font-medium text-foreground">Approval first.</span>{" "}
-              Nothing publishes without you.
-            </div>
-          </aside>
-        </FadeIn>
-      </div>
-    </Section>
-  );
-}
+const steps=[{icon:Mic,n:"01",t:"Voice note",s:"You talk. We listen."},{icon:PenLine,n:"02",t:"We create",s:"Strategy, copy & design."},{icon:CheckCircle2,n:"03",t:"You approve",s:"Nothing goes live without you."}];
+const trust=[{icon:ShieldCheck,t:"Approval first"},{icon:LockKeyhole,t:"Private & confidential"},{icon:BadgeCheck,t:"Human-reviewed"}];
+export function Hero(){return <section id="hero" className="relative overflow-hidden border-b border-border">
+<div className="hero-mesh" aria-hidden><div className="hero-mesh-blob left-[-12%] top-[8%] size-[38rem] bg-primary/30"/><div className="hero-mesh-blob right-[-8%] top-0 size-[34rem] bg-secondary/20"/><div className="absolute inset-0 bg-[linear-gradient(rgba(248,250,252,.025)_1px,transparent_1px),linear-gradient(90deg,rgba(248,250,252,.025)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"/><div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/20 to-background"/></div>
+<div className="relative mx-auto grid max-w-[88rem] items-center gap-14 px-container-x pb-16 pt-14 md:px-container-x-md lg:grid-cols-[1.02fr_.98fr] lg:gap-16 lg:pb-20 lg:pt-20">
+<FadeIn>
+<div className="flex items-center gap-3"><span className="h-px w-10 bg-secondary"/><p className="text-eyebrow text-secondary">Personal branding for busy leaders</p></div>
+<h1 className="mt-7 max-w-3xl font-display text-[clamp(3.2rem,6.2vw,5.6rem)] font-medium leading-[.98] tracking-tight text-foreground">Your experience<br/>deserves to be <span className="text-gradient-brand italic underline decoration-secondary/70 decoration-2 underline-offset-8">visible.</span></h1>
+<p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">We turn the work of busy <strong className="font-semibold text-foreground">owners, founders and CEOs</strong> into a credible LinkedIn and Facebook presence—without taking your time. Polished, strategic and done-for-you.</p>
+<div className="mt-9 flex flex-col gap-3 sm:flex-row"><ButtonLink href="/contact" analytics={{ctaLabel:"Request a Profile Audit",ctaLocation:"home-hero",destination:"/contact"}}>Request a Profile Audit <ArrowRight className="size-4"/></ButtonLink><ButtonLink href="/pricing" variant="secondary">Starter from US$99 <ArrowRight className="size-4"/></ButtonLink></div>
+<div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6">{trust.map(({icon:Icon,t})=><span key={t} className="inline-flex items-center gap-2 text-sm text-muted"><Icon className="size-4 text-secondary"/>{t}</span>)}</div>
+<p className="mt-8 text-[11px] font-medium uppercase tracking-[.22em] text-subtle">LinkedIn · Strategy · Content · Design</p>
+</FadeIn>
+<FadeIn delay={.15}><div className="relative mx-auto w-full max-w-[42rem] lg:mx-0">
+<div className="demo-floating-layer absolute inset-3 -rotate-2 rounded-[2rem]" aria-hidden/><div className="demo-floating-layer absolute inset-1 rotate-1 rounded-[2rem] opacity-80" aria-hidden/>
+<aside aria-label="Studio dossier sample concept" className="royal-dossier demo-dossier relative overflow-hidden rounded-[1.65rem] p-5 md:p-7">
+<div className="absolute -right-24 -top-24 size-72 rounded-full bg-secondary/20 blur-3xl" aria-hidden/><div className="absolute -bottom-28 -left-20 size-72 rounded-full bg-primary/25 blur-3xl" aria-hidden/>
+<div className="relative flex items-center justify-between gap-4"><div className="flex items-center gap-3"><Sparkles className="size-4 text-secondary"/><p className="text-eyebrow text-secondary">Studio dossier</p></div><span className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-background/50 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-muted"><span className="size-1.5 rounded-full bg-secondary"/>Private review</span></div>
+<div className="demo-inner-card relative mt-5 grid gap-5 rounded-[1.35rem] p-4 sm:grid-cols-[10.5rem_1fr] md:p-5">
+<div className="relative min-h-44 overflow-hidden rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/35 via-surface to-secondary/25"><img src="/founder.svg" alt="Salehin in a coat and red tie" className="absolute inset-0 h-full w-full object-cover object-top"/><span className="absolute bottom-3 left-3 rounded-full bg-background/70 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-widest text-secondary">Sample concept</span></div>
+<div><p className="text-[11px] font-semibold uppercase tracking-[.2em] text-subtle">Founder & CEO</p><h2 className="mt-2 font-display text-2xl leading-tight text-foreground">Building credible businesses</h2><p className="mt-2 text-sm leading-relaxed text-muted">Experience, judgement and leadership—shaped into a profile people can trust before the first conversation.</p><div className="mt-5 flex flex-wrap gap-2">{["Profile positioning","Content themes","Approval ready"].map(x=><span key={x} className="rounded-full border border-border bg-surface/80 px-3 py-1.5 text-[11px] text-muted">{x}</span>)}</div><div className="demo-inner-card mt-5 grid grid-cols-[1fr_5.5rem] items-center gap-4 rounded-xl p-3" aria-hidden><div className="space-y-2.5"><div className="h-2 w-11/12 rounded bg-gradient-to-r from-primary/80 to-secondary/60"/><div className="h-2 w-3/4 rounded bg-surface"/><div className="h-2 w-2/3 rounded bg-surface"/></div><div className="h-16 rounded-lg bg-[linear-gradient(135deg,rgba(124,58,237,.75),rgba(6,182,212,.55)),repeating-linear-gradient(90deg,transparent_0_10px,rgba(248,250,252,.16)_10px_11px)] shadow-[0_0_28px_rgba(6,182,212,.22)]"/></div></div></div>
+<ol className="relative mt-7 grid gap-5 sm:grid-cols-3">{steps.map(({icon:Icon,n,t,s},i)=><li key={n} className="relative text-center">{i<2&&<span className="absolute left-14 top-6 hidden h-px w-[calc(100%-3rem)] bg-gradient-to-r from-primary/50 to-secondary/40 sm:block" aria-hidden/>}<span className="demo-icon-tile relative mx-auto flex size-14 items-center justify-center rounded-full sm:mx-auto"><Icon className="size-5 text-foreground"/></span><p className="mt-3 text-[10px] font-semibold uppercase tracking-[.2em] text-secondary">{n}</p><h3 className="mt-1 font-display text-lg text-foreground">{t}</h3><p className="mt-1 text-xs leading-relaxed text-muted">{s}</p></li>)}</ol>
+<div className="relative mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-xs text-muted"><span className="inline-flex items-center gap-2"><ShieldCheck className="size-4 text-secondary"/>Approval first. Nothing publishes without you.</span><span className="font-semibold text-foreground">Prepared for your review</span></div>
+</aside>
+<div className="demo-inner-card absolute -right-5 top-24 hidden rounded-xl px-4 py-3 md:block"><p className="text-[10px] uppercase tracking-widest text-subtle">Review status</p><p className="mt-1 text-sm font-semibold text-foreground">Ready for approval</p></div>
+</div></FadeIn>
+</div></section>}
