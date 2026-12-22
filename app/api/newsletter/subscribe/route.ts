@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { publicFormRateLimit } from "@/lib/security/rate-limit";
 import { isNewsletterSource } from "@/lib/newsletter/config";
 import { subscribeToNewsletter } from "@/lib/newsletter/subscribe";
 import { validateEmail } from "@/lib/validate-email";
@@ -9,6 +10,13 @@ type SubscribeBody = {
 };
 
 export async function POST(request: Request) {
+  const rateLimit = publicFormRateLimit(request, "newsletter", 8);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
   let body: SubscribeBody;
 
   try {

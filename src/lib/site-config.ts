@@ -8,9 +8,18 @@ export const siteConfig = {
   tagline: "Done-for-you personal branding for busy leaders",
   description:
     "Done-for-you personal branding and content systems for company owners, founders, CEOs and senior executives who have experience to share but no time to manage content.",
-  url:
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "https://salehin-executive-studio.vercel.app",
+  url: (() => {
+    const configured = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+    // Ignore retired preview/hosting URLs if an old env value remains.
+    if (
+      !configured ||
+      configured.includes("salehinss71") ||
+      configured.includes("vercel.app")
+    ) {
+      return "https://salehin.executive-studio.workers.dev";
+    }
+    return configured;
+  })(),
   locale: "en_US",
   language: "en",
   founder: "Salehin",

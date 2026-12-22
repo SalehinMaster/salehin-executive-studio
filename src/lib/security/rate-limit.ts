@@ -39,3 +39,11 @@ export function checkRateLimit(
   existing.count += 1;
   return { allowed: true, retryAfterSeconds: 0 };
 }
+
+export function publicFormRateLimit(request: Request, scope: string, limit = 8) {
+  const ip =
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
+  return checkRateLimit(`public:${scope}:${ip}`, limit, 60 * 60 * 1000);
+}

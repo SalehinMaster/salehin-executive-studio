@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { publicFormRateLimit } from "@/lib/security/rate-limit";
 import { createServiceClient } from "@/utils/supabase/service";
 
 type LeadMagnetBody = {
@@ -16,6 +17,13 @@ const MAGNET_WHITELIST = new Set([
 ]);
 
 export async function POST(request: Request) {
+  const rateLimit = publicFormRateLimit(request, "lead-magnet", 8);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
   let body: LeadMagnetBody;
   try {
     body = (await request.json()) as LeadMagnetBody;

@@ -1,6 +1,6 @@
 # Login and admin control
 
-- Public site: https://studio.salehinss71.workers.dev/
+- Public site: https://salehin.executive-studio.workers.dev/
 - Login: /login
 - User dashboard: /dashboard
 - Admin CRM: /crm

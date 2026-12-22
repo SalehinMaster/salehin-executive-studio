@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { publicFormRateLimit } from "@/lib/security/rate-limit";
 import { BUDGET_RANGE_OPTIONS } from "@/lib/crm/constants";
 import type { BudgetRange, ClientIntakePayload } from "@/lib/crm/types";
 import { createServiceClient } from "@/utils/supabase/service";
@@ -17,6 +18,13 @@ function validatePayload(body: Partial<ClientIntakePayload>): string | null {
 }
 
 export async function POST(request: Request) {
+  const rateLimit = publicFormRateLimit(request, "intake", 5);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
   let body: Partial<ClientIntakePayload>;
   try {
     body = (await request.json()) as Partial<ClientIntakePayload>;

@@ -100,10 +100,10 @@ export default function ContentScheduler() {
     <main className="min-h-screen flex flex-col bg-gradient-to-br from-neutral-900 via-black to-neutral-950 items-center px-2 pb-28 pt-2 relative">
       <div className="w-full max-w-4xl mx-auto mt-6">
         <h1 className="text-3xl md:text-4xl font-bold text-cyan-200 tracking-tight mb-2 drop-shadow-glow">
-          Smart Content Distribution Scheduler
+          Content Planning Calendar
         </h1>
         <p className="text-lg text-amber-100/70 mb-7 max-w-2xl">
-          Instantly schedule your LinkedIn posts based on AI-analyzed “best time to post” windows and readability metrics. Elevate your impact—every post, perfectly timed.
+          Plan LinkedIn post timing and check readability in this browser. This planner does not publish to LinkedIn or save your plan after you reload the page.
         </p>
       </div>
       {/* --- INPUT CARD --- */}
@@ -149,7 +149,7 @@ export default function ContentScheduler() {
                   Analyzing...
                 </span>
               ) : (
-                "Analyze & Schedule"
+                "Analyze & Add to Planner"
               )}
             </button>
           </div>

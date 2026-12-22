@@ -130,7 +130,7 @@ export default function ProfileChecklistLanding() {
       {/* --- MAIN CONTENT --- */}
       <section className="w-full max-w-6xl mx-auto flex flex-col md:flex-row gap-8 md:gap-10 items-stretch justify-center mt-6 md:mt-14 px-2">
         {/* --- GLASSCARD: Checklist PREVIEW --- */}
-        <GlassCard className="flex-1 min-w-[340px] max-w-lg flex flex-col justify-center bg-gradient-to-br from-cyan-950/50 to-cyan-900/20">
+        <GlassCard className="flex-1 min-w-0 w-full max-w-lg flex flex-col justify-center bg-gradient-to-br from-cyan-950/50 to-cyan-900/20">
           <div className="mb-2 flex items-center gap-2">
             <svg className="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" strokeWidth={2.2} stroke="currentColor">
               <path d="M5 13l4 4L19 7" className="stroke-cyan-300" />
@@ -163,7 +163,7 @@ export default function ProfileChecklistLanding() {
         </GlassCard>
 
         {/* --- GLASSCARD: Form --- */}
-        <GlassCard className="flex-1 min-w-[340px] max-w-lg flex flex-col items-center justify-center bg-gradient-to-br from-black/10 to-cyan-900/30 border-cyan-400/25 mt-4 md:mt-0">
+        <GlassCard className="flex-1 min-w-0 w-full max-w-lg flex flex-col items-center justify-center bg-gradient-to-br from-black/10 to-cyan-900/30 border-cyan-400/25 mt-4 md:mt-0">
           {!success ? (
             <form className="w-full" onSubmit={handleSubmit} autoComplete="off">
               <h2 className="text-lg md:text-xl font-bold text-center text-cyan-100 mb-4">

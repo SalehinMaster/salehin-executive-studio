@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { publicFormRateLimit } from "@/lib/security/rate-limit";
 import type { FunnelStep } from "@/lib/crm/types";
 import { createServiceClient } from "@/utils/supabase/service";
 
@@ -19,6 +20,13 @@ type TrackBody = {
 };
 
 export async function POST(request: Request) {
+  const rateLimit = publicFormRateLimit(request, "funnel", 60);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { ok: false, error: "Too many requests. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
   let body: TrackBody;
   try {
     body = (await request.json()) as TrackBody;
