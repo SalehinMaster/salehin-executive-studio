@@ -60,7 +60,7 @@ export function Footer() {
                 href="/"
                 className="focus-ring flex items-center gap-3 font-display text-xl font-semibold tracking-[0.075em] text-foreground uppercase transition-opacity hover:opacity-90"
               >
-                <img src="/logo-full.svg" alt="Salehin Executive Studio" className="h-11 w-auto object-contain" /></Link>
+                <img src="/logo-full.svg" alt="Salehin Executive Studio" className="h-16 w-auto object-contain" /></Link>
               <p className="mt-5 text-sm leading-relaxed text-muted sm:text-base">
                 {footerBrandStatement}
               </p>
