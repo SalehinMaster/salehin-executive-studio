@@ -350,8 +350,8 @@ export default function LinkedInContentCalendarForFoundersPage() {
             Get our plug-and-play, 4-week Google Sheets + Notion template (optimized for founders & teams) with built-in post prompt, analytics, and batching tracker.
           </p>
           <Link
-            href="https://forms.gle/exec-content-calendar"
-            target="_blank"
+            href="/contact"
+           
             rel="noopener noreferrer"
             className="px-8 py-3 mt-2 rounded-2xl font-semibold bg-gradient-to-r from-cyan-800 to-blue-500 text-white shadow-lg hover:from-blue-700 hover:to-blue-400 transition-colors"
           >

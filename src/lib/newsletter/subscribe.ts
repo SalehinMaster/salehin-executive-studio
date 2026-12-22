@@ -69,7 +69,7 @@ export async function subscribeToNewsletter({
   return {
     ok: false,
     error:
-      "Newsletter is not configured yet. Add BREVO_API_KEY and BREVO_NEWSLETTER_LIST_ID, or NEXT_PUBLIC_FORMSPREE_NEWSLETTER_ID.",
+      "Newsletter signup is temporarily unavailable. Please email us instead.",
     status: 503,
   };
 }

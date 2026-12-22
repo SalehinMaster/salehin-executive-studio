@@ -1,4 +1,5 @@
 import { PageWithHub } from "@/components/layout/page-with-hub";
+import { Portfolio } from "@/components/sections/portfolio";
 import { NewsletterCapture } from "@/components/newsletter/newsletter-capture";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -18,6 +19,7 @@ export default function PortfolioPage() {
       description="We are new and do not claim verified client case studies yet. The concepts below are illustrative samples, not commissioned client work or results."
       showNewsletterOnCta={false}
     >
+      <Portfolio />
       <NewsletterCapture
         source="portfolio"
         inputId="portfolio-newsletter-email"

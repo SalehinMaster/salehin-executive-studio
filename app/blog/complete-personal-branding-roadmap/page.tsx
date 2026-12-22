@@ -396,11 +396,11 @@ export default function CompletePersonalBrandingRoadmapPage() {
             Enroll in the 2026 Personal Brand Masterclass
           </h2>
           <p className="text-center max-w-xl mx-auto mb-5 text-neutral-300 text-lg">
-            Fast-track your reputation, revenue, and global impact. <span className="text-blue-200 font-semibold">Join our exclusive masterclass</span> for elite founders and executives—tight cohorts, hands-on frameworks, private expert Q&A.
+            Build your reputation with a clear, consistent system. <span className="text-blue-200 font-semibold">Request a profile audit</span> and start with a small, clearly scoped starter.
           </p>
           <Link
-            href="https://forms.gle/personal-brand-masterclass"
-            target="_blank"
+            href="/contact"
+           
             rel="noopener noreferrer"
             className="px-8 py-3 mt-2 rounded-2xl font-semibold bg-gradient-to-r from-cyan-800 to-blue-500 text-white shadow-lg hover:from-blue-700 hover:to-blue-400 transition-colors"
           >

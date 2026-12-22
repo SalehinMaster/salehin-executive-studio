@@ -24,6 +24,14 @@ export function SupportCenter({ faqs }: SupportCenterProps) {
 
   function handleTicketSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(
+      `Support request: ${String(data.get("ticket-subject") ?? "Help needed")}`,
+    );
+    const body = encodeURIComponent(
+      `${String(data.get("message") ?? "")}\n\nPriority: ${String(data.get("priority") ?? "normal")}`,
+    );
+    window.location.href = `mailto:salehinss71@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   }
 
@@ -100,18 +108,18 @@ export function SupportCenter({ faqs }: SupportCenterProps) {
             Request help from client success
           </h2>
           <p className="mt-3 max-w-xl text-sm text-muted">
-            This form is a placeholder for your ticketing integration (Zendesk,
-            Intercom, or Linear). Submissions are not sent until connected.
+            This form opens your own email app — nothing is stored on this
+            website. You can also write directly to salehinss71@gmail.com.
           </p>
 
           {submitted ? (
             <div className="mt-8 rounded-lg border border-primary/30 bg-primary/10 px-5 py-6">
               <p className="text-sm font-medium text-foreground">
-                Ticket placeholder received
+                Your email app should now be open
               </p>
               <p className="mt-2 text-sm text-muted">
-                Wire this form to your support API to create real tickets. For
-                urgent issues, email your strategist directly.
+                Please press send in your email app to reach us. We aim to
+                reply within two business days.
               </p>
               <Button
                 type="button"
@@ -154,7 +162,7 @@ export function SupportCenter({ faqs }: SupportCenterProps) {
                 />
               </div>
               <Button type="submit" className="w-full sm:w-auto">
-                Submit ticket (placeholder)
+                Open email to send
               </Button>
             </form>
           )}

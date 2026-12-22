@@ -1,4 +1,5 @@
 import { PageWithHub } from "@/components/layout/page-with-hub";
+import { Services } from "@/components/sections/services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
@@ -15,6 +16,8 @@ export default function ServicesPage() {
       ctaLocation="services"
       title="Services"
       description="Start with an Executive Profile Starter, then choose a fuller sprint or monthly support only if the first delivery is useful."
-    />
+    >
+      <Services />
+    </PageWithHub>
   );
 }

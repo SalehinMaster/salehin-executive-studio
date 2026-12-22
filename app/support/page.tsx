@@ -16,7 +16,7 @@ export default function SupportCenterPage() {
   return (
     <PageShell
       title="Support center"
-      description="Answers to common questions and a ticket placeholder for client success routing."
+      description="Answers to common questions and a direct email route for help."
     >
       <div className="mb-8 flex flex-wrap gap-3">
         <ButtonLink href="/knowledge" variant="secondary">

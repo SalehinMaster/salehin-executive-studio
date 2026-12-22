@@ -235,8 +235,8 @@ function FloatingCTA() {
           Get our 2026 AI Content Playbook—plus deep-dive tool reviews & growth hacks straight to your inbox.
         </p>
         <Link
-          href="https://forms.gle/lead-magnet-link"
-          target="_blank"
+          href="/contact"
+         
           rel="noopener noreferrer"
           className="px-6 py-2 rounded-xl font-semibold bg-gradient-to-r from-cyan-800 to-blue-500 text-white shadow-lg hover:from-blue-700 hover:to-blue-400 transition-colors text-sm w-full block text-center"
         >
@@ -442,8 +442,8 @@ export default function BestAiToolsLinkedinPage() {
             Access exclusive AI tool reviews, next-gen growth scripts, and plug-and-play frameworks for LinkedIn dominance.
           </p>
           <Link
-            href="https://forms.gle/lead-magnet-link"
-            target="_blank"
+            href="/contact"
+           
             rel="noopener noreferrer"
             className="px-8 py-3 mt-2 rounded-2xl font-semibold bg-gradient-to-r from-cyan-800 to-blue-500 text-white shadow-lg hover:from-blue-700 hover:to-blue-400 transition-colors"
           >

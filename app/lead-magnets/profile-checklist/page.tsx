@@ -24,10 +24,12 @@ export default function ProfileChecklistLanding() {
 
   // --- Supabase Client Init (client-side, safe) ---
   // NOTE: In prod, move keys to env + route/api; here for demo.
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL || "",
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ""
-  );
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  const supabase =
+    supabaseUrl && supabaseAnonKey
+      ? createClient(supabaseUrl, supabaseAnonKey)
+      : null;
 
   // --- Form submit handler ---
   async function handleSubmit(e: React.FormEvent) {
@@ -41,8 +43,15 @@ export default function ProfileChecklistLanding() {
       setLoading(false);
       return;
     }
+    if (!supabase) {
+      setErrorMsg(
+        "This checklist is temporarily unavailable. Please email salehinss71@gmail.com and we will help.",
+      );
+      setLoading(false);
+      return;
+    }
     try {
-      const { error } = await supabase.from("leads").insert([
+      const { error } = await supabase.from("crm_leads").insert([
         {
           email,
           first_name: firstName.trim() ? firstName.trim() : null,

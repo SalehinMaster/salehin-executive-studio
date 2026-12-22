@@ -99,7 +99,7 @@ export default function ContentScheduler() {
   return (
     <main className="min-h-screen flex flex-col bg-gradient-to-br from-neutral-900 via-black to-neutral-950 items-center px-2 pb-28 pt-2 relative">
       <div className="w-full max-w-4xl mx-auto mt-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-amber-200 tracking-tight mb-2 drop-shadow-glow">
+        <h1 className="text-3xl md:text-4xl font-bold text-cyan-200 tracking-tight mb-2 drop-shadow-glow">
           Smart Content Distribution Scheduler
         </h1>
         <p className="text-lg text-amber-100/70 mb-7 max-w-2xl">
@@ -110,7 +110,7 @@ export default function ContentScheduler() {
       <GlassCard className="max-w-2xl w-full mb-12 p-7 bg-gradient-to-br from-neutral-900/80 to-zinc-900/40 border-amber-400/30 shadow-gold-glow">
         <form onSubmit={handleSchedule} className="flex flex-col gap-5">
           <textarea
-            className="w-full min-h-[90px] p-3 rounded-xl bg-neutral-900/70 border border-amber-400/20 focus:border-amber-300 outline-none text-base text-amber-100 font-medium transition-all shadow-gold-glow resize-none"
+            className="w-full min-h-[90px] p-3 rounded-xl bg-neutral-900/70 border border-amber-400/20 focus:border-cyan-300 outline-none text-base text-amber-100 font-medium transition-all shadow-gold-glow resize-none"
             placeholder="Paste or write your LinkedIn post draft..."
             value={content}
             onChange={e => setContent(e.target.value)}
@@ -120,13 +120,13 @@ export default function ContentScheduler() {
           />
           <div className="flex flex-col md:flex-row gap-4 md:items-end">
             <div className="flex flex-1 flex-col gap-1">
-              <label className="text-amber-200 text-sm font-semibold mb-1" htmlFor="datetime">
+              <label className="text-cyan-200 text-sm font-semibold mb-1" htmlFor="datetime">
                 Target Date &amp; Time (2026)
               </label>
               <input
                 id="datetime"
                 type="datetime-local"
-                className="bg-neutral-900/60 border border-amber-300/15 rounded-xl px-3 py-2 text-amber-100 font-semibold w-full focus:border-amber-200 outline-none transition-all"
+                className="bg-neutral-900/60 border border-cyan-300/15 rounded-xl px-3 py-2 text-amber-100 font-semibold w-full focus:border-cyan-200 outline-none transition-all"
                 value={scheduledAt}
                 onChange={e => setScheduledAt(e.target.value)}
                 min={dayjs().format("YYYY-MM-DDTHH:mm")}
@@ -138,7 +138,7 @@ export default function ContentScheduler() {
             </div>
             <button
               type="submit"
-              className={`mt-2 md:mt-0 px-8 py-3 rounded-xl bg-gradient-to-br from-amber-200/90 to-yellow-400/80 text-black font-bold shadow-gold-glow text-lg hover:scale-105 focus:outline-none transition duration-200 ring-1 ring-amber-300/20 cta-neon ${
+              className={`mt-2 md:mt-0 px-8 py-3 rounded-xl bg-gradient-to-br from-cyan-200/90 to-yellow-400/80 text-black font-bold shadow-gold-glow text-lg hover:scale-105 focus:outline-none transition duration-200 ring-1 ring-cyan-300/20 cta-neon ${
                 analyzing ? "opacity-50 cursor-not-allowed" : ""
               }`}
               disabled={analyzing || !content.trim() || !scheduledAt}
@@ -157,15 +157,15 @@ export default function ContentScheduler() {
       </GlassCard>
 
       {/* --- CALENDAR CARD --- */}
-      <GlassCard className="w-full max-w-6xl px-0 md:px-5 py-7 mb-6 bg-gradient-to-br from-neutral-950/80 via-zinc-900/75 to-black/85 border-amber-200/10 shadow-gold-glow">
-        <h2 className="text-lg md:text-2xl font-bold text-amber-200 mb-6 px-7">
+      <GlassCard className="w-full max-w-6xl px-0 md:px-5 py-7 mb-6 bg-gradient-to-br from-neutral-950/80 via-zinc-900/75 to-black/85 border-cyan-200/10 shadow-gold-glow">
+        <h2 className="text-lg md:text-2xl font-bold text-cyan-200 mb-6 px-7">
           Content Calendar <span className="text-amber-100/60 text-base font-medium">(Weekly view & Prime windows)</span>
         </h2>
         <div className="overflow-x-auto">
           <table className="min-w-[800px] border-separate border-spacing-y-2 select-none">
             <thead>
               <tr>
-                <th className="text-amber-200/70 text-base font-semibold pb-1 text-left pl-6 pr-2">Time</th>
+                <th className="text-cyan-200/70 text-base font-semibold pb-1 text-left pl-6 pr-2">Time</th>
                 {DAYS.map((d, i) => (
                   <th key={d} className="text-amber-100/60 text-base font-semibold pb-1 px-2 text-center">
                     {d}
@@ -176,7 +176,7 @@ export default function ContentScheduler() {
             <tbody>
               {timeSlots.map(hour => (
                 <tr key={hour}>
-                  <td className="text-amber-300/70 font-mono font-semibold text-sm pr-3 pl-6 align-top whitespace-nowrap">
+                  <td className="text-cyan-300/70 font-mono font-semibold text-sm pr-3 pl-6 align-top whitespace-nowrap">
                     {hour.toString().padStart(2, "0")}:00
                   </td>
                   {DAYS.map(day => {
@@ -185,10 +185,10 @@ export default function ContentScheduler() {
                       <td key={day + hour} className="align-top px-2 min-w-[130px]">
                         {scheduledPost ? (
                           <div className="scheduled-card bg-gradient-to-br from-amber-900/70 via-yellow-900/80 to-neutral-900/60 border border-amber-400/20 rounded-xl p-3 shadow-gold-glow animate-fade-in">
-                            <div className="text-xs text-amber-200/80 font-semibold flex items-center gap-2 mb-1">
+                            <div className="text-xs text-cyan-200/80 font-semibold flex items-center gap-2 mb-1">
                               <span className="inline-block w-2 h-2 rounded-full bg-amber-400/70" />
                               {dayjs(scheduledPost.scheduledAt).format("ddd, MMM D")}
-                              <span className="ml-auto text-amber-300 font-bold">{dayjs(scheduledPost.scheduledAt).format("HH:mm")}</span>
+                              <span className="ml-auto text-cyan-300 font-bold">{dayjs(scheduledPost.scheduledAt).format("HH:mm")}</span>
                             </div>
                             <div className="text-amber-100 font-medium text-sm mb-2 line-clamp-2 break-words">
                               “{scheduledPost.content.length > 54
@@ -197,13 +197,13 @@ export default function ContentScheduler() {
                             </div>
                             <div className="flex flex-col gap-1">
                               <span className="text-xs text-amber-400 font-semibold flex items-center gap-1">
-                                <svg className="w-4 h-4 text-amber-300 inline" fill="none" viewBox="0 0 20 20" stroke="currentColor" strokeWidth={2}>
+                                <svg className="w-4 h-4 text-cyan-300 inline" fill="none" viewBox="0 0 20 20" stroke="currentColor" strokeWidth={2}>
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M10 6v4l2.5 2.5" />
-                                  <circle cx="10" cy="10" r="8" className="stroke-amber-300/70" />
+                                  <circle cx="10" cy="10" r="8" className="stroke-cyan-300/70" />
                                 </svg>
                                 {scheduledPost.bestTime}
                               </span>
-                              <span className="text-xs text-yellow-300/90 font-semibold">Readability: {scheduledPost.readability}</span>
+                              <span className="text-xs text-violet-300/90 font-semibold">Readability: {scheduledPost.readability}</span>
                             </div>
                           </div>
                         ) : (
@@ -238,21 +238,21 @@ export default function ContentScheduler() {
         .glass-card {
           background: inherit;
           border-radius: 1.25rem;
-          box-shadow: 0 6px 44px 0 #ffe08822, 0 2px 8px 0 #000b;
+          box-shadow: 0 6px 44px 0 #22d3ee22, 0 2px 8px 0 #000b;
           backdrop-filter: blur(16px) saturate(1.14);
         }
         .cta-neon {
-          box-shadow: 0 0 20px 2px #ffd96699, 0 0 8px 1.5px #ffe08855;
+          box-shadow: 0 0 20px 2px #ffd96699, 0 0 8px 1.5px #22d3ee55;
         }
         .shadow-gold-glow {
-          box-shadow: 0 0 32px 1.6px #ffd96633, 0 0 9px 1.2px #ffe08855;
+          box-shadow: 0 0 32px 1.6px #ffd96633, 0 0 9px 1.2px #22d3ee55;
         }
         .drop-shadow-glow {
-          text-shadow: 0 1.5px 14px #ffe08877, 0 1px 6px #ffe08866;
+          text-shadow: 0 1.5px 14px #22d3ee77, 0 1px 6px #22d3ee66;
         }
         .loader {
-          border: 4px solid #ffe08855;
-          border-top: 4px solid #ffe088ee;
+          border: 4px solid #22d3ee55;
+          border-top: 4px solid #22d3eeee;
           border-radius: 9999px;
           width: 1.4em;
           height: 1.4em;

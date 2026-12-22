@@ -321,8 +321,8 @@ export default function HowAIImprovesLinkedInContentPage() {
             Looking to scale your impact—and stand out from “cookie-cutter” AI posts? Get access to our exclusive <span className="text-cyan-200 font-semibold">LinkedIn AI Content Vault:</span> <b>curated prompts, voice match guides, and strategic post frameworks for next-level results.</b>
           </p>
           <Link
-            href="https://forms.gle/lead-magnet-link" // Replace with live signup
-            target="_blank"
+            href="/contact"
+           
             rel="noopener noreferrer"
             className="px-8 py-3 mt-2 rounded-2xl font-semibold bg-gradient-to-r from-cyan-800 to-blue-500 text-white shadow-lg hover:from-blue-700 hover:to-blue-400 transition-colors"
           >

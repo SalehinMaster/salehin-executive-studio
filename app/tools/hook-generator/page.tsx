@@ -84,11 +84,11 @@ export default function HookGeneratorPage() {
     <main className="min-h-screen bg-gradient-to-br from-black via-neutral-950 to-neutral-900 flex flex-col py-12 px-4 md:px-0 items-center">
       {/* Title + Subtitle */}
       <GlassCard className="max-w-2xl mb-10 flex flex-col items-center text-center bg-gradient-to-br from-neutral-900/95 via-zinc-900/80 to-black/70 border-neutral-800/80">
-        <h1 className="text-3xl md:text-4xl font-black text-[#ffe088] drop-shadow-glow uppercase tracking-tight mb-2">
+        <h1 className="text-3xl md:text-4xl font-black text-[#22d3ee] drop-shadow-glow uppercase tracking-tight mb-2">
           Live LinkedIn Hook Generator
         </h1>
         <p className="text-neutral-300/80 text-lg max-w-xl mx-auto font-medium">
-          Instantly generate <span className="text-[#ffe088] font-bold">premium LinkedIn hooks</span> for your posts. Supercharge reach, impressions, and engagement using AI-tuned, 2026-ready templates. <br className="hidden md:inline" />
+          Instantly generate <span className="text-[#22d3ee] font-bold">premium LinkedIn hooks</span> for your posts. Supercharge reach, impressions, and engagement using AI-tuned, 2026-ready templates. <br className="hidden md:inline" />
         </p>
       </GlassCard>
 
@@ -108,7 +108,7 @@ export default function HookGeneratorPage() {
                 Topic or Niche
               </label>
               <input
-                className="rounded-xl bg-neutral-900/60 border border-neutral-700 px-4 py-2.5 text-lg text-[#ffe088] font-semibold ring-amber-300/20 focus:outline-none focus:ring-2 focus:ring-amber-300/60 transition"
+                className="rounded-xl bg-neutral-900/60 border border-neutral-700 px-4 py-2.5 text-lg text-[#22d3ee] font-semibold ring-cyan-300/20 focus:outline-none focus:ring-2 focus:ring-cyan-300/60 transition"
                 type="text"
                 placeholder="E.g. Personal Branding, B2B Sales, SaaS Growth"
                 value={topic}
@@ -123,12 +123,12 @@ export default function HookGeneratorPage() {
                 Tone
               </label>
               <select
-                className="rounded-xl bg-neutral-900/60 border border-neutral-700 px-4 py-2.5 text-lg text-[#ffe088] font-semibold ring-amber-300/20 focus:outline-none focus:ring-2 focus:ring-amber-300/60 transition cursor-pointer"
+                className="rounded-xl bg-neutral-900/60 border border-neutral-700 px-4 py-2.5 text-lg text-[#22d3ee] font-semibold ring-cyan-300/20 focus:outline-none focus:ring-2 focus:ring-cyan-300/60 transition cursor-pointer"
                 value={tone}
                 onChange={e => setTone(e.target.value)}
               >
                 {TONES.map(t => (
-                  <option className="bg-neutral-950 text-[#ffe088] font-semibold" key={t.value} value={t.value}>
+                  <option className="bg-neutral-950 text-[#22d3ee] font-semibold" key={t.value} value={t.value}>
                     {t.label}
                   </option>
                 ))}
@@ -137,12 +137,12 @@ export default function HookGeneratorPage() {
           </div>
           <button
             type="submit"
-            className="mt-4 w-full flex justify-center items-center py-3 rounded-xl bg-gradient-to-r from-[#ffe088] via-yellow-300 to-amber-300 text-black font-semibold text-lg shadow-md hover:scale-105 focus:ring-2 focus:ring-amber-300/40 transition active:brightness-95 gold-glow ring-1 ring-[#ffe08822]"
+            className="mt-4 w-full flex justify-center items-center py-3 rounded-xl bg-gradient-to-r from-[#22d3ee] via-violet-300 to-cyan-300 text-black font-semibold text-lg shadow-md hover:scale-105 focus:ring-2 focus:ring-cyan-300/40 transition active:brightness-95 gold-glow ring-1 ring-[#22d3ee22]"
             disabled={loading}
           >
             {loading ? (
               <span className="flex gap-2 items-center">
-                <span className="loader w-6 h-6 border-4 border-yellow-300 border-r-yellow-100 animate-spin"></span>
+                <span className="loader w-6 h-6 border-4 border-violet-300 border-r-yellow-100 animate-spin"></span>
                 Generating hooks...
               </span>
             ) : (
@@ -159,9 +159,9 @@ export default function HookGeneratorPage() {
           <div className="flex flex-col gap-5 animate-fade-in">
             {[...Array(5)].map((_, idx) => (
               <GlassCard key={idx} className="relative overflow-hidden p-6 flex items-center min-h-[85px] bg-gradient-to-br from-yellow-900/5 to-neutral-900/30">
-                <div className="w-10/12 h-6 bg-gradient-to-r from-[#ffe08833] via-[#ffe08855] to-[#ffe08811] rounded mb-2 animate-skeleton mb-3"></div>
-                <div className="w-7/12 h-5 bg-gradient-to-r from-[#ffe08844] via-[#ffe08822] to-[#ffe08800] rounded animate-skeleton"></div>
-                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-neutral-100/0 to-[#ffe08808] pointer-events-none" />
+                <div className="w-10/12 h-6 bg-gradient-to-r from-[#22d3ee33] via-[#22d3ee55] to-[#22d3ee11] rounded mb-2 animate-skeleton mb-3"></div>
+                <div className="w-7/12 h-5 bg-gradient-to-r from-[#22d3ee44] via-[#22d3ee22] to-[#22d3ee00] rounded animate-skeleton"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-neutral-100/0 to-[#22d3ee08] pointer-events-none" />
               </GlassCard>
             ))}
           </div>
@@ -171,15 +171,15 @@ export default function HookGeneratorPage() {
             {hooks.map((hook, idx) => (
               <GlassCard
                 key={idx}
-                className="relative flex flex-col gap-3 p-7 pl-8 pr-11 bg-gradient-to-br from-neutral-900/90 to-amber-900/15 border-amber-200/15 shadow-lg"
+                className="relative flex flex-col gap-3 p-7 pl-8 pr-11 bg-gradient-to-br from-neutral-900/90 to-amber-900/15 border-cyan-200/15 shadow-lg"
               >
                 <div className="flex items-start justify-between">
-                  <span className="text-lg text-[#ffe088] font-semibold drop-shadow-glow leading-snug break-words">
+                  <span className="text-lg text-[#22d3ee] font-semibold drop-shadow-glow leading-snug break-words">
                     {hook}
                   </span>
                   <button
                     onClick={() => handleCopy(idx, hook)}
-                    className={`ml-4 p-2 rounded-xl bg-neutral-900/60 hover:bg-neutral-800 active:bg-neutral-800 transition border border-amber-400/30 text-[#ffe088] shadow-gold-glow flex flex-row items-center justify-center relative outline-none focus:ring-2 focus:ring-amber-300/30`}
+                    className={`ml-4 p-2 rounded-xl bg-neutral-900/60 hover:bg-neutral-800 active:bg-neutral-800 transition border border-amber-400/30 text-[#22d3ee] shadow-gold-glow flex flex-row items-center justify-center relative outline-none focus:ring-2 focus:ring-cyan-300/30`}
                     title="Copy to Clipboard"
                   >
                     <svg
@@ -189,11 +189,11 @@ export default function HookGeneratorPage() {
                       strokeWidth={2}
                       viewBox="0 0 24 24"
                     >
-                      <rect x="9" y="9" width="13" height="13" rx="3" className="stroke-[#ffe088]/80" />
-                      <rect x="3" y="3" width="13" height="13" rx="3" className="stroke-[#ffe088]/40" />
+                      <rect x="9" y="9" width="13" height="13" rx="3" className="stroke-[#22d3ee]/80" />
+                      <rect x="3" y="3" width="13" height="13" rx="3" className="stroke-[#22d3ee]/40" />
                     </svg>
                     {copiedIdx === idx && (
-                      <span className="absolute left-[110%] top-1/2 -translate-y-1/2 min-w-[78px] text-xs px-3 py-1.5 bg-black/80 text-[#ffe088] border border-[#ffe08855] rounded-xl ml-2 shadow-gold-glow transition animate-fade-in">
+                      <span className="absolute left-[110%] top-1/2 -translate-y-1/2 min-w-[78px] text-xs px-3 py-1.5 bg-black/80 text-[#22d3ee] border border-[#22d3ee55] rounded-xl ml-2 shadow-gold-glow transition animate-fade-in">
                         Copied!
                       </span>
                     )}
@@ -219,18 +219,18 @@ export default function HookGeneratorPage() {
         .glass-card {
           background: inherit;
           border-radius: 1.3rem;
-          box-shadow: 0 6px 44px 0 #ffe08822, 0 1.5px 0px 0 #000a;
+          box-shadow: 0 6px 44px 0 #22d3ee22, 0 1.5px 0px 0 #000a;
           backdrop-filter: blur(16px) saturate(1.14);
         }
         .drop-shadow-glow {
-          text-shadow: 0 2px 22px #ffe08877, 0 1px 8px #ffe08855;
+          text-shadow: 0 2px 22px #22d3ee77, 0 1px 8px #22d3ee55;
         }
         .gold-glow, .shadow-gold-glow {
-          box-shadow: 0 0 24px 1.2px #ffe08844, 0 0 8px 1px #ffe08855;
+          box-shadow: 0 0 24px 1.2px #22d3ee44, 0 0 8px 1px #22d3ee55;
         }
         .loader {
-          border: 4px solid #ffe08866;
-          border-top: 4px solid #ffe088;
+          border: 4px solid #22d3ee66;
+          border-top: 4px solid #22d3ee;
           border-radius: 9999px;
           width: 1.7em;
           height: 1.7em;
@@ -240,7 +240,7 @@ export default function HookGeneratorPage() {
         .animate-skeleton {
           position: relative;
           overflow: hidden;
-          background: linear-gradient(90deg, #222 8%, #ffe0881a 38%, #222 64%);
+          background: linear-gradient(90deg, #222 8%, #22d3ee1a 38%, #222 64%);
           background-size: 600% 100%;
           animation: skeleton-move 1.17s linear infinite;
         }

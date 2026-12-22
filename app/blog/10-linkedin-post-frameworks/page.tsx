@@ -221,7 +221,7 @@ export default function Page() {
           hook="Most people get this entirely wrong about [industry/problem]."
           body="Present the mainstream belief. Gently dismantle it with data or a personal story. Explain why your 'contrarian' insight actually delivers better results—grounded in real evidence."
           cta="What do you think—does the old way still work, or are we overdue for a rethink?"
-          example={`Hook: Most people still post on LinkedIn at 9am—assuming that's peak visibility. Here's what's changed.\n\nBody: For years, 'post early' was gospel. But in 2026, more B2B buyers browse after hours. My data from 100+ SaaS founders: evening posts (7-9pm) get 33% more engagement. Here's why…\n\nCTA: When do you actually check the feed? Surprised by this data?"`}
+          example={`Hook: Most people still post on LinkedIn at 9am—assuming that's peak visibility. Here's what's changed.\n\nBody: For years, 'post early' was gospel. But in 2026, more B2B buyers browse after hours. Evening posts (7-9pm) may reach a different audience. Here's what to test…\n\nCTA: When do you actually check the feed? Surprised by this data?"`}
           accent="from-fuchsia-600/30 via-blue-800/60 to-black/70"
         />
 
@@ -231,7 +231,7 @@ export default function Page() {
           hook="How [Client/You] Achieved [Result] in [Short Timeframe]"
           body="State the goal. Share step-by-step actions taken (brief, actionable). Conclude with a measurable result and the real driver of success—not just the surface tactic."
           cta="Who else is using a similar approach—or what's your top lesson here?"
-          example={`Hook: How a solopreneur booked $50k from LinkedIn in 90 days—no ad spend.\n\nBody: 1) Profile overhaul: targeted keywords + portfolio. 2) Strategic daily commenting. 3) Weekly value-drop posts (using this exact framework). Result: 34 inbound leads, 6 closed deals. The twist? 80% came from just *two* thought leadership threads.\n\nCTA: Anyone want the full breakdown? Drop a 🔥 below."`}
+          example={`Hook: What a solopreneur changed on LinkedIn in 90 days—no ad spend.\n\nBody: 1) Profile overhaul: targeted keywords + portfolio. 2) Strategic daily commenting. 3) Weekly value-drop posts (using this exact framework). The lesson? A few strong threads can carry the whole plan.\n\nCTA: Anyone want the full breakdown? Drop a 🔥 below."`}
           accent="from-cyan-500/25 via-violet-500/25 to-blue-700/40"
         />
 
@@ -364,8 +364,8 @@ export default function Page() {
             Unlock our full 2026 template vault: <span className="text-cyan-200 font-semibold">copy-and-paste hooks, weekly planners, and engagement trackers—built for next-gen LinkedIn growth.</span>
           </p>
           <Link
-            href="https://forms.gle/lead-magnet-link" // Replace with actual lead magnet sign-up or Formspree when live
-            target="_blank"
+            href="/contact"
+           
             rel="noopener noreferrer"
             className="px-8 py-3 mt-2 rounded-2xl font-semibold bg-gradient-to-r from-cyan-800 to-blue-500 text-white shadow-lg hover:from-blue-700 hover:to-blue-400 transition-colors"
           >

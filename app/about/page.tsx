@@ -15,6 +15,33 @@ export default function AboutPage() {
       ctaLocation="about"
       title="About"
       description="Salehin Executive Studio is a new, founder-led service for busy leaders. We help with profile positioning and approval-ready content, without fake proof or guaranteed outcomes."
-    />
+    >
+      <section className="mx-auto grid max-w-5xl gap-4 pb-4 sm:grid-cols-3 sm:gap-5">
+        {[
+          {
+            title: "Who it is for",
+            body: "Company owners, founders, chairmen, CEOs, businessmen, general managers and senior executives who have experience worth sharing but no time to write and manage content every day.",
+          },
+          {
+            title: "How we work",
+            body: "You share a short voice note or brief. We prepare profile wording, posts and visuals in your voice. You review the exact text and approve before anything is published.",
+          },
+          {
+            title: "What we will not do",
+            body: "No fake testimonials, invented client results, password requests, mass messaging or guaranteed followers, leads or income. Sample work on this site is labelled as sample work.",
+          },
+        ].map((item) => (
+          <article
+            key={item.title}
+            className="rounded-2xl border border-border bg-surface/40 p-6"
+          >
+            <h2 className="font-display text-xl font-medium text-foreground">
+              {item.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{item.body}</p>
+          </article>
+        ))}
+      </section>
+    </PageWithHub>
   );
 }

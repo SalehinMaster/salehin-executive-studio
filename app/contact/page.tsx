@@ -12,7 +12,7 @@ export const metadata = createPageMetadata({
 });
 
 const inputClass =
-  "w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary/60";
+  "focus-ring min-h-11 w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm text-foreground transition focus:border-primary/60";
 
 export default function ContactPage() {
   return (
@@ -65,7 +65,7 @@ export default function ContactPage() {
               <textarea className={inputClass} name="Message" rows={5} required placeholder="For example: my profile is inactive and I have no time to write posts." />
             </label>
             <div className="sm:col-span-2">
-              <button type="submit" className="rounded-xl bg-gradient-brand px-6 py-3 text-sm font-semibold text-foreground shadow-glow-primary transition hover:opacity-95">
+              <button type="submit" className="focus-ring min-h-11 rounded-xl bg-gradient-brand px-6 py-3 text-sm font-semibold text-foreground shadow-glow-primary transition hover:opacity-95">
                 Open email to send request
               </button>
               <p className="mt-3 text-xs leading-relaxed text-muted">

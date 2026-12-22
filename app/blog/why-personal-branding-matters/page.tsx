@@ -133,7 +133,7 @@ export default function WhyPersonalBrandingMattersPage() {
         <div className="flex flex-col md:flex-row gap-8">
           {/* Left: Case Summary */}
           <GlassCard className="flex-1 bg-gradient-to-b from-black/70 via-blue-950/40 to-black/80 p-7 border-blue-400/10 shadow-2xl">
-            <h3 className="text-xl font-bold text-cyan-100 mb-2">Profile: SaaS Founder, $10M ARR</h3>
+            <h3 className="text-xl font-bold text-cyan-100 mb-2">Illustrative profile: SaaS founder</h3>
             <ul className="list-disc pl-5 text-neutral-100 space-y-2 text-base mb-3">
               <li>
                 <span className="font-semibold text-cyan-300">From Zero to Inbound Engine:</span> Previously relied on cold outreach, conferences, and agency referrals. No LinkedIn audience; little founder presence.

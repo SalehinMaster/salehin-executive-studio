@@ -25,9 +25,12 @@ function GlassCard({
 
 // --- SUPABASE CLIENT STUB: Replace with your project config ---
 import { createClient } from "@supabase/supabase-js";
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+const supabase =
+  supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey)
+    : null;
 
 export default function ThirtyDayBrandingPlanPage() {
   // --- State
@@ -96,6 +99,13 @@ export default function ThirtyDayBrandingPlanPage() {
       return;
     }
 
+    if (!supabase) {
+      setError(
+        "This download is temporarily unavailable. Please email salehinss71@gmail.com and we will help.",
+      );
+      setLoading(false);
+      return;
+    }
     try {
       const { error: insertError } = await supabase
         .from("30_day_branding_plan")
@@ -124,13 +134,13 @@ export default function ThirtyDayBrandingPlanPage() {
         aria-hidden
         className="pointer-events-none absolute -z-10 top-0 left-1/2 -translate-x-1/2 w-[96vw] h-[700px] rounded-[60px] blur-3xl opacity-70"
         style={{
-          background: "radial-gradient(ellipse at top, #2067d9 30%, #cac091 64%, transparent 85%)",
+          background: "radial-gradient(ellipse at top, #2067d9 30%, #7c3aed 64%, transparent 85%)",
         }}
       />
 
       {/* --- HEADER --- */}
       <header className="w-full max-w-4xl pt-14 md:pt-20 pb-4 mx-auto text-center">
-        <h1 className="text-3xl md:text-4xl font-black bg-gradient-to-r from-[#ffe088] via-[#f5daaf] to-[#276fef] inline-block text-transparent bg-clip-text drop-shadow-lg mb-2 tracking-tight">
+        <h1 className="text-3xl md:text-4xl font-black bg-gradient-to-r from-[#22d3ee] via-[#c4b5fd] to-[#276fef] inline-block text-transparent bg-clip-text drop-shadow-lg mb-2 tracking-tight">
           30-Day<br className="sm:hidden" /> Personal Branding Plan
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-neutral-100/80 font-semibold">
@@ -141,13 +151,13 @@ export default function ThirtyDayBrandingPlanPage() {
 
       {/* --- TIMELINE PREVIEW --- */}
       <section className="w-full max-w-5xl flex flex-col items-center mt-7 md:mt-14 px-2">
-        <GlassCard className="w-full py-8 px-5 md:px-12 flex flex-col items-center bg-gradient-to-br from-[#14192a]/70 to-[#131f40]/30 border border-[#ffe088]/20 relative">
+        <GlassCard className="w-full py-8 px-5 md:px-12 flex flex-col items-center bg-gradient-to-br from-[#14192a]/70 to-[#131f40]/30 border border-[#22d3ee]/20 relative">
           <div className="flex items-center gap-3 mb-3">
-            <svg className="w-7 h-7 text-[#ffe088] drop-shadow-[0_0_14px_#ffe08877]" fill="none" viewBox="0 0 24 24" strokeWidth={2.2} stroke="currentColor">
-              <circle cx="12" cy="12" r="10" className="stroke-[#ffe088]/70" />
-              <path d="M8 13s1.5 2 4 2 4-2 4-2" className="stroke-[#ffe088]" />
+            <svg className="w-7 h-7 text-[#22d3ee] drop-shadow-[0_0_14px_#22d3ee77]" fill="none" viewBox="0 0 24 24" strokeWidth={2.2} stroke="currentColor">
+              <circle cx="12" cy="12" r="10" className="stroke-[#22d3ee]/70" />
+              <path d="M8 13s1.5 2 4 2 4-2 4-2" className="stroke-[#22d3ee]" />
             </svg>
-            <span className="uppercase text-xs tracking-widest text-[#ffe088] font-semibold">
+            <span className="uppercase text-xs tracking-widest text-[#22d3ee] font-semibold">
               Preview
             </span>
           </div>
@@ -167,7 +177,7 @@ export default function ThirtyDayBrandingPlanPage() {
                   {/* Connector Lines */}
                   {idx !== 0 && (
                     <span
-                      className="absolute left-1/2 -translate-x-1/2 -top-8 md:-left-8 md:top-1/2 md:-translate-y-1/2 md:translate-x-0 h-10 md:w-10 border-t md:border-l border-dashed border-[#ffe088]/40"
+                      className="absolute left-1/2 -translate-x-1/2 -top-8 md:-left-8 md:top-1/2 md:-translate-y-1/2 md:translate-x-0 h-10 md:w-10 border-t md:border-l border-dashed border-[#22d3ee]/40"
                       style={{
                         width: idx === 0 ? 0 : "50px",
                         height: idx === 0 ? 0 : (idx % 2 === 0 ? "36px" : "24px"),
@@ -179,7 +189,7 @@ export default function ThirtyDayBrandingPlanPage() {
                     className={
                       "rounded-full w-12 h-12 flex items-center justify-center border-2 drop-shadow-lg mb-2 " +
                       (item.highlight
-                        ? "bg-gradient-to-br from-[#ffe088]/80 to-[#276fef]/70 border-[#ffe088]"
+                        ? "bg-gradient-to-br from-[#22d3ee]/80 to-[#276fef]/70 border-[#22d3ee]"
                         : "bg-gradient-to-br from-[#122e39]/70 to-[#183047]/60 border-blue-500/40")
                     }
                   >
@@ -194,7 +204,7 @@ export default function ThirtyDayBrandingPlanPage() {
                       Day {item.day}
                     </span>
                   </div>
-                  <div className="mt-1 text-base md:text-lg font-bold text-[#ffe088] text-center drop-shadow tracking-tight">
+                  <div className="mt-1 text-base md:text-lg font-bold text-[#22d3ee] text-center drop-shadow tracking-tight">
                     {item.title}
                   </div>
                   <div className="mt-1 text-xs text-neutral-200 text-center opacity-80">
@@ -209,18 +219,18 @@ export default function ThirtyDayBrandingPlanPage() {
 
       {/* --- HIGH-CONVERT EMAIL CTA FORM --- */}
       <section className="w-full max-w-2xl mt-12 mx-auto px-2 flex flex-col items-center">
-        <GlassCard className="w-full max-w-xl flex flex-col items-center justify-center bg-gradient-to-br from-[#151929]/80 to-[#1b2545]/40 border border-[#ffe088]/20 py-9 px-7 shadow-[0_3px_30px_#ffe08822]">
+        <GlassCard className="w-full max-w-xl flex flex-col items-center justify-center bg-gradient-to-br from-[#151929]/80 to-[#1b2545]/40 border border-[#22d3ee]/20 py-9 px-7 shadow-[0_3px_30px_#22d3ee22]">
           {!success ? (
             <form className="w-full" onSubmit={handleSubmit} autoComplete="off">
-              <h2 className="text-lg md:text-2xl font-bold text-center bg-gradient-to-r from-[#ffe088] via-[#f5e7b1] to-[#226be6] inline-block text-transparent bg-clip-text mb-4 tracking-tight">
+              <h2 className="text-lg md:text-2xl font-bold text-center bg-gradient-to-r from-[#22d3ee] via-[#f5e7b1] to-[#226be6] inline-block text-transparent bg-clip-text mb-4 tracking-tight">
                 Get Your 30-Day Plan (Free)
               </h2>
               <p className="text-base text-neutral-200 text-center mb-7">
-                Enter your details to instantly receive the full step-by-step <b className="text-[#ffe088] font-semibold">30-Day Personal Branding Roadmap</b> and actionable daily templates.
+                Enter your details to instantly receive the full step-by-step <b className="text-[#22d3ee] font-semibold">30-Day Personal Branding Roadmap</b> and actionable daily templates.
               </p>
               <div className="flex flex-col gap-5 mb-5">
                 <div>
-                  <label htmlFor="firstName" className="text-xs font-semibold text-[#ffe088] mb-1 block pl-1">
+                  <label htmlFor="firstName" className="text-xs font-semibold text-[#22d3ee] mb-1 block pl-1">
                     First Name <span className="text-neutral-400 font-normal">(optional)</span>
                   </label>
                   <input
@@ -229,14 +239,14 @@ export default function ThirtyDayBrandingPlanPage() {
                     name="firstName"
                     placeholder="Jane"
                     autoComplete="given-name"
-                    className="w-full rounded-lg bg-[#181f27]/60 border border-[#ffe088]/10 focus:border-[#ffe088]/60 px-4 py-3 text-base text-neutral-100 placeholder-[#edd082]/70 focus:outline-none transition-all"
+                    className="w-full rounded-lg bg-[#181f27]/60 border border-[#22d3ee]/10 focus:border-[#22d3ee]/60 px-4 py-3 text-base text-neutral-100 placeholder-[#a5f3fc]/70 focus:outline-none transition-all"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     disabled={loading}
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="text-xs font-semibold text-[#ffe088] mb-1 block pl-1">
+                  <label htmlFor="email" className="text-xs font-semibold text-[#22d3ee] mb-1 block pl-1">
                     Email <span className="text-pink-400">*</span>
                   </label>
                   <input
@@ -246,7 +256,7 @@ export default function ThirtyDayBrandingPlanPage() {
                     required
                     autoComplete="email"
                     placeholder="you@company.com"
-                    className="w-full rounded-lg bg-[#181f27]/60 border border-[#ffe088]/10 focus:border-[#ffe088]/70 px-4 py-3 text-base text-neutral-100 placeholder-[#edd082]/70 focus:outline-none transition-all"
+                    className="w-full rounded-lg bg-[#181f27]/60 border border-[#22d3ee]/10 focus:border-[#22d3ee]/70 px-4 py-3 text-base text-neutral-100 placeholder-[#a5f3fc]/70 focus:outline-none transition-all"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={loading}
@@ -262,11 +272,11 @@ export default function ThirtyDayBrandingPlanPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center py-3 px-6 mt-1 font-bold rounded-xl bg-gradient-to-r from-[#ffe088] to-[#276fef] text-[#1f2340] shadow-lg hover:from-[#faf3d1] hover:to-[#367cfb] transition-opacity focus:outline-none disabled:opacity-80 disabled:cursor-not-allowed"
+                className="w-full flex items-center justify-center py-3 px-6 mt-1 font-bold rounded-xl bg-gradient-to-r from-[#22d3ee] to-[#276fef] text-[#1f2340] shadow-lg hover:from-[#faf3d1] hover:to-[#367cfb] transition-opacity focus:outline-none disabled:opacity-80 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
-                    <span className="loader animate-spin rounded-full border-2 border-t-2 border-t-[#ffe088] border-[#e6ddbd] h-5 w-5 mr-2" />{" "}
+                    <span className="loader animate-spin rounded-full border-2 border-t-2 border-t-[#22d3ee] border-[#e6ddbd] h-5 w-5 mr-2" />{" "}
                     Sending...
                   </>
                 ) : (
@@ -280,16 +290,16 @@ export default function ThirtyDayBrandingPlanPage() {
           ) : (
             <div className="w-full text-center mt-4 animate-fade-in">
               <div className="flex flex-col items-center gap-2">
-                <svg viewBox="0 0 24 24" className="w-10 h-10 text-[#ffe088] mx-auto mb-1 drop-shadow-[0_1px_10px_#ffe08855]" fill="none" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10" className="stroke-[#ffe088]/40" />
-                  <path d="M7 13.5l3 3 6-6" className="stroke-[#ffe088]" />
+                <svg viewBox="0 0 24 24" className="w-10 h-10 text-[#22d3ee] mx-auto mb-1 drop-shadow-[0_1px_10px_#22d3ee55]" fill="none" stroke="currentColor" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" className="stroke-[#22d3ee]/40" />
+                  <path d="M7 13.5l3 3 6-6" className="stroke-[#22d3ee]" />
                 </svg>
-                <p className="text-base text-[#ffe088] font-semibold">
+                <p className="text-base text-[#22d3ee] font-semibold">
                   Success! Your 30-Day Plan is in your email.
                 </p>
                 <p className="text-xs text-neutral-400">
                   Didn&apos;t get it? Check spam/promos or{" "}
-                  <Link href="/contact" className="underline text-[#ffe088] hover:text-blue-300">
+                  <Link href="/contact" className="underline text-[#22d3ee] hover:text-blue-300">
                     contact us
                   </Link>
                   .
@@ -316,7 +326,7 @@ export default function ThirtyDayBrandingPlanPage() {
           border-right-color: transparent !important;
         }
         .gold-glow {
-          box-shadow: 0 0 18px 2px #ffe08877,0 0 8px 2px #ffe08855;
+          box-shadow: 0 0 18px 2px #22d3ee77,0 0 8px 2px #22d3ee55;
         }
       `}</style>
     </main>

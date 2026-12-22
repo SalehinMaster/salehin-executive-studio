@@ -7,7 +7,7 @@ function GlassCard({ children, className = "" }: { children: React.ReactNode; cl
   return (
     <div
       className={
-        "glass-card bg-gradient-to-br from-[#161623cc] via-[#19191e88] to-[#161834c4] border border-neutral-700/40 rounded-2xl backdrop-blur-xl p-7 md:p-10 shadow-[0_6px_40px_0_#ffe08812,0_2px_0px_0_#000a]" +
+        "glass-card bg-gradient-to-br from-[#161623cc] via-[#19191e88] to-[#161834c4] border border-neutral-700/40 rounded-2xl backdrop-blur-xl p-7 md:p-10 shadow-[0_6px_40px_0_#22d3ee12,0_2px_0px_0_#000a]" +
         " " +
         className
       }
@@ -26,7 +26,7 @@ function AuthorityGauge({ score }: { score: number }) {
   const color = score >= 90
     ? "#ffd44c"
     : score >= 75
-    ? "#ffe088"
+    ? "#22d3ee"
     : "#ffa755";
   return (
     <div className="flex flex-col items-center gap-1 py-2 px-1">
@@ -62,7 +62,7 @@ function AuthorityGauge({ score }: { score: number }) {
           fontWeight={800}
           fill={color}
           style={{
-            textShadow: "0 2px 24px #ffe08855, 0 1px 8px #ffe08866"
+            textShadow: "0 2px 24px #22d3ee55, 0 1px 8px #22d3ee66"
           }}
         >
           {score}
@@ -72,7 +72,7 @@ function AuthorityGauge({ score }: { score: number }) {
           y="90"
           textAnchor="middle"
           fontSize="1rem"
-          fill="#ffe088dd"
+          fill="#22d3eedd"
           fontWeight={500}
           opacity={.84}
         >
@@ -90,7 +90,7 @@ function AuthorityGauge({ score }: { score: number }) {
 function ProgressBar({ step }: { step: number }) {
   const stages = [
     { label: "Analyzing Keywords...", color: "bg-amber-400/90" },
-    { label: "Structuring Value Proposition...", color: "bg-yellow-500/90" },
+    { label: "Structuring Value Proposition...", color: "bg-cyan-500/90" },
     { label: "Crafting Variations...", color: "bg-lime-400/80" },
   ];
   return (
@@ -118,7 +118,7 @@ function ProgressBar({ step }: { step: number }) {
                 (step === idx + 1
                   ? "text-amber-100"
                   : step > idx
-                  ? "text-yellow-300"
+                  ? "text-violet-300"
                   : "text-neutral-500/70")
               }
             >
@@ -197,7 +197,7 @@ export default function Page() {
   return (
     <main className="min-h-screen min-w-full bg-gradient-to-br from-[#131419] via-[#0a0b11] to-[#191824] px-2 py-5 md:py-12 flex flex-col items-center font-sans text-[#f7e8c7] relative pb-32">
       <div className="w-full max-w-2xl mx-auto flex flex-col gap-7 pt-1">
-        <h1 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-amber-300/90 via-yellow-300/80 to-yellow-50 bg-clip-text text-transparent drop-shadow-glow tracking-tight px-2 pb-2 text-center select-none">
+        <h1 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-cyan-300/90 via-violet-300/80 to-cyan-50 bg-clip-text text-transparent drop-shadow-glow tracking-tight px-2 pb-2 text-center select-none">
           LinkedIn Profile Headline Optimizer
         </h1>
         <p className="text-base md:text-lg text-neutral-200/80 text-center max-w-lg mx-auto opacity-85 mb-0 pb-1">
@@ -256,7 +256,7 @@ export default function Page() {
               </div>
               <button
                 type="submit"
-                className="mt-2 w-full py-3 rounded-xl bg-gradient-to-r from-amber-400/90 via-yellow-400/70 to-yellow-300/70 font-black text-lg text-black shadow-[0_0_22px_2px_#ffe08888] ring-1 ring-amber-300/30 transition-all hover:scale-105 hover:brightness-110 cta-neon"
+                className="mt-2 w-full py-3 rounded-xl bg-gradient-to-r from-amber-400/90 via-yellow-400/70 to-violet-300/70 font-black text-lg text-black shadow-[0_0_22px_2px_#22d3ee88] ring-1 ring-cyan-300/30 transition-all hover:scale-105 hover:brightness-110 cta-neon"
               >
                 Optimize My Headline
               </button>
@@ -295,7 +295,7 @@ export default function Page() {
                         {v}
                       </span>
                       <button
-                        className="mt-3 ml-auto text-xs px-3 py-1 rounded-md bg-amber-400/80 font-bold text-black shadow-gold-glow transition hover:scale-105 hover:bg-amber-300"
+                        className="mt-3 ml-auto text-xs px-3 py-1 rounded-md bg-amber-400/80 font-bold text-black shadow-gold-glow transition hover:scale-105 hover:bg-cyan-300"
                         onClick={() => {
                           navigator.clipboard?.writeText(v);
                         }}
@@ -313,7 +313,7 @@ export default function Page() {
                 </div>
               </div>
               <button
-                className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-neutral-900/60 via-zinc-800/90 to-neutral-900/80 border border-amber-300/15 font-bold text-[1rem] text-amber-100 shadow-gold-glow opacity-90 hover:opacity-100 transition hover:scale-105"
+                className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-neutral-900/60 via-zinc-800/90 to-neutral-900/80 border border-cyan-300/15 font-bold text-[1rem] text-amber-100 shadow-gold-glow opacity-90 hover:opacity-100 transition hover:scale-105"
                 onClick={resetAll}
                 type="button"
               >
@@ -338,22 +338,22 @@ export default function Page() {
         .glass-card {
           background: inherit;
           border-radius: 1.3rem;
-          box-shadow: 0 6px 44px 0 #ffe08811, 0 1.5px 0px 0 #000a;
+          box-shadow: 0 6px 44px 0 #22d3ee11, 0 1.5px 0px 0 #000a;
           backdrop-filter: blur(18px) saturate(1.1);
-          border: 1px solid #ffe08822;
+          border: 1px solid #22d3ee22;
         }
         .cta-neon {
-          box-shadow: 0 0 22px 2px #ffe08899, 0 0 10px 2px #ffe08855;
+          box-shadow: 0 0 22px 2px #22d3ee99, 0 0 10px 2px #22d3ee55;
         }
         .gold-glow, .shadow-gold-glow {
-          box-shadow: 0 0 22px 1.2px #ffe08855, 0 0 8px 1px #ffe08855;
+          box-shadow: 0 0 22px 1.2px #22d3ee55, 0 0 8px 1px #22d3ee55;
         }
         .drop-shadow-glow {
-          text-shadow: 0 2.5px 22px #ffe08877, 0 1px 8px #ffe08855;
+          text-shadow: 0 2.5px 22px #22d3ee77, 0 1px 8px #22d3ee55;
         }
         .loader {
-          border: 4px solid #ffe08866;
-          border-top: 4px solid #ffe088ee;
+          border: 4px solid #22d3ee66;
+          border-top: 4px solid #22d3eeee;
           border-radius: 9999px;
           width: 2.2em;
           height: 2.2em;

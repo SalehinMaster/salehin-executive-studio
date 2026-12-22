@@ -45,12 +45,11 @@ function Toast({
 }
 
 // --- Supabase Client: Use environment variables set in .env.local ---
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
 const supabase =
-  typeof window !== "undefined"
-    ? createClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-      )
+  supabaseUrl && supabaseAnonKey
+    ? createClient(supabaseUrl, supabaseAnonKey)
     : null;
 
 // --- PDF MOCKUP COMPONENT ---
@@ -111,20 +110,17 @@ export default function LeadMagnet100HooksPage() {
         created_at: new Date().toISOString(),
       };
 
-      // Try 'crm_leads' first, fallback to 'leads'
-      const response = await supabase
-  ?.from("crm_leads")
-  .insert([lead]);
-
-let error = response?.error;
-
-const fallbackResponse = await supabase?.from("leads").insert([lead]);
-error = fallbackResponse?.error;
+      if (!supabase) {
+        throw new Error(
+          "This download is temporarily unavailable. Please email salehinss71@gmail.com and we will help.",
+        );
+      }
+      const { error } = await supabase.from("crm_leads").insert([lead]);
 
       if (error) throw error;
 
       setToast({
-        message: "Success! PDF access link sent to your inbox.",
+        message: "Request received. We will email the PDF access details.",
         type: "success",
         show: true,
       });
@@ -135,8 +131,8 @@ error = fallbackResponse?.error;
       setToast({
         message:
           error?.message?.includes("duplicate")
-            ? "You've already claimed your PDF – check your inbox!"
-            : "Error submitting. Please try again.",
+            ? "This email is already registered."
+            : error?.message || "Error submitting. Please try again.",
         type: "error",
         show: true,
       });

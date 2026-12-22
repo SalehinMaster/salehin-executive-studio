@@ -159,7 +159,7 @@ export function Header({ pathname }: HeaderProps) {
         <button
           type="button"
           className={cn(
-            "absolute inset-0 bg-background/80 backdrop-blur-sm transition-opacity duration-300",
+            "absolute inset-0 bg-background/95 backdrop-blur-md transition-opacity duration-300",
             mobileOpen ? "opacity-100" : "opacity-0",
           )}
           aria-label="Close menu"

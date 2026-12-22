@@ -689,8 +689,8 @@ export default function Page() {
               <span className="text-cyan-200">Accelerate</span> your post ideation and fill your pipeline with scroll-stopping openers built for tomorrow’s algorithm.
             </p>
             <Link
-              href="https://forms.gle/your-lead-magnet-url" // Replace with a live link for production
-              target="_blank"
+              href="/contact"
+             
               rel="noopener noreferrer"
               className="px-8 py-3 mt-2 rounded-2xl font-semibold bg-gradient-to-r from-cyan-800 to-blue-500 text-white shadow-lg hover:from-cyan-700 hover:to-blue-400 transition-colors"
             >
