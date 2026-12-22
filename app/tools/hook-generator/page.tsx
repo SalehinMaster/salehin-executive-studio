@@ -193,7 +193,7 @@ export default function HookGeneratorPage() {
                       <rect x="3" y="3" width="13" height="13" rx="3" className="stroke-[#22d3ee]/40" />
                     </svg>
                     {copiedIdx === idx && (
-                      <span className="absolute left-[110%] top-1/2 -translate-y-1/2 min-w-[78px] text-xs px-3 py-1.5 bg-black/80 text-[#22d3ee] border border-[#22d3ee55] rounded-xl ml-2 shadow-gold-glow transition animate-fade-in">
+                      <span className="absolute right-full top-1/2 mr-2 -translate-y-1/2 min-w-[78px] sm:left-[110%] sm:right-auto sm:ml-2 sm:mr-0 text-xs px-3 py-1.5 bg-black/80 text-[#22d3ee] border border-[#22d3ee55] rounded-xl ml-2 shadow-gold-glow transition animate-fade-in">
                         Copied!
                       </span>
                     )}

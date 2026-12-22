@@ -5,7 +5,13 @@ export const AUTH_ROUTES = {
   callback: "/auth/callback",
 } as const;
 
-export const PROTECTED_ROUTE_PREFIXES = ["/dashboard"] as const;
+export const PROTECTED_ROUTE_PREFIXES = [
+  "/dashboard",
+  "/crm",
+  "/operations",
+  "/client",
+  "/proposal",
+] as const;
 
 export const MINIMAL_CHROME_PREFIXES = [
   "/login",
@@ -35,7 +41,13 @@ export function usesMinimalChrome(pathname: string): boolean {
 }
 
 export function sanitizeRedirectPath(next: string | null | undefined): string {
-  if (!next || !next.startsWith("/") || next.startsWith("//")) {
+  if (
+    !next ||
+    !next.startsWith("/") ||
+    next.startsWith("//") ||
+    next.includes("\\") ||
+    /[\u0000-\u001f\u007f]/.test(next)
+  ) {
     return "/dashboard";
   }
   return next;

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { createClient } from "@/utils/supabase/server";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 
 const CATEGORIES = ["general", "ai-tools", "billing", "ux"] as const;
 
@@ -8,6 +9,14 @@ export async function POST(request: Request) {
   const { user } = await getSessionUser();
   if (!user) {
     return NextResponse.json({ error: "Sign in to send feedback." }, { status: 401 });
+  }
+
+  const rateLimit = checkRateLimit(`beta-feedback:${user.id}`, 10, 60 * 60 * 1000);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many feedback submissions. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
   }
 
   let body: { rating?: number; category?: string; message?: string };
@@ -20,7 +29,7 @@ export async function POST(request: Request) {
   const message = body.message?.trim();
   const category = body.category?.trim() ?? "general";
 
-  if (!message || message.length < 10) {
+  if (!message || message.length < 10 || message.length > 2000) {
     return NextResponse.json(
       { error: "Please provide at least 10 characters of feedback." },
       { status: 400 },

@@ -5,6 +5,21 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { TextLink } from "@/components/ui/text-link";
 import { portfolioItems } from "@/lib/home-content";
 
+const sampleVisuals = [
+  {
+    label: "Sample profile layout",
+    lines: ["Founder headline", "About: experience, proof, point of view", "First post: one useful lesson"],
+  },
+  {
+    label: "Sample content layout",
+    lines: ["Leadership post draft", "Carousel outline: problem → insight → action", "Approval before publishing"],
+  },
+  {
+    label: "Sample starter layout",
+    lines: ["Profile audit notes", "Headline options", "7-day content idea list"],
+  },
+] as const;
+
 export function Portfolio() {
   return (
     <Section id="portfolio" lazy className="border-t border-border bg-surface/50">
@@ -18,7 +33,7 @@ export function Portfolio() {
       <div className="mt-8 divide-y divide-border md:mt-10">
         {portfolioItems.map((item, index) => (
           <FadeIn key={item.title} delay={index * 0.08}>
-            <article className="grid gap-3 py-8 md:grid-cols-[12rem_1fr_2fr] md:items-baseline md:gap-10 md:py-10">
+            <article className="grid gap-5 py-8 md:grid-cols-[12rem_1fr_1.4fr] md:gap-10 md:py-10 lg:grid-cols-[12rem_1fr_1.4fr_17rem] lg:items-start">
               <p className="text-eyebrow text-secondary">
                 {item.category}
               </p>
@@ -26,6 +41,32 @@ export function Portfolio() {
                 {item.title}
               </h3>
               <p className="text-sm leading-relaxed text-muted">{item.description}</p>
+              <div
+                aria-label={sampleVisuals[index].label}
+                className="overflow-hidden rounded-2xl border border-border bg-background/60 shadow-glow-primary md:col-start-3 lg:col-start-auto"
+              >
+                <div className="flex items-center justify-between border-b border-border px-4 py-3">
+                  <span className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-secondary">
+                    Sample
+                  </span>
+                  <span className="flex gap-1.5" aria-hidden="true">
+                    <span className="size-2 rounded-full bg-primary" />
+                    <span className="size-2 rounded-full bg-secondary" />
+                    <span className="size-2 rounded-full bg-border-strong" />
+                  </span>
+                </div>
+                <div className="space-y-3 p-4">
+                  <div className="h-2 w-16 rounded-full bg-gradient-to-r from-primary to-secondary" aria-hidden="true" />
+                  {sampleVisuals[index].lines.map((line) => (
+                    <p key={line} className="rounded-lg border border-border bg-surface/70 px-3 py-2 text-xs leading-relaxed text-muted">
+                      {line}
+                    </p>
+                  ))}
+                  <p className="text-[0.65rem] uppercase tracking-[0.14em] text-subtle">
+                    Illustrative only · Not client work
+                  </p>
+                </div>
+              </div>
             </article>
           </FadeIn>
         ))}

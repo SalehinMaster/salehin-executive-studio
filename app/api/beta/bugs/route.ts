@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { createClient } from "@/utils/supabase/server";
+import { checkRateLimit } from "@/lib/security/rate-limit";
 
 const SEVERITIES = ["low", "medium", "high", "critical"] as const;
 
@@ -31,6 +32,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Sign in to report a bug." }, { status: 401 });
   }
 
+  const rateLimit = checkRateLimit(`beta-bugs:${user.id}`, 10, 60 * 60 * 1000);
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many bug reports. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
+
   let body: { title?: string; description?: string; severity?: string };
   try {
     body = (await request.json()) as typeof body;
@@ -42,10 +51,10 @@ export async function POST(request: Request) {
   const description = body.description?.trim();
   const severity = body.severity?.trim() ?? "medium";
 
-  if (!title || title.length < 3) {
+  if (!title || title.length < 3 || title.length > 160) {
     return NextResponse.json({ error: "Title is required." }, { status: 400 });
   }
-  if (!description || description.length < 10) {
+  if (!description || description.length < 10 || description.length > 4000) {
     return NextResponse.json(
       { error: "Please describe the issue in at least 10 characters." },
       { status: 400 },
