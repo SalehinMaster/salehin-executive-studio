@@ -138,35 +138,45 @@ export function Hero() {
           </FadeIn>
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-4xl gap-3 sm:grid-cols-3 md:mt-10 md:gap-4">
-          {floatingCards.map((card) => (
-            <motion.div
-              key={card.title}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.7,
-                delay: prefersReducedMotion ? 0 : 0.35 + card.delay,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <GlassCard
-                variant="strong"
-                glow="soft"
-                className="float-card h-full p-5 text-center"
-                style={{ animationDelay: card.floatDelay }}
-              >
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted">
-                  {card.title}
-                </p>
-                <p className="mt-2 font-display text-2xl font-medium text-foreground md:text-3xl">
-                  {card.metric}
-                </p>
-                <p className="mt-1 text-xs text-subtle">{card.sub}</p>
-              </GlassCard>
-            </motion.div>
-          ))}
-        </div>
+        <FadeIn delay={0.25} className="mx-auto mt-10 max-w-5xl md:mt-12">
+          <aside
+            aria-label="Approval-first workflow"
+            className="royal-dossier relative overflow-hidden rounded-2xl border border-border-strong bg-surface/70 shadow-lg backdrop-blur"
+          >
+            <div className="flex flex-col items-center justify-between gap-3 border-b border-border px-6 py-5 text-center sm:flex-row sm:px-8 sm:text-left">
+              <div>
+                <p className="text-eyebrow text-secondary">The studio dossier</p>
+                <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-foreground md:text-3xl">
+                  Prepared for your review
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-muted">
+                One clear process, from your first idea to final approval.
+              </p>
+            </div>
+
+            <ol className="grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {floatingCards.map((card) => (
+                <li key={card.title} className="royal-row px-6 py-6 text-center sm:px-7">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-secondary">
+                    {card.title}
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl font-medium text-foreground md:text-3xl">
+                    {card.metric}
+                  </h3>
+                  <p className="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">
+                    {card.sub}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="border-t border-border bg-background/40 px-6 py-4 text-center text-sm text-muted sm:px-8">
+              <span className="font-medium text-foreground">Approval first.</span>{" "}
+              Nothing publishes without you.
+            </div>
+          </aside>
+        </FadeIn>
       </div>
     </Section>
   );
