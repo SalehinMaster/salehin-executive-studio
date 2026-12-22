@@ -5,6 +5,12 @@ import type { UserProfile } from "@/types/database";
 
 export async function getSessionUser() {
   const supabase = await createClient();
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ||
+    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim()
+  ) {
+    return { supabase, user: null };
+  }
   const {
     data: { user },
   } = await supabase.auth.getUser();
