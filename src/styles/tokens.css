@@ -1,25 +1,25 @@
 /**
  * Salehin Executive Studio — design tokens
- * Deep ink, warm ivory and champagne · calm executive editorial
+ * Dark luxury palette · original purple and cyan
  */
 
 :root {
   /* ─── Core palette ─── */
-  --palette-bg: #07090d;
-  --palette-bg-elevated: #0d1017;
-  --palette-bg-surface: #11151d;
-  --palette-bg-muted: #171c25;
-  --palette-text: #f4efe6;
-  --palette-text-muted: #c7bfae;
-  --palette-text-subtle: #a39a8b;
-  --palette-primary: #c9a86a;
-  --palette-primary-hover: #d8bc82;
-  --palette-primary-muted: #a98d57;
-  --palette-secondary: #d6c7a8;
-  --palette-secondary-hover: #e7dbc4;
-  --palette-border: rgba(244, 239, 230, 0.1);
-  --palette-border-strong: rgba(244, 239, 230, 0.18);
-  --palette-border-glow: rgba(201, 168, 106, 0.42);
+  --palette-bg: #050816;
+  --palette-bg-elevated: #0a0f24;
+  --palette-bg-surface: #0f1529;
+  --palette-bg-muted: #141b33;
+  --palette-text: #f8fafc;
+  --palette-text-muted: #94a3b8;
+  --palette-text-subtle: #64748b;
+  --palette-primary: #7c3aed;
+  --palette-primary-hover: #8b5cf6;
+  --palette-primary-muted: #6d28d9;
+  --palette-secondary: #06b6d4;
+  --palette-secondary-hover: #22d3ee;
+  --palette-border: rgba(248, 250, 252, 0.08);
+  --palette-border-strong: rgba(248, 250, 252, 0.14);
+  --palette-border-glow: rgba(124, 58, 237, 0.35);
 
   /* ─── Semantic aliases (used across components) ─── */
   --background: var(--palette-bg);
@@ -39,12 +39,12 @@
   --on-inverse: var(--palette-text);
 
   /* ─── Glass ─── */
-  --glass-bg: rgba(17, 21, 29, 0.72);
-  --glass-bg-strong: rgba(20, 24, 33, 0.88);
-  --glass-border: rgba(244, 239, 230, 0.11);
-  --glass-border-hover: rgba(201, 168, 106, 0.38);
-  --glass-blur: 10px;
-  --glass-blur-strong: 14px;
+  --glass-bg: rgba(15, 21, 41, 0.55);
+  --glass-bg-strong: rgba(15, 21, 41, 0.72);
+  --glass-border: rgba(248, 250, 252, 0.1);
+  --glass-border-hover: rgba(124, 58, 237, 0.4);
+  --glass-blur: 16px;
+  --glass-blur-strong: 24px;
 
   /* ─── Spacing (4px base, premium scale) ─── */
   --space-0: 0;
@@ -65,7 +65,7 @@
   --space-section-lg: clamp(3.5rem, 7vw, 6rem);
   --space-container-x: clamp(1.125rem, 4vw, 1.5rem);
   --space-container-x-md: 2.5rem;
-  --header-height: 4.5rem;
+    --header-height: 5rem;
 
   /* ─── Typography ─── */
   --text-xs: 0.6875rem;
@@ -106,9 +106,9 @@
   --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.45);
   --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.25);
-  --shadow-glow-primary: 0 10px 30px rgba(201, 168, 106, 0.14);
-  --shadow-glow-secondary: 0 10px 30px rgba(214, 199, 168, 0.1);
-  --shadow-glow-soft: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --shadow-glow-primary: 0 0 40px rgba(124, 58, 237, 0.35);
+  --shadow-glow-secondary: 0 0 40px rgba(6, 182, 212, 0.25);
+  --shadow-glow-soft: 0 0 80px rgba(124, 58, 237, 0.15);
 
   /* ─── Motion ─── */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
