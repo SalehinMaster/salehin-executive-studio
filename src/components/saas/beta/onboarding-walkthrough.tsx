@@ -3,7 +3,6 @@
 import { ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "saas-onboarding-v1-complete";
 
@@ -93,7 +92,7 @@ export function OnboardingWalkthrough({ enabled = true }: OnboardingWalkthroughP
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-0 z-[55] bg-background/60 backdrop-blur-[1px]" aria-hidden />
+      <div className="pointer-events-none fixed inset-0 z-[55] bg-background/40" aria-hidden />
       {rect ? (
         <div
           className="pointer-events-none fixed z-[56] rounded-lg ring-2 ring-primary ring-offset-2 ring-offset-background transition-all"
@@ -107,15 +106,15 @@ export function OnboardingWalkthrough({ enabled = true }: OnboardingWalkthroughP
         />
       ) : null}
       <div
-        className={cn(
-          "fixed z-[57] w-[min(100%,20rem)] rounded-xl border border-border bg-surface-elevated p-4 shadow-2xl",
+        className="fixed z-[57] w-[min(calc(100%-2rem),20rem)] rounded-xl border border-border bg-surface-elevated p-4 shadow-2xl"
+        style={
           rect
             ? {
-                top: Math.min(rect.bottom + 12, window.innerHeight - 200),
-                left: Math.min(rect.left, window.innerWidth - 320),
+                top: Math.max(16, Math.min(rect.bottom + 12, window.innerHeight - 220)),
+                left: Math.max(16, Math.min(rect.left, window.innerWidth - 336)),
               }
-            : { bottom: 24, right: 24 },
-        )}
+            : { bottom: 24, right: 24 }
+        }
         role="dialog"
         aria-labelledby="onboarding-title"
       >
