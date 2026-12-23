@@ -18,7 +18,9 @@
   "vars": {
     "CRM_ADMIN_EMAILS": "salehinss71@gmail.com",
     "NEXT_PUBLIC_SITE_URL": "https://salehin.executive-studio.workers.dev",
-    "NEXT_PUBLIC_SUPABASE_URL": "https://evrpffxwertiarqpgqxi.supabase.co"
+    "NEXT_PUBLIC_SUPABASE_URL": "https://evrpffxwertiarqpgqxi.supabase.co",
+    "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-80H08S9SEV",
+    "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION": "d65cnoIZpo74kOaKe5WxM13TulVpeiXyiDiGKt55Yyg"
   },
   "ai": {
     "binding": "AI"
