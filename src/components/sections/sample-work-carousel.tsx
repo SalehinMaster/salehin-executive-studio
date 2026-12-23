@@ -93,7 +93,7 @@ export function SampleWorkCarousel() {
                     : "scale-[0.94] opacity-45 saturate-75 hover:opacity-75"
                 }`}
               >
-                  <img src={image} alt={index === active ? alt : ""} loading={index === 0 ? "eager" : "lazy"} draggable={false} className="aspect-[4/3] w-full select-none bg-background object-contain" />
+                  {Math.min(Math.abs(index-active),samples.length-Math.abs(index-active))<=1 ? <img src={image} alt={index === active ? alt : ""} loading="lazy" decoding="async" draggable={false} className="aspect-[4/3] w-full select-none bg-background object-contain" /> : <span aria-hidden className="block aspect-[4/3] w-full bg-background" />}
               </button>
             </div>
           ))}

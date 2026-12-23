@@ -298,3 +298,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .sample-caption-in, .sample-progress { animation: none !important; }
 }
+
+/* Performance: lighter paint on touch/small screens, keep desktop premium motion */
+@media (max-width: 768px), (hover: none) {
+  :root { --glass-blur: 8px; --glass-blur-strong: 10px; }
+  .live-ambient { animation: none; }
+  .live-ambient::before { animation: none; }
+  .live-shape { display: none; }
+  .glass-card, .glass-card-strong, .demo-service-card, .demo-inner-card { transition-duration: .3s; }
+}
