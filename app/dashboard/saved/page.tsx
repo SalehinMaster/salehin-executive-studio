@@ -28,6 +28,7 @@ export default async function SavedOutputsPage() {
 
       <SavedOutputsPanel
         initialGenerations={generations}
+        userId={user.id}
         initialFavoriteIds={favoriteIds}
       />
     </div>

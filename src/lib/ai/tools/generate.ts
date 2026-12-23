@@ -75,7 +75,7 @@ Tone: ${options.tone}
 Generate a complete LinkedIn post.`,
     parse: parseLinkedInPostFromContent,
     forceTemplate: options.forceTemplate,
-    fallback: () => generateDemoPost(`${options.topic} for ${options.audience}`),
+    fallback: () => { const base = generateDemoPost(options.topic); return { ...base, body: `For ${options.audience} · ${options.tone} tone\n\n${base.body}` }; },
   });
 }
 
@@ -94,12 +94,12 @@ Audience: ${options.audience}
 Generate four engagement-optimized hooks.`,
     parse: (content) => parseToolJson(content, parseHookGeneratorResult),
     forceTemplate: options.forceTemplate,
-    fallback: () => ({
-      curiosity: `What ${options.audience} still misunderstand about ${options.topic}`,
-      authority: `The ${options.topic} framework I use before making a decision`,
-      contrarian: `Most advice on ${options.topic} optimises the wrong thing`,
-      story: `A hard lesson in ${options.topic} changed how I lead`,
-    }),
+    fallback: () => { const base = generateDemoPost(options.topic); const lines = base.body.split("\n").filter(Boolean); return {
+      curiosity: base.hook,
+      authority: `What ${options.audience} should know about ${options.topic}: ${lines[1] ?? base.hook}`,
+      contrarian: `Stop treating ${options.topic} as generic advice. ${lines[3] ?? ""}`.trim(),
+      story: `A practical lesson on ${options.topic}: ${lines[lines.length - 1] ?? base.cta}`,
+    }; },
     maxTokens: 1024,
   });
 }
@@ -123,7 +123,7 @@ Generate premium LinkedIn bio positioning.`,
     forceTemplate: options.forceTemplate,
     fallback: () => ({
       headlineOptions: [`${options.role} | ${options.industry}`, `${options.role} helping ${options.industry} leaders grow with clarity`, `${options.role} | ${options.goals}`],
-      aboutSection: `I work as a ${options.role} in ${options.industry}. My focus is ${options.goals}, with clear decisions, visible expertise, and consistent execution.`,
+      aboutSection: `I work as a ${options.role} in ${options.industry}. My focus is ${options.goals}.\n\n${generateDemoPost(`${options.role} in ${options.industry}: ${options.goals}`).body}`,
       positioningStatement: `${options.role} for ${options.industry} leaders who value clarity, trust, and measurable progress.`,
       proofBullets: [`Focused on ${options.goals}`, `Experience across ${options.industry}`, "Clear, decision-ready communication"],
       keywords: [options.role, options.industry, "Leadership", "Strategy", "Personal Branding"],
@@ -149,7 +149,7 @@ ${options.text}
 Rewrite for executive authority.`,
     parse: (content) => parseToolJson(content, (raw) => parseContentRewriterResult(raw, options.tone)),
     forceTemplate: options.forceTemplate,
-    fallback: () => ({ rewritten: options.text, tone: options.tone }),
+    fallback: () => { const clean = options.text.trim().replace(/\s+/g, " "); const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean); const lead = sentences[0] ?? clean; const rest = sentences.slice(1).join(" "); return { rewritten: `${lead}\n\n${rest || generateDemoPost(clean.slice(0, 120)).body}\n\nWhat is your view?`, tone: options.tone }; },
     maxTokens: 1536,
   });
 }

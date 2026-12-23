@@ -10,11 +10,13 @@ import { cn } from "@/lib/utils";
 type SavedOutputsPanelProps = {
   initialGenerations: Generation[];
   initialFavoriteIds: string[];
+  userId?: string;
 };
 
 export function SavedOutputsPanel({
   initialGenerations,
   initialFavoriteIds,
+  userId,
 }: SavedOutputsPanelProps) {
   const { toast } = useToast();
   const [query, setQuery] = useState("");
@@ -22,6 +24,14 @@ export function SavedOutputsPanel({
   const [favoriteIds, setFavoriteIds] = useState(new Set(initialFavoriteIds));
   const [pending, startTransition] = useTransition();
   const [actionId, setActionId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (initialGenerations.length > 0 || !userId) return;
+    try {
+      const raw = JSON.parse(localStorage.getItem(`studio-post-history:${userId}`) || "[]") as Array<{topic?:string;generated_content?:string;created_at?:string}>;
+      if (raw.length) setGenerations(raw.map((item, i) => ({ id: `local-${i}-${item.created_at ?? i}`, user_id: userId, tool_type: "linkedin_post" as Generation["tool_type"], title: item.topic ?? "Saved post", prompt: item.topic ?? "", output: item.generated_content ?? "", model: "local-fallback", platform: "linkedin" as Generation["platform"], metadata: {}, created_at: item.created_at ?? new Date().toISOString() })));
+    } catch {}
+  }, [initialGenerations.length, userId]);
 
   const load = useCallback((search: string) => {
     startTransition(async () => {
@@ -51,6 +61,7 @@ export function SavedOutputsPanel({
   };
 
   const toggleFavorite = async (generationId: string) => {
+    if (generationId.startsWith("local-")) { setFavoriteIds((prev)=>{const n=new Set(prev); n.has(generationId)?n.delete(generationId):n.add(generationId); return n;}); return; }
     setActionId(generationId);
     try {
       const response = await fetch("/api/saas/favorites", {
@@ -75,6 +86,7 @@ export function SavedOutputsPanel({
   };
 
   const deleteGeneration = async (generationId: string) => {
+    if (generationId.startsWith("local-")) { setGenerations((prev)=>prev.filter((g)=>g.id!==generationId)); return; }
     setActionId(generationId);
     try {
       const response = await fetch(`/api/saas/generations/${generationId}`, {
