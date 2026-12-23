@@ -33,6 +33,15 @@ export function FAQAccordion() {
     setOpenId((current) => (current === id ? null : id));
   }, []);
 
+  const selectCategory = useCallback((category: string | "All") => {
+    setActiveCategory(category);
+    const first =
+      category === "All"
+        ? faqs[0]
+        : faqs.find((item) => item.category === category);
+    setOpenId(first?.id ?? null);
+  }, []);
+
   return (
     <div className="mt-8 md:mt-10">
       <div
@@ -43,14 +52,14 @@ export function FAQAccordion() {
         <CategoryPill
           label="All"
           active={activeCategory === "All"}
-          onClick={() => setActiveCategory("All")}
+          onClick={() => selectCategory("All")}
         />
         {categories.map((category) => (
           <CategoryPill
             key={category}
             label={category}
             active={activeCategory === category}
-            onClick={() => setActiveCategory(category)}
+            onClick={() => selectCategory(category)}
           />
         ))}
       </div>
