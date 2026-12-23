@@ -520,4 +520,54 @@ export const blogPosts: BlogPost[] = [
       primaryHref: "/lead-magnets/30-day-personal-branding-plan",
     },
   },
+
+  {
+    slug: "linkedin-headline-examples-for-ceos",
+    title: "LinkedIn Headline Examples for CEOs and Founders",
+    excerpt: "Practical LinkedIn headline examples for CEOs and founders, with formulas that show who you help, your judgement and a clear reason to message you.",
+    category: "LinkedIn Growth", categorySlug: "linkedin-growth", publishedAt: "2026-12-23", readingTimeMinutes: 7, author: "Salehin Master",
+    tags: ["linkedin headline examples for ceo", "founder headline", "executive profile"],
+    sections: [
+      { heading: "Why a job-title headline wastes the visit", paragraphs: ["A headline that only says Founder at Company tells a visitor your title, not why they should trust you. Owners, partners and senior hires decide in seconds whether your profile deserves a message. Your headline should answer three questions: who do you help, what outcome do you focus on, and what judgement do you bring?", "Use the free Profile Score tool on this site to check your current headline before you rewrite it."] },
+      { heading: "Formula 1: who you help + outcome", paragraphs: ["Examples: Helping manufacturing owners prepare for succession | Founder, Example Group. Helping B2B founders turn expertise into inbound conversations | CEO. These work because the reader sees themselves in the first five words."] },
+      { heading: "Formula 2: judgement + proof area", paragraphs: ["Examples: Investor focused on owner-led businesses and long-term partnerships. CEO writing about pricing, hiring and decisions that compound. Judgement-led headlines suit leaders whose value is decision quality, not a service menu."] },
+      { heading: "Formula 3: category + point of view", paragraphs: ["Examples: Building credible logistics businesses without burning out the team. Helping clinics grow with systems, not discounts. A clear point of view makes your posts feel consistent with your profile."] },
+      { heading: "What to avoid", paragraphs: ["Avoid empty words such as guru, ninja, visionary and results-driven with no evidence. Avoid listing five services. Avoid claims you cannot support. One clear promise beats five vague ones."] },
+      { heading: "Next step", paragraphs: ["Pick one formula, write three options, then read them as a stranger would. If you want a second pair of eyes, request a free short observation or read our guide on LinkedIn ghostwriting cost before buying any service."] },
+    ],
+    internalLinks: [
+      { href: "/tools/profile-score", label: "Free Profile Score and Headline Tool" },
+      { href: "/blog/how-much-does-linkedin-ghostwriting-cost", label: "How Much Does LinkedIn Ghostwriting Cost?" },
+      { href: "/services", label: "Executive profile services" },
+      { href: "/pricing", label: "See starter pricing" },
+    ],
+    faqs: [
+      { question: "How long should a CEO LinkedIn headline be?", answer: "Short enough to read at a glance. Lead with who you help or your judgement, then add your role." },
+      { question: "Should a headline include keywords?", answer: "Yes, naturally. Use words buyers search for, such as founder, CEO, investor or your industry, without stuffing." },
+    ],
+  },
+  {
+    slug: "how-much-does-linkedin-ghostwriting-cost",
+    title: "How Much Does LinkedIn Ghostwriting Cost for Founders?",
+    excerpt: "An honest guide to LinkedIn ghostwriting cost for founders and CEOs: entry pilots, monthly retainers, what changes the price and what to check before you pay.",
+    category: "Personal Branding", categorySlug: "personal-branding", publishedAt: "2026-12-23", readingTimeMinutes: 7, author: "Salehin Master",
+    tags: ["linkedin ghostwriting cost", "ghostwriting for founders", "executive branding price"],
+    sections: [
+      { heading: "The honest range", paragraphs: ["LinkedIn ghostwriting for executives is commonly sold as a monthly retainer, often from several hundred dollars to several thousand per month depending on seniority, volume and strategy depth. Entry pilots and profile-only starters cost less because the scope is smaller. Price alone tells you little; scope, approval process and who actually writes matter more."] },
+      { heading: "What changes the price", paragraphs: ["Number of posts, research depth, interview time, visuals, comment support, revisions and whether the writer understands your industry. A cheap service that posts generic content can damage trust more than silence."] },
+      { heading: "Start smaller: profile first", paragraphs: ["Before a retainer, fix the profile visitors land on: cover, headline, About, location, contact route and featured work. Our entry starter is US$99 for a defined profile scope, with a US$199 sprint as the upgrade. Smaller scope, clear deliverables, approval first."] },
+      { heading: "Questions to ask before paying", paragraphs: ["Who writes, and can I approve every post? What facts will you use about me? What is not included? How do we stop or pause? Never share your password; approval should happen on exact drafts."] },
+      { heading: "What no one should promise", paragraphs: ["No honest provider can guarantee followers, leads or sales. Judge the work by clarity, consistency, qualified conversations and whether the profile finally sounds like you."] },
+    ],
+    internalLinks: [
+      { href: "/pricing", label: "Salehin Executive Studio pricing" },
+      { href: "/blog/linkedin-headline-examples-for-ceos", label: "LinkedIn Headline Examples for CEOs" },
+      { href: "/tools/profile-score", label: "Free Profile Score tool" },
+      { href: "/contact", label: "Request a free short observation" },
+    ],
+    faqs: [
+      { question: "Is a US$99 starter realistic?", answer: "Yes for a narrow profile scope with defined deliverables. It is not a full monthly ghostwriting retainer." },
+      { question: "Should I pay for ads before ghostwriting?", answer: "Usually no. Fix profile and message first, prove replies, then consider advertising with a measured budget." },
+    ],
+  },
 ];

@@ -1,6 +1,8 @@
 import dynamic from "next/dynamic";
 import { FunnelTracker } from "@/components/crm/funnel-tracker";
 import { Hero } from "@/components/sections/hero";
+import { AssistantFunnel } from "@/components/sections/assistant-funnel";
+import { SampleVideos } from "@/components/sections/sample-videos";
 
 const ProblemSolution = dynamic(
   () =>
@@ -81,6 +83,8 @@ export function HomeSections() {
       <Services />
       <ProblemSolution />
       <Portfolio />
+      <SampleVideos />
+      <AssistantFunnel />
       <Pricing />
       <FAQ />
       <FeaturesGrid />
