@@ -11,6 +11,7 @@ export type GeneratePostRequest = {
 
 export type GeneratePostResponse = {
   post: LinkedInPostPreview;
+  sources?: Array<{ title: string; url: string }>;
 };
 
 export type GeneratePostError = {

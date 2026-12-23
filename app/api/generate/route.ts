@@ -3,6 +3,7 @@ import {
   generateLinkedInPostWithAi,
   isAiConfigured,
 } from "@/lib/ai/generate-linkedin-post";
+import { searchRealTime } from "@/lib/ai/tavily";
 import { generateDemoPost } from "@/lib/linkedin-demo-generator";
 import { getSessionUser } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/security/rate-limit";
@@ -24,13 +25,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const rateLimit = checkRateLimit(`ai-generate:${user.id}`, 10, 60 * 60 * 1000);
-  if (!rateLimit.allowed) {
-    return NextResponse.json<GeneratePostError>(
-      { error: "Too many requests. Please try again later." },
-      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
-    );
-  }
+const rateLimit = checkRateLimit(`ai-generate:${user.id}`, 10, 60 * 60 * 1000);
 
 
 
@@ -61,19 +56,15 @@ export async function POST(request: Request) {
     );
   }
 
+  const sources = rateLimit.allowed ? await searchRealTime(topic) : [];
+  let post;
   try {
-    const post = isAiConfigured() ? await generateLinkedInPostWithAi(topic).catch(() => generateDemoPost(topic)) : generateDemoPost(topic);
-
-    return NextResponse.json<GeneratePostResponse>({ post });
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Failed to generate post.";
-
-    console.error("[api/generate]", message);
-
-    return NextResponse.json<GeneratePostError>(
-      { error: "Unable to generate your post right now. Please try again." },
-      { status: 502 },
-    );
+    post = rateLimit.allowed ? await generateLinkedInPostWithAi(topic, sources) : generateDemoPost(topic);
+  } catch {
+    post = generateDemoPost(topic);
   }
+  if (sources.length) {
+    post = { ...post, body: post.body + "\n\nSources:\n" + sources.map((s) => "- " + s.title + " " + s.url).join("\n") };
+  }
+  return NextResponse.json<GeneratePostResponse>({ post, sources: sources.map(({title,url})=>({title,url})) });
 }

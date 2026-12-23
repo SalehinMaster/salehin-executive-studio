@@ -19,5 +19,8 @@
     "CRM_ADMIN_EMAILS": "salehinss71@gmail.com",
     "NEXT_PUBLIC_SITE_URL": "https://salehin.executive-studio.workers.dev",
     "NEXT_PUBLIC_SUPABASE_URL": "https://evrpffxwertiarqpgqxi.supabase.co"
+  },
+  "ai": {
+    "binding": "AI"
   }
 }
