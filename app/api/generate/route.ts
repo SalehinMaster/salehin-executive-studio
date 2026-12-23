@@ -3,6 +3,7 @@ import {
   generateLinkedInPostWithAi,
   isAiConfigured,
 } from "@/lib/ai/generate-linkedin-post";
+import { generateDemoPost } from "@/lib/linkedin-demo-generator";
 import { getSessionUser } from "@/lib/auth/session";
 import { checkRateLimit } from "@/lib/security/rate-limit";
 import type {
@@ -31,12 +32,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!isAiConfigured()) {
-    return NextResponse.json<GeneratePostError>(
-      { error: "AI generation is temporarily unavailable." },
-      { status: 503 },
-    );
-  }
+
 
   let body: GeneratePostRequest;
 
@@ -66,7 +62,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const post = await generateLinkedInPostWithAi(topic);
+    const post = isAiConfigured() ? await generateLinkedInPostWithAi(topic).catch(() => generateDemoPost(topic)) : generateDemoPost(topic);
 
     return NextResponse.json<GeneratePostResponse>({ post });
   } catch (error) {

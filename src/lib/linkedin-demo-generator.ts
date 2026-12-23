@@ -24,3 +24,5 @@ export const initialLinkedInPreview: LinkedInPostPreview = {
 export function serializePostContent(post: LinkedInPostPreview): string {
   return JSON.stringify(post);
 }
+
+export function generateDemoPost(topic:string):LinkedInPostPreview{const t=topic.trim();return{hook:`Most leaders still underestimate ${t}.\n\nThat silence costs trust.`,body:`Your buyers judge your thinking before the first call.\n\nShare one clear point of view on ${t}:\n→ What changed\n→ What you learned\n→ What decision-makers should do next\n\nConsistency turns experience into visible authority.`,cta:`What is your view on ${t}?\n\nShare it in the comments.`,hashtags:["#PersonalBranding","#Leadership","#LinkedIn","#Founders","#ExecutivePresence"]};}
