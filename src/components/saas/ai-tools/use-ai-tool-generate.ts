@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useAuth } from "@/components/auth/auth-provider";
+import { writeLocalHistory } from "@/lib/local-generation-history";
 import type { OpenRouterModelKey } from "@/lib/ai/models";
 import type {
   AiToolId,
@@ -11,6 +13,7 @@ import type {
 } from "@/types/ai-tools";
 
 export function useAiToolGenerate<T extends AiToolId>(tool: T) {
+  const { user } = useAuth();
   const [output, setOutput] = useState<AiToolOutputMap[T] | null>(null);
   const [generationId, setGenerationId] = useState<string | null>(null);
   const [lastModel, setLastModel] = useState<string | null>(null);
@@ -38,6 +41,7 @@ export function useAiToolGenerate<T extends AiToolId>(tool: T) {
 
         const success = data as AiToolsGenerateResponse<T>;
         setOutput(success.output);
+        if (user?.id) { const topic=String(payload.topic||payload.role||payload.content||tool); writeLocalHistory(user.id,{topic,generated_content:JSON.stringify(success.output),tool_type:tool,model:success.model}); }
         setGenerationId(success.generationId);
         setLastModel(success.model);
         return success.output;
@@ -48,7 +52,7 @@ export function useAiToolGenerate<T extends AiToolId>(tool: T) {
         setLoading(false);
       }
     },
-    [tool],
+    [tool,user?.id],
   );
 
   const reset = useCallback(() => {

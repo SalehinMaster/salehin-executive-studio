@@ -6,6 +6,7 @@ import { GlassCard } from "@/components/ui/glass-card";
 import { useToast } from "@/components/ui/toast-provider";
 import type { Generation } from "@/types/database";
 import { cn } from "@/lib/utils";
+import { deleteLocalHistory, mergeGenerations } from "@/lib/local-generation-history";
 
 type SavedOutputsPanelProps = {
   initialGenerations: Generation[];
@@ -25,13 +26,7 @@ export function SavedOutputsPanel({
   const [pending, startTransition] = useTransition();
   const [actionId, setActionId] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (initialGenerations.length > 0 || !userId) return;
-    try {
-      const raw = JSON.parse(localStorage.getItem(`studio-post-history:${userId}`) || "[]") as Array<{topic?:string;generated_content?:string;created_at?:string}>;
-      if (raw.length) setGenerations(raw.map((item, i) => ({ id: `local-${i}-${item.created_at ?? i}`, user_id: userId, tool_type: "linkedin_post" as Generation["tool_type"], title: item.topic ?? "Saved post", prompt: item.topic ?? "", output: item.generated_content ?? "", model: "local-fallback", platform: "linkedin" as Generation["platform"], metadata: {}, created_at: item.created_at ?? new Date().toISOString() })));
-    } catch {}
-  }, [initialGenerations.length, userId]);
+  useEffect(()=>{setGenerations(mergeGenerations(userId,initialGenerations));},[initialGenerations,userId]);
 
   const load = useCallback((search: string) => {
     startTransition(async () => {
@@ -43,10 +38,10 @@ export function SavedOutputsPanel({
         error?: string;
       };
       if (response.ok && data.generations) {
-        setGenerations(data.generations);
+        setGenerations(mergeGenerations(userId,data.generations,search));
       }
     });
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -86,7 +81,7 @@ export function SavedOutputsPanel({
   };
 
   const deleteGeneration = async (generationId: string) => {
-    if (generationId.startsWith("local-")) { setGenerations((prev)=>prev.filter((g)=>g.id!==generationId)); return; }
+    if (generationId.startsWith("local-")) { if(userId)deleteLocalHistory(userId,generationId); setGenerations((prev)=>prev.filter((g)=>g.id!==generationId)); return; }
     setActionId(generationId);
     try {
       const response = await fetch(`/api/saas/generations/${generationId}`, {
