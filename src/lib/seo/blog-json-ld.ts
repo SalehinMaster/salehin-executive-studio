@@ -47,6 +47,7 @@ export function buildArticleJsonLd(post: BlogPost): JsonLd {
       name: siteConfig.legalName,
       url: siteConfig.url,
     },
+    image: absoluteUrl(post.image ?? "/sample-profile-audit.svg"),
     articleSection: post.category,
     keywords: post.tags.join(", "),
     wordCount: post.sections.reduce(

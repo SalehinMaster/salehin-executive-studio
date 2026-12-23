@@ -21,9 +21,9 @@ export function BlogPostCard({ post, className, priority }: BlogPostCardProps) {
         <GlassCard
           as="div"
           hover
-          className="flex h-full flex-col p-6 md:p-7"
+          className="flex h-full flex-col overflow-hidden p-0"
         >
-          <div className="flex flex-wrap items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}<img src={post.image} alt={post.imageAlt ?? post.title} loading="lazy" className="aspect-[1200/630] w-full object-cover" /><div className="flex flex-1 flex-col p-6 md:p-7"><div className="flex flex-wrap items-center gap-3">
             <span className="text-eyebrow text-primary">{post.category}</span>
             <span className="text-xs text-subtle" aria-hidden>
               ·
@@ -52,7 +52,7 @@ export function BlogPostCard({ post, className, priority }: BlogPostCardProps) {
               Read article →
             </span>
           </div>
-        </GlassCard>
+        </div></GlassCard>
       </Link>
     </article>
   );

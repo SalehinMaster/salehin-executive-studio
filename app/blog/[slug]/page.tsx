@@ -104,7 +104,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           </ul>
         </header>
 
-        <GlassCard variant="strong" className="mt-10 p-6 md:mt-12 md:p-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}<img src={post.image ?? "/sample-profile-audit.svg"} alt={post.imageAlt ?? post.title} className="mt-10 aspect-[1200/630] w-full rounded-3xl border border-border object-cover" /><GlassCard variant="strong" className="mt-10 p-6 md:mt-12 md:p-10">
           <BlogArticleBody post={post} />
         </GlassCard>
 

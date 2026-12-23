@@ -53,6 +53,8 @@ export type BlogPost = {
   readingTimeMinutes: number;
   author: string;
   tags: string[];
+  image?: string;
+  imageAlt?: string;
   /** SEO meta description override; falls back to excerpt */
   seoDescription?: string;
   /** Hero eyebrow shown on article page */
@@ -74,6 +76,8 @@ export type BlogPostSummary = Pick<
   | "publishedAt"
   | "readingTimeMinutes"
   | "tags"
+  | "image"
+  | "imageAlt"
 >;
 
 export type BlogCategoryFilter = BlogCategory | "all";

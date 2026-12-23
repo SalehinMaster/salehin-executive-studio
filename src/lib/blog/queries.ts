@@ -21,6 +21,8 @@ export function toPostSummary(post: BlogPost): BlogPostSummary {
     publishedAt: post.publishedAt,
     readingTimeMinutes: post.readingTimeMinutes,
     tags: post.tags,
+    image: post.image ?? "/sample-profile-audit.svg",
+    imageAlt: post.imageAlt ?? post.title,
   };
 }
 

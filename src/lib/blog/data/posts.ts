@@ -9,6 +9,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-founders-can-build-authority-on-linkedin-in-2026",
     title: "How Founders Can Build Authority on LinkedIn in 2026",
+    image: "/blog-how-founders-can-build-authority-on-linkedin-in-2026.svg",
+    imageAlt: "how founders can build authority on linkedin in 2026 article cover",
     excerpt:
       "A practical authority framework for founders who want qualified inbound demand, stronger trust signals, and a content engine that compounds weekly.",
     category: "LinkedIn Growth",
@@ -135,6 +137,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "linkedin-personal-branding-strategy-for-ceos",
     title: "LinkedIn Personal Branding Strategy for CEOs",
+    image: "/blog-linkedin-personal-branding-strategy-for-ceos.svg",
+    imageAlt: "linkedin personal branding strategy for ceos article cover",
     excerpt:
       "A CEO-level branding operating system that balances authority, trust, and commercialization without sounding transactional.",
     category: "Personal Branding",
@@ -246,6 +250,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "10-linkedin-post-frameworks-that-drive-engagement",
     title: "10 LinkedIn Post Frameworks That Drive Engagement",
+    image: "/blog-10-linkedin-post-frameworks-that-drive-engagement.svg",
+    imageAlt: "10 linkedin post frameworks that drive engagement article cover",
     excerpt:
       "Ten proven post structures for founders and operators who want meaningful engagement from the right audience, not random reach.",
     category: "LinkedIn Growth",
@@ -286,6 +292,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "best-ai-tools-for-linkedin-content-creation",
     title: "Best AI Tools for LinkedIn Content Creation",
+    image: "/blog-best-ai-tools-for-linkedin-content-creation.svg",
+    imageAlt: "best ai tools for linkedin content creation article cover",
     excerpt:
       "A founder-friendly stack of AI tools for research, drafting, editing, design, and distribution without sacrificing authentic brand voice.",
     category: "AI Branding",
@@ -319,6 +327,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-write-linkedin-hooks-that-get-read",
     title: "How to Write LinkedIn Hooks That Get Read",
+    image: "/blog-how-to-write-linkedin-hooks-that-get-read.svg",
+    imageAlt: "how to write linkedin hooks that get read article cover",
     excerpt: "A practical hook-writing system for improving dwell time, readability, and qualified engagement on LinkedIn.",
     category: "LinkedIn Growth",
     categorySlug: "linkedin-growth",
@@ -351,6 +361,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "linkedin-ghostwriting-vs-diy-content",
     title: "LinkedIn Ghostwriting vs DIY Content",
+    image: "/blog-linkedin-ghostwriting-vs-diy-content.svg",
+    imageAlt: "linkedin ghostwriting vs diy content article cover",
     excerpt:
       "A strategic comparison for founders deciding whether to write their own LinkedIn content or use ghostwriting support.",
     category: "Content Marketing",
@@ -384,6 +396,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "why-personal-branding-matters-for-business-owners",
     title: "Why Personal Branding Matters for Business Owners",
+    image: "/blog-why-personal-branding-matters-for-business-owners.svg",
+    imageAlt: "why personal branding matters for business owners article cover",
     excerpt:
       "A business-case guide to personal branding as a trust engine for pipeline quality, pricing power, and long-term resilience.",
     category: "Personal Branding",
@@ -417,6 +431,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-ai-can-improve-linkedin-content",
     title: "How AI Can Improve LinkedIn Content",
+    image: "/blog-how-ai-can-improve-linkedin-content.svg",
+    imageAlt: "how ai can improve linkedin content article cover",
     excerpt:
       "A tactical guide to using AI for better LinkedIn content strategy, speed, and quality while preserving trust and originality.",
     category: "AI Branding",
@@ -450,6 +466,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "linkedin-content-calendar-for-busy-founders",
     title: "LinkedIn Content Calendar for Busy Founders",
+    image: "/blog-linkedin-content-calendar-for-busy-founders.svg",
+    imageAlt: "linkedin content calendar for busy founders article cover",
     excerpt:
       "A realistic content calendar system for founders who need consistency, quality, and conversion without daily posting pressure.",
     category: "Content Marketing",
@@ -483,6 +501,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "the-complete-personal-branding-roadmap",
     title: "The Complete Personal Branding Roadmap",
+    image: "/blog-the-complete-personal-branding-roadmap.svg",
+    imageAlt: "the complete personal branding roadmap article cover",
     excerpt:
       "An end-to-end roadmap for building, scaling, and monetizing a premium personal brand with clarity and consistency.",
     category: "Personal Branding",
@@ -524,6 +544,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "linkedin-headline-examples-for-ceos",
     title: "LinkedIn Headline Examples for CEOs and Founders",
+    image: "/blog-linkedin-headline-examples-for-ceos.svg",
+    imageAlt: "linkedin headline examples for ceos article cover",
     excerpt: "Practical LinkedIn headline examples for CEOs and founders, with formulas that show who you help, your judgement and a clear reason to message you.",
     category: "LinkedIn Growth", categorySlug: "linkedin-growth", publishedAt: "2026-12-23", readingTimeMinutes: 7, author: "Salehin Master",
     tags: ["linkedin headline examples for ceo", "founder headline", "executive profile"],
@@ -549,6 +571,8 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-much-does-linkedin-ghostwriting-cost",
     title: "How Much Does LinkedIn Ghostwriting Cost for Founders?",
+    image: "/blog-how-much-does-linkedin-ghostwriting-cost.svg",
+    imageAlt: "how much does linkedin ghostwriting cost article cover",
     excerpt: "An honest guide to LinkedIn ghostwriting cost for founders and CEOs: entry pilots, monthly retainers, what changes the price and what to check before you pay.",
     category: "Personal Branding", categorySlug: "personal-branding", publishedAt: "2026-12-23", readingTimeMinutes: 7, author: "Salehin Master",
     tags: ["linkedin ghostwriting cost", "ghostwriting for founders", "executive branding price"],
@@ -568,6 +592,97 @@ export const blogPosts: BlogPost[] = [
     faqs: [
       { question: "Is a US$99 starter realistic?", answer: "Yes for a narrow profile scope with defined deliverables. It is not a full monthly ghostwriting retainer." },
       { question: "Should I pay for ads before ghostwriting?", answer: "Usually no. Fix profile and message first, prove replies, then consider advertising with a measured budget." },
+    ],
+  },
+
+  {slug:"linkedin-about-section-examples-for-executives",title:"LinkedIn About Section Examples for Executives",excerpt:"LinkedIn About section examples for CEOs and founders: story, proof, who you help and a clear contact route without sounding salesy.",category:"Personal Branding",categorySlug:"personal-branding",publishedAt:"2026-12-24",readingTimeMinutes:7,author:"Salehin Master",image:"/blog-linkedin-about-section-examples-for-executives.svg",imageAlt:"LinkedIn About section example layout for an executive profile",tags:["linkedin about section examples","executive profile","ceo linkedin"],sections:[
+  {heading:"What a strong About section must answer",paragraphs:["A visitor should understand who you help, what decisions you are known for, what proof supports your claims and how to contact you. Write in first person, use short paragraphs and avoid copying your CV.","Start with the market problem, then your operating principle, then selected proof areas, then an invitation."]},
+  {heading:"Example structure for a founder",paragraphs:["I help owner-led companies grow without losing control of quality. Over the last decade I have focused on hiring, pricing and partnerships. Here I share decisions and lessons from building in public. For partnership or speaking enquiries, message me here."]},
+  {heading:"Example structure for a CEO",paragraphs:["I lead teams through growth, change and hard trade-offs. My work sits at the intersection of strategy, people and execution. I write about leadership decisions, market shifts and building companies buyers can trust."]},
+  {heading:"Mistakes to remove",paragraphs:["Remove buzzwords, unsupported superlatives, long duty lists and private contact details you do not want public. Add location, services and featured links so the profile can convert attention."]}],
+  internalLinks:[{href:"/blog/linkedin-headline-examples-for-ceos",label:"LinkedIn Headline Examples for CEOs"},{href:"/tools/profile-score",label:"Free Profile Score tool"},{href:"/services",label:"Executive profile services"},{href:"/pricing",label:"Starter pricing"}],
+  faqs:[{question:"How long should a LinkedIn About section be?",answer:"Long enough to show judgement and proof, short enough to scan. Four short paragraphs usually work."},{question:"Should executives write in first person?",answer:"Yes. First person sounds human and accountable."}]},
+  {slug:"what-should-a-ceo-post-on-linkedin",title:"What Should a CEO Post on LinkedIn? 12 Practical Ideas",excerpt:"What should a CEO post on LinkedIn? Practical post ideas about decisions, hiring, pricing, customers and lessons, without daily posting pressure.",category:"Content Marketing",categorySlug:"content-marketing",publishedAt:"2026-12-25",readingTimeMinutes:7,author:"Salehin Master",image:"/blog-what-should-a-ceo-post-on-linkedin.svg",imageAlt:"Chart showing CEO LinkedIn post ideas and growth",tags:["what should a ceo post on linkedin","ceo content ideas","founder posts"],sections:[
+  {heading:"Post decisions, not announcements only",paragraphs:["Buyers trust judgement. Share a decision, the trade-off, what you chose and what you learned. Company news matters, but decision posts show how you think."]},
+  {heading:"12 practical CEO post ideas",paragraphs:["A hiring mistake and fix. A pricing lesson. A customer problem pattern. A market change you are watching. A standard you refuse to lower. A partnership principle. A failure and recovery. A hiring scorecard. A meeting rule. A cash-flow lesson. A product trade-off. A question for peers."]},
+  {heading:"A sustainable cadence",paragraphs:["Two quality posts a week beat daily generic content. Batch ideas from real work, approve exact drafts and keep one clear point per post."]},
+  {heading:"Turn posts into conversations",paragraphs:["End with a real question, reply thoughtfully and link your profile to a clear next step. Measure qualified profile views and messages, not likes alone."]}],
+  internalLinks:[{href:"/blog/linkedin-headline-examples-for-ceos",label:"CEO headline examples"},{href:"/blog/how-much-does-linkedin-ghostwriting-cost",label:"Ghostwriting cost guide"},{href:"/services",label:"Approval-first content service"},{href:"/contact",label:"Request a free observation"}],
+  faqs:[{question:"How often should a CEO post?",answer:"Two to three quality posts a week is a strong start."},{question:"Can a CEO use ghostwriting?",answer:"Yes, with real input, exact approval and no invented claims."}]},
+  {slug:"linkedin-profile-checklist-for-executives",title:"LinkedIn Profile Checklist for Executives and Founders",excerpt:"A practical LinkedIn profile checklist for executives: cover, photo, headline, About, location, contact, featured work and services.",category:"LinkedIn Growth",categorySlug:"linkedin-growth",publishedAt:"2026-12-26",readingTimeMinutes:6,author:"Salehin Master",image:"/blog-linkedin-profile-checklist-for-executives.svg",imageAlt:"Executive LinkedIn profile checklist with checked items",tags:["linkedin profile checklist","executive linkedin profile","founder profile audit"],sections:[
+  {heading:"First impression",paragraphs:["Use a clear professional photo, a cover that states your category or promise, and a headline that says who you help or what judgement you bring."]},
+  {heading:"Trust details",paragraphs:["Add accurate location, industry, contact route, About section, experience outcomes and featured links. Remove outdated roles and unsupported claims."]},
+  {heading:"Conversion route",paragraphs:["Make the next step obvious: message, website, booking link or service page. Check Connect, Message and More buttons as a visitor would see them."]},
+  {heading:"Weekly maintenance",paragraphs:["Review profile views, search appearances and post quality monthly. Update proof, featured work and headline when your focus changes."]}],
+  internalLinks:[{href:"/tools/profile-score",label:"Check your profile score"},{href:"/blog/linkedin-about-section-examples-for-executives",label:"About section examples"},{href:"/services",label:"Profile audit service"},{href:"/pricing",label:"US$99 starter"}],
+  faqs:[{question:"What is the most important profile section?",answer:"Headline and About together decide whether a visitor messages you."},{question:"Should I show my location?",answer:"Yes, accurate location builds trust and helps relevant search."}]},
+  {slug:"personal-branding-mistakes-founders-make",title:"7 Personal Branding Mistakes Founders Make on LinkedIn",excerpt:"Common founder personal branding mistakes on LinkedIn: vague headlines, generic posts, no proof, no contact route and chasing vanity metrics.",category:"Personal Branding",categorySlug:"personal-branding",publishedAt:"2026-12-27",readingTimeMinutes:7,author:"Salehin Master",image:"/blog-personal-branding-mistakes-founders-make.svg",imageAlt:"Warning sign for founder personal branding mistakes",tags:["personal branding mistakes","founder linkedin","executive branding"],sections:[
+  {heading:"Mistake 1: title-only headline",paragraphs:["Founder at Company does not explain value. Lead with who you help, your judgement or the outcome you focus on."]},
+  {heading:"Mistake 2: generic motivational posts",paragraphs:["Broad inspiration attracts broad audiences. Share specific decisions, numbers you can support, lessons and market observations."]},
+  {heading:"Mistake 3: no proof or featured work",paragraphs:["Visitors need evidence. Add featured articles, talks, case lessons, services and a clear website route. Label samples honestly."]},
+  {heading:"Mistakes 4 to 7",paragraphs:["Inconsistent posting, copying competitors, hiding location/contact, and judging success by likes. Fix the system: positioning, profile, cadence, approval and qualified conversation metrics."]}],
+  internalLinks:[{href:"/blog/linkedin-profile-checklist-for-executives",label:"Executive profile checklist"},{href:"/blog/what-should-a-ceo-post-on-linkedin",label:"What a CEO should post"},{href:"/services",label:"Fix your executive brand"},{href:"/contact",label:"Free short observation"}],
+  faqs:[{question:"Is personal branding only for influencers?",answer:"No. For founders it is trust infrastructure for buyers, partners and hires."},{question:"How fast can mistakes be fixed?",answer:"Profile fixes can be done in days; authority compounds over weeks."}]},
+  {
+    slug: "linkedin-connection-message-examples-for-founders",
+    title: "LinkedIn Connection Message Examples for Founders and CEOs",
+    excerpt: "LinkedIn connection message examples for founders and CEOs: one real detail, a clear reason to connect, and no pitch in the first note.",
+    category: "LinkedIn Growth", categorySlug: "linkedin-growth", publishedAt: "2026-12-28", readingTimeMinutes: 7, author: "Salehin Master",
+    image:"/blog-linkedin-connection-message-examples-for-founders.svg",
+    imageAlt: "Two executive profiles connected by a LinkedIn connection message",
+    tags: ["linkedin connection message examples", "founder linkedin outreach", "ceo connection request"],
+    sections: [
+      { heading: "The rule: real detail, reason, no pitch", paragraphs: ["A connection note has one job: make a busy person feel this request is relevant and safe to accept. The pattern that works is simple. Use their first name, mention one real detail only they would recognise, say plainly why you are connecting, and stop. No link, no meeting request and no sales pitch in the first note.", "If you cannot fill in a true detail about the person, do not send the note yet. Read a post, check their company news, or look for a shared group or event first. A generic note does more harm than a blank invite, because it proves the message was copied."] },
+      { heading: "Example 1: after a post you actually read", paragraphs: ["Hi [Name], your post on [topic] stayed with me, especially the point about [specific detail]. I work with [role]s on the same problem and would be glad to connect.", "This works because the detail proves you read the post, not just the headline. Replace every bracket with something true. If the detail could fit anyone, it is not specific enough."] },
+      { heading: "Example 2: founder to founder", paragraphs: ["Hi [Name], fellow founder here, building [what you build] for [who]. I like how [Company] handled [specific thing]. Glad to connect and compare notes.", "Peer-to-peer notes work when they sound like one operator writing to another. Keep your own company to half a sentence. The focus stays on them."] },
+      { heading: "Example 3: company news or a new role", paragraphs: ["Hi [Name], congrats on [the new role / the launch / the expansion]. I follow [industry] closely and work with teams at a similar stage. Would be glad to connect.", "Timing is the reason. A new role, a hire, a launch or an expansion gives you a natural why-now. Congratulate first; never turn their news into your pitch."] },
+      { heading: "Example 4: shared event, group or mutual connection", paragraphs: ["Hi [Name], we were both at [event]. Your point on [topic] was the one I wrote down. Would be glad to stay in touch here.", "Shared context lowers the stranger barrier. Name the event, group or mutual connection exactly, and only when it is real. Never invent a mutual contact."] },
+      { heading: "What to send after they accept", paragraphs: ["Wait, then send one short message: thank them, refer back to the detail, and ask one easy question about how they handle the problem you both care about. Offer something useful only when it is genuinely useful, and ask permission before sending a link or document.", "Measure quality, not volume. Track how many requests were accepted, how many replies were real conversations, and how many turned into calls. Ten personal notes a week will teach you more than two hundred copied ones, and they protect your account and reputation."] },
+      { heading: "Fix your profile before you reach out", paragraphs: ["Every person you message will check your profile before replying. If your headline only says Founder at Company, your About section is empty and there is no clear contact route, even a good note will underperform. Fix the profile first, then reach out with confidence."] },
+    ],
+    internalLinks: [
+      { href: "/blog/linkedin-profile-checklist-for-executives", label: "LinkedIn Profile Checklist for Executives" },
+      { href: "/blog/linkedin-headline-examples-for-ceos", label: "LinkedIn Headline Examples for CEOs" },
+      { href: "/tools/profile-score", label: "Free Profile Score tool" },
+      { href: "/services", label: "Executive profile services" },
+      { href: "/pricing", label: "See starter pricing" },
+      { href: "/contact", label: "Request a free short observation" },
+    ],
+    faqs: [
+      { question: "How long should a LinkedIn connection message be?", answer: "One or two short sentences. Keep it under about 200 characters so it fits comfortably and reads at a glance." },
+      { question: "Should I pitch in the connection request?", answer: "No. The first note earns the connection. A pitch, link or meeting request in that note is the fastest way to be ignored." },
+      { question: "Is a blank connection request ever better?", answer: "Yes, when your headline already explains why you are relevant and you have no genuine detail to mention. A blank invite beats a generic copied note." },
+    ],
+  },
+  {
+    slug: "linkedin-featured-section-examples-for-executives",
+    title: "LinkedIn Featured Section Examples for Executives and Founders",
+    excerpt: "LinkedIn Featured section examples for executives and founders: the three cards to pin, in what order, with titles and images that turn profile visits into conversations.",
+    category: "LinkedIn Growth", categorySlug: "linkedin-growth", publishedAt: "2026-12-29", readingTimeMinutes: 7, author: "Salehin Master",
+    image:"/blog-linkedin-featured-section-examples-for-executives.svg",
+    imageAlt: "Three LinkedIn Featured section cards labelled proof, useful and next step",
+    tags: ["linkedin featured section examples", "executive linkedin profile", "founder profile optimisation"],
+    sections: [
+      { heading: "The Featured section is your profile's proof shelf", paragraphs: ["Your headline makes a promise. Your About section explains it. The Featured section is where a careful visitor checks whether the promise is real, without leaving your profile to search for evidence. LinkedIn lets you pin your own posts and articles, links to other websites, and uploaded media such as documents, images and videos.", "Most executives waste this space on an old certificate, a company announcement or a link titled only with a file name. A visitor learns nothing from that. Treat the section as three doors, each for a different kind of visitor, and keep it to three or four items so the choice stays easy."] },
+      { heading: "Card 1: proof a careful buyer can inspect", paragraphs: ["Pin one piece of evidence that supports your headline: a case summary, a client story you have permission to share, a talk, a press mention, or your most substantive post. Title it by the outcome, not the format. Write what changed and for whom, in plain words, instead of Case Study or Podcast Episode 12.", "If you cannot share client results, share your thinking instead: a framework you actually use, a decision you explained in public, or a sample clearly labelled as a sample. Honest labelled samples build more trust than invented numbers."] },
+      { heading: "Card 2: something useful for people not ready to talk", paragraphs: ["Many visitors are interested but not ready for a call. Give them a useful next read: a checklist, a short guide, a newsletter, or an article that answers the first question buyers ask you. The title should say who it is for and what they will get, so the value is clear before the click.", "This card also does quiet SEO and sharing work. A guide people save and forward keeps introducing you to the right rooms while you are busy running the business."] },
+      { heading: "Card 3: one clear next step", paragraphs: ["The last card tells a ready visitor exactly what to do: book a short call, request an audit, see your services, or message you about a specific topic. Name the action and the time it takes, for example Book a 20-minute profile review. One route, no menu of five options.", "Order matters less than clarity, but a sensible default is proof first, useful second, next step third. If you sell a high-trust, high-value service, some leaders put the conversation first because senior buyers prefer to talk. Either way, never make a convinced visitor hunt for how to reach you."] },
+      { heading: "Titles and images that get clicked", paragraphs: ["Write each card title like a headline: who it is for, what they get, and how long it takes where that helps. Avoid file names, internal project names and vague labels such as Learn More. Keep the cover image simple enough to read at thumbnail size: a few large words, one visual idea, and colours that match the rest of your profile so it reads as one person, not a collage.", "Check every card on your phone, not only on desktop. If the title is cut off or the image text is unreadable at small size, shorten it. Most profile visits now happen on mobile, often between meetings."] },
+      { heading: "What to remove, and how often to refresh", paragraphs: ["Remove anything outdated, anything that contradicts your current focus, and anything you would not want a buyer, partner or senior hire to open. One strong current card beats four stale ones. Review the section whenever your offer, role or proof changes, and at least once a quarter.", "Before you pin anything, fix the basics the cards depend on: headline, About section, location and contact route. A strong Featured section cannot rescue a profile that never explains who you help."] },
+    ],
+    internalLinks: [
+      { href: "/blog/linkedin-profile-checklist-for-executives", label: "LinkedIn Profile Checklist for Executives" },
+      { href: "/blog/linkedin-about-section-examples-for-executives", label: "LinkedIn About Section Examples" },
+      { href: "/blog/linkedin-headline-examples-for-ceos", label: "LinkedIn Headline Examples for CEOs" },
+      { href: "/tools/profile-score", label: "Free Profile Score tool" },
+      { href: "/services", label: "Executive profile services" },
+      { href: "/pricing", label: "See starter pricing" },
+      { href: "/contact", label: "Request a free short observation" },
+    ],
+    faqs: [
+      { question: "How many items should be in a LinkedIn Featured section?", answer: "Three or four is enough for most executives: proof, something useful, and one clear next step. More items make the choice harder, not stronger." },
+      { question: "What should a founder put first in the Featured section?", answer: "Usually your strongest proof. If you sell a high-value service to senior buyers, putting the booking or contact card first can work better." },
+      { question: "Can I feature a link to my own website?", answer: "Yes. Links to booking pages, guides, case studies and service pages can be featured, alongside your LinkedIn posts, articles and uploaded media." },
     ],
   },
 ];

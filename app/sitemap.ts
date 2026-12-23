@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/lib/blog/data/posts";
 import { siteConfig } from "@/lib/site-config";
 
 const publicPaths = [
@@ -36,7 +37,7 @@ const publicPaths = [
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return publicPaths.map((path) => ({
+  const paths=[...publicPaths,...blogPosts.map(p=>`/blog/${p.slug}`)]; return [...new Set(paths)].map((path) => ({
     url: `${siteConfig.url}${path === "/" ? "" : path}`,
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority: path === "/" ? 1 : 0.7,
