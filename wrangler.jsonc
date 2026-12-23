@@ -20,7 +20,8 @@
     "NEXT_PUBLIC_SITE_URL": "https://salehin.executive-studio.workers.dev",
     "NEXT_PUBLIC_SUPABASE_URL": "https://evrpffxwertiarqpgqxi.supabase.co",
     "NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-80H08S9SEV",
-    "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION": "d65cnoIZpo74kOaKe5WxM13TulVpeiXyiDiGKt55Yyg"
+    "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION": "d65cnoIZpo74kOaKe5WxM13TulVpeiXyiDiGKt55Yyg",
+    "NEXT_PUBLIC_BING_SITE_VERIFICATION": "C384B831A8774D4F85559C26C1F04D43"
   },
   "ai": {
     "binding": "AI"
