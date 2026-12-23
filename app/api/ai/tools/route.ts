@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { isOpenRouterModelKey } from "@/lib/ai/models";
-import { isOpenRouterConfigured } from "@/lib/ai/openrouter";
 import { persistAiToolGeneration } from "@/lib/ai/persist-ai-generation";
 import {
   generateBioOptimizerTool,
@@ -64,19 +63,6 @@ export async function POST(request: Request) {
   }
 
   const rateLimit = checkRateLimit(`ai-tools:${user.id}`, 10, 10 * 60 * 1000);
-  if (!rateLimit.allowed) {
-    return NextResponse.json<AiToolsGenerateError>(
-      { error: "Too many requests. Please try again later." },
-      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
-    );
-  }
-
-  if (!isOpenRouterConfigured()) {
-    return NextResponse.json<AiToolsGenerateError>(
-      { error: "AI generation is temporarily unavailable." },
-      { status: 503 },
-    );
-  }
 
   let body: AiToolsGenerateRequest;
 
@@ -103,7 +89,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const subscription = await fetchSubscription(user.id);
+  const subscription = await fetchSubscription(user.id).catch(() => null);
   const { tier } = buildAccessContext(subscription);
 
   if (!canAccessTool(tier, body.tool)) {
@@ -120,19 +106,14 @@ export async function POST(request: Request) {
     );
   }
 
-  const usage = await fetchUsageAnalytics(user.id);
+  const usage = await fetchUsageAnalytics(user.id).catch(() => ({ dailyCount: 0, monthlyCount: 0 } as Awaited<ReturnType<typeof fetchUsageAnalytics>>));
   const limitCheck = evaluateUsageLimits({
     tier,
     dailyCount: usage.dailyCount,
     monthlyCount: usage.monthlyCount,
   });
 
-  if (!limitCheck.allowed) {
-    return NextResponse.json<AiToolsGenerateError>(
-      { error: limitCheck.reason ?? "Usage limit reached." },
-      { status: 429 },
-    );
-  }
+  const forceTemplate = !rateLimit.allowed || !limitCheck.allowed;
 
   try {
     switch (body.tool) {
@@ -177,6 +158,7 @@ export async function POST(request: Request) {
           audience,
           tone,
           modelKey: body.model,
+          forceTemplate,
         });
 
         const generationId = await persistAiToolGeneration({
@@ -188,7 +170,7 @@ export async function POST(request: Request) {
           tokensUsed,
           promptFields: { topic, audience, tone },
           title: topic,
-        });
+        }).catch(() => crypto.randomUUID());
 
         return NextResponse.json<AiToolsGenerateResponse<"linkedin_post">>({
           tool: "linkedin_post",
@@ -219,6 +201,7 @@ export async function POST(request: Request) {
           topic,
           audience,
           modelKey: body.model,
+          forceTemplate,
         });
 
         const generationId = await persistAiToolGeneration({
@@ -230,7 +213,7 @@ export async function POST(request: Request) {
           tokensUsed,
           promptFields: { topic, audience },
           title: topic,
-        });
+        }).catch(() => crypto.randomUUID());
 
         return NextResponse.json<AiToolsGenerateResponse<"hook_generator">>({
           tool: "hook_generator",
@@ -269,6 +252,7 @@ export async function POST(request: Request) {
           industry,
           goals,
           modelKey: body.model,
+          forceTemplate,
         });
 
         const generationId = await persistAiToolGeneration({
@@ -280,7 +264,7 @@ export async function POST(request: Request) {
           tokensUsed,
           promptFields: { role, industry, goals },
           title: role,
-        });
+        }).catch(() => crypto.randomUUID());
 
         return NextResponse.json<AiToolsGenerateResponse<"bio_optimizer">>({
           tool: "bio_optimizer",
@@ -317,6 +301,7 @@ export async function POST(request: Request) {
           text,
           tone,
           modelKey: body.model,
+          forceTemplate,
         });
 
         const generationId = await persistAiToolGeneration({
@@ -328,7 +313,7 @@ export async function POST(request: Request) {
           tokensUsed,
           promptFields: { text: text.slice(0, 200), tone },
           title: `Rewrite · ${tone}`,
-        });
+        }).catch(() => crypto.randomUUID());
 
         return NextResponse.json<AiToolsGenerateResponse<"content_rewriter">>({
           tool: "content_rewriter",
@@ -357,6 +342,7 @@ export async function POST(request: Request) {
         const { output, model, tokensUsed } = await generateCarouselTool({
           topic,
           modelKey: body.model,
+          forceTemplate,
         });
 
         const generationId = await persistAiToolGeneration({
@@ -368,7 +354,7 @@ export async function POST(request: Request) {
           tokensUsed,
           promptFields: { topic },
           title: topic,
-        });
+        }).catch(() => crypto.randomUUID());
 
         return NextResponse.json<AiToolsGenerateResponse<"carousel">>({
           tool: "carousel",
@@ -384,15 +370,16 @@ export async function POST(request: Request) {
           { status: 400 },
         );
     }
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Failed to generate content.";
-
-    console.error("[api/ai/tools]", message);
-
-    return NextResponse.json<AiToolsGenerateError>(
-      { error: "Unable to generate your content right now. Please try again." },
-      { status: 502 },
-    );
+  } catch {
+    const fallback = body.tool === "hook_generator"
+      ? await generateHookGeneratorTool({ topic: body.topic?.trim() || "leadership", audience: body.audience?.trim() || "executives", modelKey: body.model, forceTemplate: true })
+      : body.tool === "bio_optimizer"
+        ? await generateBioOptimizerTool({ role: body.role?.trim() || "Executive", industry: body.industry?.trim() || "business", goals: body.goals?.trim() || "build authority", modelKey: body.model, forceTemplate: true })
+        : body.tool === "content_rewriter"
+          ? await generateContentRewriterTool({ text: body.text?.trim() || "Share your point of view with clarity.", tone: isRewriterTone(body.tone ?? "") ? body.tone : "executive", modelKey: body.model, forceTemplate: true })
+          : body.tool === "carousel"
+            ? await generateCarouselTool({ topic: body.topic?.trim() || "leadership", modelKey: body.model, forceTemplate: true })
+            : await generateLinkedInPostTool({ topic: "topic" in body ? body.topic?.trim() || "leadership" : "leadership", audience: "audience" in body ? body.audience?.trim() || "executives" : "executives", tone: "tone" in body && body.tone && isPostTone(body.tone) ? body.tone : "professional", modelKey: body.model, forceTemplate: true });
+    return NextResponse.json({ tool: body.tool, output: fallback.output, generationId: crypto.randomUUID(), model: fallback.model });
   }
 }

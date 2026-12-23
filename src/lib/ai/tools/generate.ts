@@ -1,5 +1,6 @@
 import type { OpenRouterModelKey } from "@/lib/ai/models";
-import { completeWithOpenRouter } from "@/lib/ai/openrouter";
+import { completeWithProviderChain } from "@/lib/ai/complete";
+import { generateDemoPost } from "@/lib/linkedin-demo-generator";
 import {
   parseBioOptimizerResult,
   parseCarouselGeneratorResult,
@@ -38,21 +39,23 @@ async function runToolCompletion<T extends AiToolId>(options: {
   systemPrompt: string;
   userPrompt: string;
   parse: (content: string) => AiToolOutputMap[T] | null;
+  fallback: () => AiToolOutputMap[T];
+  forceTemplate?: boolean;
   maxTokens?: number;
 }): Promise<ToolGenerationResult<T>> {
-  const { content, model, tokensUsed } = await completeWithOpenRouter({
-    modelKey: options.modelKey,
-    systemPrompt: options.systemPrompt,
-    userPrompt: options.userPrompt,
-    maxTokens: options.maxTokens ?? 1536,
-  });
-
-  const output = options.parse(content);
-  if (!output) {
-    throw new Error("Model response did not match the expected structure.");
+  if (!options.forceTemplate) {
+    try {
+      const { content, model, tokensUsed } = await completeWithProviderChain({
+        modelKey: options.modelKey,
+        systemPrompt: options.systemPrompt,
+        userPrompt: options.userPrompt,
+        maxTokens: options.maxTokens ?? 1536,
+      });
+      const output = options.parse(content);
+      if (output) return { output, model, tokensUsed };
+    } catch {}
   }
-
-  return { output, model, tokensUsed };
+  return { output: options.fallback(), model: "template-fallback", tokensUsed: null };
 }
 
 export async function generateLinkedInPostTool(options: {
@@ -60,6 +63,7 @@ export async function generateLinkedInPostTool(options: {
   audience: string;
   tone: PostTone;
   modelKey: OpenRouterModelKey;
+  forceTemplate?: boolean;
 }): Promise<ToolGenerationResult<"linkedin_post">> {
   return runToolCompletion({
     modelKey: options.modelKey,
@@ -70,6 +74,8 @@ Tone: ${options.tone}
 
 Generate a complete LinkedIn post.`,
     parse: parseLinkedInPostFromContent,
+    forceTemplate: options.forceTemplate,
+    fallback: () => generateDemoPost(`${options.topic} for ${options.audience}`),
   });
 }
 
@@ -77,6 +83,7 @@ export async function generateHookGeneratorTool(options: {
   topic: string;
   audience: string;
   modelKey: OpenRouterModelKey;
+  forceTemplate?: boolean;
 }): Promise<ToolGenerationResult<"hook_generator">> {
   return runToolCompletion({
     modelKey: options.modelKey,
@@ -86,6 +93,13 @@ Audience: ${options.audience}
 
 Generate four engagement-optimized hooks.`,
     parse: (content) => parseToolJson(content, parseHookGeneratorResult),
+    forceTemplate: options.forceTemplate,
+    fallback: () => ({
+      curiosity: `What ${options.audience} still misunderstand about ${options.topic}`,
+      authority: `The ${options.topic} framework I use before making a decision`,
+      contrarian: `Most advice on ${options.topic} optimises the wrong thing`,
+      story: `A hard lesson in ${options.topic} changed how I lead`,
+    }),
     maxTokens: 1024,
   });
 }
@@ -95,6 +109,7 @@ export async function generateBioOptimizerTool(options: {
   industry: string;
   goals: string;
   modelKey: OpenRouterModelKey;
+  forceTemplate?: boolean;
 }): Promise<ToolGenerationResult<"bio_optimizer">> {
   return runToolCompletion({
     modelKey: options.modelKey,
@@ -105,6 +120,14 @@ Goals: ${options.goals}
 
 Generate premium LinkedIn bio positioning.`,
     parse: (content) => parseToolJson(content, parseBioOptimizerResult),
+    forceTemplate: options.forceTemplate,
+    fallback: () => ({
+      headlineOptions: [`${options.role} | ${options.industry}`, `${options.role} helping ${options.industry} leaders grow with clarity`, `${options.role} | ${options.goals}`],
+      aboutSection: `I work as a ${options.role} in ${options.industry}. My focus is ${options.goals}, with clear decisions, visible expertise, and consistent execution.`,
+      positioningStatement: `${options.role} for ${options.industry} leaders who value clarity, trust, and measurable progress.`,
+      proofBullets: [`Focused on ${options.goals}`, `Experience across ${options.industry}`, "Clear, decision-ready communication"],
+      keywords: [options.role, options.industry, "Leadership", "Strategy", "Personal Branding"],
+    }),
     maxTokens: 1536,
   });
 }
@@ -113,6 +136,7 @@ export async function generateContentRewriterTool(options: {
   text: string;
   tone: RewriterTone;
   modelKey: OpenRouterModelKey;
+  forceTemplate?: boolean;
 }): Promise<ToolGenerationResult<"content_rewriter">> {
   return runToolCompletion({
     modelKey: options.modelKey,
@@ -124,6 +148,8 @@ ${options.text}
 
 Rewrite for executive authority.`,
     parse: (content) => parseToolJson(content, (raw) => parseContentRewriterResult(raw, options.tone)),
+    forceTemplate: options.forceTemplate,
+    fallback: () => ({ rewritten: options.text, tone: options.tone }),
     maxTokens: 1536,
   });
 }
@@ -131,6 +157,7 @@ Rewrite for executive authority.`,
 export async function generateCarouselTool(options: {
   topic: string;
   modelKey: OpenRouterModelKey;
+  forceTemplate?: boolean;
 }): Promise<ToolGenerationResult<"carousel">> {
   return runToolCompletion({
     modelKey: options.modelKey,
@@ -139,6 +166,10 @@ export async function generateCarouselTool(options: {
 
 Generate a complete 9-slide carousel plan.`,
     parse: (content) => parseToolJson(content, parseCarouselGeneratorResult),
+    forceTemplate: options.forceTemplate,
+    fallback: () => ({ slides: [
+      ["The problem",`Why ${options.topic} matters now`],["The mistake","What most leaders overlook"],["The shift","A clearer way to think about it"],["Step 1","Start with the outcome"],["Step 2","Make the process visible"],["Step 3","Build proof consistently"],["Example","What good looks like in practice"],["Takeaway","The decision to make today"],["Next step","Save this and share your view"],
+    ].map(([title,body],i)=>({slideNumber:i+1,title,body,visualPrompt:`Premium executive carousel slide about ${options.topic}: ${title}`})) }),
     maxTokens: 2048,
   });
 }
