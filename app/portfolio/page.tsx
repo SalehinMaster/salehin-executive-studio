@@ -4,9 +4,9 @@ import { NewsletterCapture } from "@/components/newsletter/newsletter-capture";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Portfolio",
+  title: "Sample Work",
   description:
-    "Clearly labelled sample concepts for executive profiles and content.",
+    "Visual sample work: profile before/after, executive post, calendar dashboard and work map.",
   path: "/portfolio",
 });
 
@@ -15,8 +15,8 @@ export default function PortfolioPage() {
     <PageWithHub
       pathname="/portfolio"
       ctaLocation="portfolio"
-      title="Sample Concepts"
-      description="We are new and do not claim verified client case studies yet. The concepts below are illustrative samples, not commissioned client work or results."
+      title="Sample Work"
+      description="See exactly what you receive. These are clearly labelled illustrative samples — not client work, testimonials or results."
       showNewsletterOnCta={false}
     >
       <Portfolio />

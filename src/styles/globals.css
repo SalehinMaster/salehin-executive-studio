@@ -283,3 +283,18 @@ body {
 @media print {
   .live-ambient { display: none !important; }
 }
+
+/* Sample work carousel: caption in + autoplay progress */
+@keyframes sample-caption-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.sample-caption-in { animation: sample-caption-in .65s cubic-bezier(.22,1,.36,1) both; }
+@keyframes sample-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.sample-progress { animation-name: sample-progress; animation-timing-function: linear; animation-fill-mode: both; }
+@media (prefers-reduced-motion: reduce) {
+  .sample-caption-in, .sample-progress { animation: none !important; }
+}
