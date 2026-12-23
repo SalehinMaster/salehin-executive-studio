@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/ui/fade-in";
 import { InternalLinkHub } from "@/components/layout/internal-link-hub";
 import { PageShell } from "@/components/layout/page-shell";
 import { getContextualInternalLinks } from "@/lib/internal-links";
@@ -21,7 +22,7 @@ export default function ContactPage() {
       description="Tell us your role, company and profile link. We aim to reply within two business days with fit, scope and a clear starting price."
     >
       <div className="space-y-12 md:space-y-16">
-        <section id="scheduling" className="rounded-2xl border border-border bg-surface/30 p-6 sm:p-8">
+        <FadeIn><section id="scheduling" className="demo-service-card rounded-2xl p-6 sm:p-8">
           <h2 className="font-display text-2xl font-medium text-foreground">
             Email us directly
           </h2>
@@ -65,7 +66,7 @@ export default function ContactPage() {
               <textarea className={inputClass} name="Message" rows={5} required placeholder="For example: my profile is inactive and I have no time to write posts." />
             </label>
             <div className="sm:col-span-2">
-              <button type="submit" className="focus-ring min-h-11 rounded-xl bg-gradient-brand px-6 py-3 text-sm font-semibold text-foreground shadow-glow-primary transition hover:opacity-95">
+              <button type="submit" className="focus-ring min-h-11 rounded-xl bg-gradient-brand px-6 py-3 text-sm font-semibold text-foreground shadow-glow-primary transition hover:-translate-y-0.5 hover:opacity-95 active:translate-y-0">
                 Open email to send request
               </button>
               <p className="mt-3 text-xs leading-relaxed text-muted">
@@ -74,8 +75,8 @@ export default function ContactPage() {
               </p>
             </div>
           </form>
-        </section>
-        <InternalLinkHub links={getContextualInternalLinks("/contact")} />
+        </section></FadeIn>
+        <FadeIn delay={0.15}><InternalLinkHub links={getContextualInternalLinks("/contact")} /></FadeIn>
       </div>
     </PageShell>
   );

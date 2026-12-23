@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FadeIn } from "@/components/ui/fade-in";
 import { PageShell } from "@/components/layout/page-shell";
 import { siteConfig } from "@/lib/site-config";
 
@@ -15,11 +16,11 @@ export function LegalPage({
     <PageShell title={title} description={intro}>
       <div className="max-w-3xl space-y-8">
         <p className="text-sm text-muted">Last updated: 22 December 2026</p>
-        {sections.map(([heading, body]) => (
-          <section key={heading}>
+        {sections.map(([heading, body], i) => (
+          <FadeIn key={heading} delay={Math.min(i*0.06,0.3)}><section>
             <h2 className="font-display text-xl font-medium text-foreground">{heading}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{body}</p>
-          </section>
+          </section></FadeIn>
         ))}
         <p className="text-sm leading-relaxed text-muted">
           Questions:{" "}

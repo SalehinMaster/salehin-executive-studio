@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FadeIn } from "@/components/ui/fade-in";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
@@ -18,7 +19,7 @@ const points = [
 export default function PitchPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-container-x py-section md:px-container-x-md md:py-section-lg">
-      <p className="text-eyebrow text-primary">Salehin Executive Studio</p>
+      <FadeIn><p className="text-eyebrow text-primary">Salehin Executive Studio</p>
       <h1 className="mt-5 max-w-3xl font-display text-display-section font-medium tracking-tight text-foreground">
         Your experience deserves to be visible.
       </h1>
@@ -26,7 +27,7 @@ export default function PitchPage() {
         Done-for-you personal branding for busy leaders — human, approval-first,
         and honest about proof. We are new, so we do not claim invented clients,
         metrics or guaranteed outcomes.
-      </p>
+      </p></FadeIn>
       <div className="mt-10 flex flex-wrap gap-4">
         <Link href="/contact" className="rounded-xl bg-gradient-brand px-6 py-3 text-sm font-semibold text-foreground shadow-glow-primary">
           Request a Profile Audit
@@ -36,11 +37,11 @@ export default function PitchPage() {
         </Link>
       </div>
       <section className="mt-16 grid gap-6 md:grid-cols-2">
-        {points.map(([title, body]) => (
-          <article key={title} className="rounded-2xl border border-border bg-surface/30 p-6">
+        {points.map(([title, body], i) => (
+          <FadeIn key={title} delay={i*0.1} className="h-full"><article className="demo-service-card h-full rounded-2xl p-6">
             <h2 className="font-display text-xl font-medium text-foreground">{title}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">{body}</p>
-          </article>
+          </article></FadeIn>
         ))}
       </section>
       <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted">

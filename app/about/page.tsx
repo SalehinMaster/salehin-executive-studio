@@ -1,3 +1,4 @@
+import { FadeIn } from "@/components/ui/fade-in";
 import { PageWithHub } from "@/components/layout/page-with-hub";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -30,16 +31,15 @@ export default function AboutPage() {
             title: "What we will not do",
             body: "No fake testimonials, invented client results, password requests, mass messaging or guaranteed followers, leads or income. Sample work on this site is labelled as sample work.",
           },
-        ].map((item) => (
-          <article
-            key={item.title}
-            className="rounded-2xl border border-border bg-surface/40 p-6"
-          >
+        ].map((item, i) => (
+          <FadeIn key={item.title} delay={i * 0.12} className="h-full">
+          <article className="demo-service-card h-full rounded-2xl p-6">
             <h2 className="font-display text-xl font-medium text-foreground">
               {item.title}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">{item.body}</p>
           </article>
+          </FadeIn>
         ))}
       </section>
     </PageWithHub>
