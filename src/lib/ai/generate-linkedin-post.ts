@@ -21,7 +21,7 @@ async function workersAi(topic:string,sources:Source[]){
  const {getCloudflareContext}=await import("@opennextjs/cloudflare");
  const {env}=await getCloudflareContext({async:true}) as any;
  if(!env?.AI?.run)throw new Error("no Workers AI binding");
- const out=await env.AI.run(process.env.WORKERS_AI_MODEL??"@cf/meta/llama-3.1-8b-instruct",{messages:[{role:"system",content:SYSTEM},{role:"user",content:prompt(topic,sources)}],max_tokens:1024});
+ const out=await env.AI.run(process.env.WORKERS_AI_MODEL??"@cf/meta/llama-3.3-70b-instruct-fp8-fast",{messages:[{role:"system",content:SYSTEM},{role:"user",content:prompt(topic,sources)}],max_tokens:1400,temperature:.85});
  return parse(typeof out==="string"?out:out?.response);
 }
 export function isAiConfigured(){return Boolean(process.env.GEMINI_API_KEY||process.env.GROQ_API_KEY||process.env.OPENROUTER_API_KEY||process.env.OPENAI_API_KEY);}
