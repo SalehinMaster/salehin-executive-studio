@@ -1,5 +1,6 @@
 import { ArrowRight, CircleAlert, Sparkles } from "lucide-react";
 import { FadeIn } from "@/components/ui/fade-in";
+import Link from "next/link";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -51,7 +52,7 @@ export function ProblemSolution() {
                 </div>
               </GlassCard>
 
-              <GlassCard
+              <Link href="/services" className="block h-full" aria-label={`${pair.solution.title} — see services`}><GlassCard
                 as="article"
                 hover
                 glow="soft"
@@ -79,7 +80,7 @@ export function ProblemSolution() {
                     aria-hidden
                   />
                 </div>
-              </GlassCard>
+              </GlassCard></Link>
             </div>
           </FadeIn>
         ))}

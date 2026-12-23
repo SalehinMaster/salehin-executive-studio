@@ -11,6 +11,7 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
+import Link from "next/link";
 import { TextLink } from "@/components/ui/text-link";
 import { services } from "@/lib/home-content";
 import { cn } from "@/lib/utils";
@@ -55,7 +56,7 @@ export function Services() {
               delay={index * 0.06}
               
             >
-              <GlassCard
+              <Link href="/services" className="block h-full" aria-label={`${item.title} — see services`}><GlassCard
                 as="article"
                 hover
                 glow={isFeatured ? "soft" : "none"}
@@ -85,7 +86,7 @@ export function Services() {
                   <ArrowRight className="absolute bottom-0 right-0 size-4 text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-secondary" aria-hidden />
                 </div>
 
-              </GlassCard>
+              </GlassCard></Link>
             </FadeIn>
           );
         })}
