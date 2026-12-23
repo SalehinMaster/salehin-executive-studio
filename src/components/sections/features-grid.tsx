@@ -7,6 +7,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import { FadeIn } from "@/components/ui/fade-in";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Section } from "@/components/ui/section";
@@ -23,6 +24,14 @@ const toolIcons: Record<(typeof featureTools)[number]["id"], LucideIcon> = {
   "cta-generator": Megaphone,
 };
 
+const toolLinks: Record<(typeof featureTools)[number]["id"], string> = {
+  "linkedin-generator": "/dashboard/ai-tools?tool=linkedin_post",
+  "hook-generator": "/dashboard/ai-tools?tool=hook_generator",
+  "bio-optimizer": "/dashboard/ai-tools?tool=bio_optimizer",
+  "carousel-generator": "/dashboard/ai-tools?tool=carousel",
+  "content-rewriter": "/dashboard/ai-tools?tool=content_rewriter",
+  "cta-generator": "/dashboard/ai-tools?tool=linkedin_post",
+};
 const spanClasses: Record<
   (typeof featureTools)[number]["span"],
   string
@@ -56,6 +65,7 @@ export function FeaturesGrid() {
               delay={index * 0.05}
               className={cn(spanClasses[tool.span])}
             >
+              <Link href={toolLinks[tool.id]} className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-3xl" aria-label={`Open ${tool.title}`}>
               <GlassCard
                 as="article"
                 hover
@@ -123,12 +133,13 @@ export function FeaturesGrid() {
                 ) : null}
 
                 <span
-                  className="relative mt-6 inline-block text-xs font-medium uppercase tracking-[0.18em] text-primary opacity-0 transition-all duration-300 group-hover:opacity-100"
+                  className="relative mt-6 inline-block text-xs font-medium uppercase tracking-[0.18em] text-primary opacity-100"
                   aria-hidden
                 >
                   Open tool →
                 </span>
               </GlassCard>
+              </Link>
             </FadeIn>
           );
         })}

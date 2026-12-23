@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { AiToolsHub } from "@/components/saas/ai-tools-hub";
 import { requireSessionUser } from "@/lib/auth/session";
 import { fetchSubscription } from "@/lib/saas/queries";
@@ -17,5 +18,5 @@ export default async function AiToolsPage() {
     status: subscription?.status,
   });
 
-  return <AiToolsHub tier={tier} />;
+  return <Suspense fallback={null}><AiToolsHub tier={tier} /></Suspense>;
 }

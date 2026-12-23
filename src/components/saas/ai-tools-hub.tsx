@@ -9,7 +9,8 @@ import {
   Wand2,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { BioOptimizerTool } from "@/components/saas/ai-tools/bio-optimizer-tool";
 import { CarouselGeneratorTool } from "@/components/saas/ai-tools/carousel-generator-tool";
 import { ContentRewriterTool } from "@/components/saas/ai-tools/content-rewriter-tool";
@@ -90,7 +91,13 @@ function ActiveTool({ id, tier }: { id: ToolTabId; tier: SaasTierId }) {
 }
 
 export function AiToolsHub({ tier }: AiToolsHubProps) {
-  const [activeTab, setActiveTab] = useState<ToolTabId>("linkedin_post");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const requested = searchParams.get("tool");
+  const initialTab = TOOL_TABS.some((t) => t.id === requested) ? (requested as ToolTabId) : "linkedin_post";
+  const [activeTab, setActiveTab] = useState<ToolTabId>(initialTab);
+  useEffect(() => { if (TOOL_TABS.some((t) => t.id === requested)) setActiveTab(requested as ToolTabId); }, [requested]);
+  const selectTab = (id: ToolTabId) => { setActiveTab(id); router.replace(`/dashboard/ai-tools?tool=${id}`, { scroll: false }); };
   const activeAllowed = canAccessTool(tier, activeTab);
   const requiredTier = TOOL_MIN_TIER[activeTab];
 
@@ -119,7 +126,7 @@ export function AiToolsHub({ tier }: AiToolsHubProps) {
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => selectTab(tab.id)}
               className={cn(
                 "focus-ring shrink-0 rounded-xl border px-4 py-3 text-left transition-all",
                 active
