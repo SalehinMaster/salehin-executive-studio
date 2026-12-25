@@ -219,8 +219,8 @@ export function AiDemo() {
                     }
                   }}
                   placeholder="e.g. AI content systems for founders"
-                  style={{ minHeight: "96px", padding: "24px", fontSize: "18px" }}
-                  className="focus-ring min-h-[96px] w-full resize-none rounded-2xl border-2 border-primary/40 bg-gradient-to-r from-primary/15 via-background to-secondary/15 p-6 text-lg leading-relaxed font-medium text-foreground placeholder:text-muted shadow-[0_0_28px_rgba(124,58,237,0.35)] transition-all focus:border-secondary focus:shadow-[0_0_36px_rgba(6,182,212,0.45)] sm:flex-1"
+                  style={{ minHeight: "64px", padding: "16px 20px", fontSize: "16px" }}
+                  className="focus-ring min-h-[64px] w-full resize-none rounded-2xl border-2 border-primary/40 bg-gradient-to-r from-primary/15 via-background to-secondary/15 p-6 text-lg leading-relaxed font-medium text-foreground placeholder:text-muted shadow-[0_0_28px_rgba(124,58,237,0.35)] transition-all focus:border-secondary focus:shadow-[0_0_36px_rgba(6,182,212,0.45)] sm:flex-1"
                 />
                 <button
                   type="button"
