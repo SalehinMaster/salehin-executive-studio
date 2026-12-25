@@ -274,18 +274,10 @@ export function HomeOrbitSummary() {
           <p className="mt-2.5 max-w-[700px] text-[#aebadd]">
             No pressure and no promise you cannot check. You see the work on your own channel or Page before a bigger step.
           </p>
-          <div className="mt-7 grid gap-[18px] md:grid-cols-3">
-            {[
-              ["1", "Send your link", "Your YouTube channel, Facebook Page or profile — whichever needs help first."],
-              ["2", "See the marked audit", "What is weak, what is missing, and three titles or hooks reworked free."],
-              ["3", "Choose a small pack", "Start with one clear deliverable. Grow into monthly support only if it works."],
-            ].map(([n, t, p]) => (
-              <div key={n} className="rounded-[20px] border border-[#2b3870] bg-gradient-to-br from-[#101b45] to-[#0a1230] p-6">
-                <i className="mb-3.5 grid size-[38px] place-items-center rounded-full bg-gradient-to-br from-violet-600 to-cyan-500 font-extrabold not-italic">{n}</i>
-                <h3 className="text-xl font-semibold">{t}</h3>
-                <p className="mt-2 text-[#aebadd]">{p}</p>
-              </div>
-            ))}
+          <div className="mt-7 rounded-[20px] border border-cyan-300/60 bg-gradient-to-br from-[#101b45] to-[#0a1230] p-6">
+            <p className="text-xs font-extrabold uppercase tracking-[.14em] text-cyan-300">Step 1 · Free</p>
+            <h3 className="mt-2 text-xl font-semibold">Free Audit — US$0</h3>
+            <p className="mt-2 leading-relaxed text-[#aebadd]">Marked audit note and 3 titles reworked. Judge the work first, then choose a service below.</p>
           </div>
         </div>
       </section>
@@ -482,18 +474,21 @@ export function SocialPricingSection() {
               </div>
             ))}
           </div>
-          <div className="mt-5 overflow-hidden rounded-2xl border border-[#2b3870]">
+          <div className="mt-8 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
             {[
-              ["Facebook & Instagram", "Page setup from US$49 · content from US$99/mo"],
-              ["Ads Campaigns", "Setup from US$75 · management from US$99/mo + your ad spend"],
-              ["Design", "Identity Kit from US$29 · thumbnail packs by scope"],
-              ["Video Editing", "Shorts / Reels pack from US$49"],
-              ["Executive LinkedIn", "Starter US$99 / BDT 7,500 · Brand Sprint US$199 / BDT 12,000 · Monthly Content Support custom by scope"],
-            ].map(([a, b]) => (
-              <div key={a} className="flex flex-wrap justify-between gap-4 border-t border-[#2b3870] bg-[#0b1433] px-[18px] py-3.5 first:border-t-0">
-                <b>{a}</b>
-                <span className="text-[#aebadd]">{b}</span>
-              </div>
+              ["YouTube Growth", "10-Video SEO Pack", "US$49", "Title, description, tags, thumbnail direction. Monthly Growth Support US$149/mo."],
+              ["Facebook & Instagram", "Page Setup", "from US$49", "Page / profile setup and SEO. Content support from US$99/mo."],
+              ["Ads Campaigns", "Campaign Setup", "from US$75", "Facebook, Instagram and Google setup. Management from US$99/mo + your ad spend."],
+              ["Design", "Identity Kit", "from US$29", "Icon logo, banner and About. Thumbnail packs priced by scope."],
+              ["Video Editing", "Shorts / Reels Pack", "from US$49", "Hook-first editing with word-by-word captions."],
+              ["Executive LinkedIn", "Profile Starter", "US$99", "Bangladesh: BDT 7,500. Brand Sprint US$199 / BDT 12,000. Monthly Content Support custom by scope."],
+            ].map(([service, name, amt, note]) => (
+              <article key={service} className="flex flex-col rounded-[20px] border border-[#2b3870] bg-gradient-to-br from-[#101b45] to-[#0a1230] p-6 transition hover:-translate-y-1 hover:border-cyan-300">
+                <p className="text-xs font-extrabold uppercase tracking-[.14em] text-cyan-300">{service}</p>
+                <h3 className="mt-2 text-xl font-semibold">{name}</h3>
+                <p className="my-2.5 text-[34px] font-extrabold leading-none">{amt}</p>
+                <p className="leading-relaxed text-[#aebadd]">{note}</p>
+              </article>
             ))}
           </div>
         </div>
