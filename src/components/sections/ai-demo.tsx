@@ -206,7 +206,7 @@ export function AiDemo() {
               <label htmlFor="demo-topic" className="text-eyebrow text-muted">
                 Your topic
               </label>
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <textarea
                   id="demo-topic"
                   rows={3}
@@ -227,7 +227,7 @@ export function AiDemo() {
                   onClick={() => void handleGenerate()}
                   disabled={isGenerating}
                   className={cn(
-                    "focus-ring touch-target inline-flex h-16 sm:h-14 w-full shrink-0 items-center justify-center gap-2 rounded-2xl px-7 text-base font-semibold transition-all sm:w-auto",
+                    "focus-ring touch-target inline-flex h-16 sm:h-14 sm:self-center w-full shrink-0 items-center justify-center gap-2 rounded-2xl px-7 text-base font-semibold transition-all sm:w-auto",
                     "bg-primary text-foreground shadow-glow-primary",
                     "hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70",
                   )}
