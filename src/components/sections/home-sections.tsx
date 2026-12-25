@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { FunnelTracker } from "@/components/crm/funnel-tracker";
 import { Hero } from "@/components/sections/hero";
 
+const AllServices = dynamic(() => import("@/components/sections/all-services").then((mod) => mod.AllServices), { loading: () => <SectionPlaceholder tall /> });
 const SampleVideos = dynamic(() => import("@/components/sections/sample-videos").then((mod) => mod.SampleVideos), { loading: () => <SectionPlaceholder /> });
 const AssistantFunnel = dynamic(() => import("@/components/sections/assistant-funnel").then((mod) => mod.AssistantFunnel), { loading: () => <SectionPlaceholder /> });
 const ProblemSolution = dynamic(
@@ -80,6 +81,7 @@ export function HomeSections() {
     <>
       <FunnelTracker step="homepage" />
       <Hero />
+      <AllServices />
       <Services />
       <ProblemSolution />
       <Portfolio />
