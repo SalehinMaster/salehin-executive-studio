@@ -218,14 +218,14 @@ export function AiDemo() {
                     }
                   }}
                   placeholder="e.g. AI content systems for founders"
-                  className="focus-ring h-12 flex-1 rounded-lg border border-border-strong bg-background/80 px-4 text-sm text-foreground placeholder:text-subtle transition-colors focus:border-primary/50"
+                  className="focus-ring h-16 sm:h-14 w-full flex-1 rounded-2xl border-2 border-primary/40 bg-gradient-to-r from-primary/15 via-background to-secondary/15 px-5 text-base sm:text-base font-medium text-foreground placeholder:text-muted shadow-[0_0_28px_rgba(124,58,237,0.35)] transition-all focus:border-secondary focus:shadow-[0_0_36px_rgba(6,182,212,0.45)]"
                 />
                 <button
                   type="button"
                   onClick={() => void handleGenerate()}
                   disabled={isGenerating}
                   className={cn(
-                    "focus-ring touch-target inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-lg px-6 text-label transition-all sm:w-auto",
+                    "focus-ring touch-target inline-flex h-16 sm:h-14 w-full shrink-0 items-center justify-center gap-2 rounded-2xl px-7 text-base font-semibold transition-all sm:w-auto",
                     "bg-primary text-foreground shadow-glow-primary",
                     "hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70",
                   )}
@@ -268,7 +268,7 @@ export function AiDemo() {
                     key={suggestion}
                     type="button"
                     onClick={() => applySuggestion(suggestion)}
-                    className="focus-ring touch-target rounded-full border border-border px-3 py-2 text-xs text-muted transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-foreground"
+                    className="focus-ring touch-target rounded-full border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm text-foreground shadow-[0_0_14px_rgba(124,58,237,0.18)] transition-all hover:border-secondary/60 hover:bg-secondary/15"
                   >
                     {suggestion}
                   </button>
