@@ -229,16 +229,7 @@ function GlassOrbit() {
   );
 }
 
-export function AllServices() {
-  const [filter, setFilter] = useState<string>("all");
-  const [showAll, setShowAll] = useState(false);
-
-  const ytCards =
-    filter === "all" || filter === "youtube"
-      ? ytSamples.filter(([f]) => showAll || filter !== "all" || featuredSamples.has(f))
-      : [];
-  const extraCards = extraSamples.filter(([c]) => filter === "all" || c === filter);
-
+export function HomeOrbitSummary() {
   return (
     <div className="bg-[#060b1f] text-[#eef2ff]">
       {/* Hero: all-services intro + glass orbit */}
@@ -255,10 +246,10 @@ export function AllServices() {
               understand you and trust you.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#free-audit" className="rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-6 py-3.5 font-bold text-white shadow-[0_10px_30px_rgba(124,58,237,.27)] transition hover:-translate-y-0.5">
+              <a href="/contact" className="rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-6 py-3.5 font-bold text-white shadow-[0_10px_30px_rgba(124,58,237,.27)] transition hover:-translate-y-0.5">
                 Request Free Audit
               </a>
-              <a href="#social-samples" className="rounded-full border border-[#44539b] px-6 py-3.5 font-bold text-[#dbe4ff] transition hover:-translate-y-0.5">
+              <a href="/portfolio" className="rounded-full border border-[#44539b] px-6 py-3.5 font-bold text-[#dbe4ff] transition hover:-translate-y-0.5">
                 See Before / After
               </a>
             </div>
@@ -299,6 +290,37 @@ export function AllServices() {
         </div>
       </section>
 
+
+      {/* Category summary — details live on their own pages */}
+      <section className="border-t border-[#2b3870] py-14">
+        <div className="mx-auto max-w-[1180px] px-6">
+          <p className="text-xs font-extrabold tracking-[.16em] text-cyan-300">EXPLORE THE STUDIO</p>
+          <h2 className="mt-2.5 font-display text-[clamp(2rem,4vw,2.75rem)] leading-tight">Everything in its place</h2>
+          <div className="mt-7 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Services","YouTube, Facebook, Instagram, ads, design, video and Executive LinkedIn.","/services"],
+              ["Portfolio","Before / after work samples, topic by topic.","/portfolio"],
+              ["Insights","Practical articles for creators, founders and busy leaders.","/blog"],
+              ["Pricing","Small first step, clear price for every service.","/pricing"],
+              ["About","Who we help, how we work, and what we will not do.","/about"],
+              ["Contact","Send your channel, Page or profile link for a free audit.","/contact"],
+            ].map(([t,d,h])=>(
+              <a key={t} href={h} className="rounded-[20px] border border-[#2b3870] bg-gradient-to-br from-[#101b45] to-[#0a1230] p-6 transition hover:-translate-y-1 hover:border-cyan-300">
+                <h3 className="text-xl font-semibold">{t}</h3>
+                <p className="mt-2 text-[#aebadd]">{d}</p>
+                <p className="mt-4 font-bold text-cyan-300">Open {t} →</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function SocialServicesSection() {
+  return (
+    <div className="bg-[#060b1f] text-[#eef2ff]">
       {/* Services */}
       <section id="all-services" className="py-14">
         <div className="mx-auto max-w-[1180px] px-6">
@@ -337,6 +359,20 @@ export function AllServices() {
         </div>
       </section>
 
+    </div>
+  );
+}
+
+export function SocialSamplesSection() {
+  const [filter, setFilter] = useState<string>("all");
+  const [showAll, setShowAll] = useState(false);
+  const ytCards =
+    filter === "all" || filter === "youtube"
+      ? ytSamples.filter(([f]) => showAll || filter !== "all" || featuredSamples.has(f))
+      : [];
+  const extraCards = extraSamples.filter(([c]) => filter === "all" || c === filter);
+  return (
+    <div className="bg-[#060b1f] text-[#eef2ff]">
       {/* Samples */}
       <section id="social-samples" className="py-14">
         <div className="mx-auto max-w-[1180px] px-6">
@@ -408,6 +444,13 @@ export function AllServices() {
         </div>
       </section>
 
+    </div>
+  );
+}
+
+export function SocialPricingSection() {
+  return (
+    <div className="bg-[#060b1f] text-[#eef2ff]">
       {/* Pricing */}
       <section id="social-pricing" className="py-14">
         <div className="mx-auto max-w-[1180px] px-6">
@@ -456,6 +499,13 @@ export function AllServices() {
         </div>
       </section>
 
+    </div>
+  );
+}
+
+export function SocialContactSection() {
+  return (
+    <div className="bg-[#060b1f] text-[#eef2ff]">
       {/* Contact / free audit */}
       <section id="free-audit" className="py-14">
         <div className="mx-auto max-w-[1180px] px-6">

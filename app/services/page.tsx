@@ -1,11 +1,12 @@
 import { PageWithHub } from "@/components/layout/page-with-hub";
 import { Services } from "@/components/sections/services";
+import { SocialServicesSection } from "@/components/sections/all-services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
   title: "Services",
   description:
-    "Executive profile positioning, content drafting, carousel support and company Page support.",
+    "YouTube Growth, Facebook & Instagram, Ads Campaigns, Design, Video Editing and Executive LinkedIn branding.",
   path: "/services",
 });
 
@@ -15,8 +16,9 @@ export default function ServicesPage() {
       pathname="/services"
       ctaLocation="services"
       title="Services"
-      description="Start with an Executive Profile Starter, then choose a fuller sprint or monthly support only if the first delivery is useful."
+      description="Every service in one place. Start where the problem is — each service stands alone."
     >
+      <SocialServicesSection />
       <Services />
     </PageWithHub>
   );

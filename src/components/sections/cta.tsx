@@ -91,13 +91,13 @@ export function CTA() {
               </ButtonLink>
 
               <ButtonLink
-                href="/#ai-demo"
+                href="/tools"
                 variant="ghost"
                 className="group w-full border-border-strong bg-surface/30 sm:w-auto sm:min-w-[180px]"
                 analytics={{
                   ctaLabel: "Try Draft Helper",
                   ctaLocation: "home-cta",
-                  destination: "/#ai-demo",
+                  destination: "/tools",
                 }}
               >
                 <Bot className="size-4 stroke-[1.5] transition-transform group-hover:scale-110" />

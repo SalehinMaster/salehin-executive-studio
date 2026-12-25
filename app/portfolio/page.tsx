@@ -1,12 +1,14 @@
 import { PageWithHub } from "@/components/layout/page-with-hub";
 import { Portfolio } from "@/components/sections/portfolio";
+import { SampleVideos } from "@/components/sections/sample-videos";
+import { SocialSamplesSection } from "@/components/sections/all-services";
 import { NewsletterCapture } from "@/components/newsletter/newsletter-capture";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Sample Work",
+  title: "Portfolio — Sample Work",
   description:
-    "Visual sample work: profile before/after, executive post, calendar dashboard and work map.",
+    "Before / after work samples: YouTube packaging, Facebook, ads, design, video and Executive LinkedIn.",
   path: "/portfolio",
 });
 
@@ -15,11 +17,13 @@ export default function PortfolioPage() {
     <PageWithHub
       pathname="/portfolio"
       ctaLocation="portfolio"
-      title="Sample Work"
-      description="See exactly what you receive. These are clearly labelled illustrative samples — not client work, testimonials or results."
+      title="Portfolio"
+      description="See exactly what you receive. Clearly labelled illustrative samples — not client work, testimonials or results."
       showNewsletterOnCta={false}
     >
+      <SocialSamplesSection />
       <Portfolio />
+      <SampleVideos />
       <NewsletterCapture
         source="portfolio"
         inputId="portfolio-newsletter-email"

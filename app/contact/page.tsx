@@ -6,9 +6,9 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = createPageMetadata({
-  title: "Request a Profile Audit",
+  title: "Contact",
   description:
-    "Request an executive profile audit from Salehin Executive Studio by email.",
+    "Contact Salehin Executive Studio: send your channel, Page or profile link for a free audit.",
   path: "/contact",
 });
 
@@ -18,8 +18,8 @@ const inputClass =
 export default function ContactPage() {
   return (
     <PageShell
-      title="Request a Profile Audit"
-      description="Tell us your role, company and profile link. We aim to reply within two business days with fit, scope and a clear starting price."
+      title="Contact"
+      description="Send your channel, Page or profile link and what you need. We aim to reply within two business days with fit, scope and a clear starting price."
     >
       <div className="space-y-12 md:space-y-16">
         <FadeIn><section id="scheduling" className="demo-service-card rounded-2xl p-6 sm:p-8">
@@ -58,8 +58,20 @@ export default function ContactPage() {
               <input className={inputClass} name="Company" autoComplete="organization" />
             </label>
             <label className="grid gap-2 text-sm text-muted sm:col-span-2">
-              LinkedIn or Facebook profile link
-              <input className={inputClass} name="Profile link" type="url" placeholder="https://…" />
+              Channel / Page / Profile link
+              <input className={inputClass} name="Channel/Page/Profile link" type="url" placeholder="https://…" />
+            </label>
+            <label className="grid gap-2 text-sm text-muted sm:col-span-2">
+              Service you need
+              <select className={inputClass} name="Service" defaultValue="Not sure — free audit first">
+                <option>YouTube Growth</option>
+                <option>Facebook &amp; Instagram</option>
+                <option>Ads Campaigns</option>
+                <option>Design</option>
+                <option>Video Editing</option>
+                <option>Executive LinkedIn</option>
+                <option>Not sure — free audit first</option>
+              </select>
             </label>
             <label className="grid gap-2 text-sm text-muted sm:col-span-2">
               What would you like help with?
@@ -70,7 +82,7 @@ export default function ContactPage() {
                 Open email to send request
               </button>
               <p className="mt-3 text-xs leading-relaxed text-muted">
-                Starter pricing begins at US$99 internationally (Bangladesh: BDT 7,500),
+                Free first step: marked audit + 3 titles reworked. Starter pricing begins at US$49 for a YouTube SEO pack and US$99 for Executive LinkedIn (Bangladesh: BDT 7,500),
                 depending on scope. No follower, lead or income guarantee.
               </p>
             </div>
