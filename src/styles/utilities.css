@@ -23,7 +23,7 @@
 }
 
 @utility glass-nav {
-  background: color-mix(in srgb, var(--palette-bg) 82%, transparent);
+  background: color-mix(in srgb, var(--palette-bg) 96%, transparent);
   backdrop-filter: blur(var(--glass-blur-strong));
   -webkit-backdrop-filter: blur(var(--glass-blur-strong));
   border-bottom: 1px solid var(--glass-border);
@@ -34,7 +34,7 @@
 }
 
 @utility glass-nav-scrolled {
-  background: color-mix(in srgb, var(--palette-bg) 92%, transparent);
+  background: color-mix(in srgb, var(--palette-bg) 98%, transparent);
   border-bottom-color: var(--palette-border-strong);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 }
@@ -267,7 +267,10 @@
 
 @utility content-auto {
   content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
+  contain-intrinsic-inline-size: auto;
+  contain-intrinsic-block-size: auto 500px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* ─── Blog article prose ─── */

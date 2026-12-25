@@ -488,7 +488,7 @@ export function SocialPricingSection() {
               ["Ads Campaigns", "Setup from US$75 · management from US$99/mo + your ad spend"],
               ["Design", "Identity Kit from US$29 · thumbnail packs by scope"],
               ["Video Editing", "Shorts / Reels pack from US$49"],
-              ["Executive LinkedIn", "Starter US$99 / BDT 7,500 · Brand Sprint US$199 / BDT 12,000"],
+              ["Executive LinkedIn", "Starter US$99 / BDT 7,500 · Brand Sprint US$199 / BDT 12,000 · Monthly Content Support custom by scope"],
             ].map(([a, b]) => (
               <div key={a} className="flex flex-wrap justify-between gap-4 border-t border-[#2b3870] bg-[#0b1433] px-[18px] py-3.5 first:border-t-0">
                 <b>{a}</b>

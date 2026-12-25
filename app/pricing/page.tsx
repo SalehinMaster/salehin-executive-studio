@@ -1,5 +1,4 @@
 import { PageWithHub } from "@/components/layout/page-with-hub";
-import { Pricing } from "@/components/sections/pricing";
 import { FAQ } from "@/components/sections/faq";
 import { SocialPricingSection } from "@/components/sections/all-services";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -20,7 +19,6 @@ export default function PricingPage() {
       description="Client reach comes first. Start with a small, clearly scoped step, review the real work, then decide on more."
     >
       <SocialPricingSection />
-      <Pricing />
       <FAQ />
     </PageWithHub>
   );

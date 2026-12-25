@@ -73,9 +73,9 @@ export function Header({ pathname }: HeaderProps) {
         <Link
           href="/"
           aria-label="Salehin Executive Studio home"
-          className="focus-ring flex shrink-0 items-center gap-2.5 leading-none transition-opacity hover:opacity-90"
+          className="focus-ring flex min-w-0 shrink items-center gap-2.5 leading-none transition-opacity hover:opacity-90"
         >
-          <img src="/logo-full.svg" alt="Salehin Executive Studio" className="h-16 w-auto object-contain" />
+          <img src="/logo-full.svg" alt="Salehin Executive Studio" className="h-14 w-auto max-w-[62vw] object-contain sm:h-16" />
         </Link>
 
         <nav

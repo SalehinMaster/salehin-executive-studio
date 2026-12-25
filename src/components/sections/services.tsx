@@ -39,10 +39,6 @@ export function Services() {
           align="left"
           className="max-w-4xl"
         />
-        <TextLink href="/services" className="mb-1 text-secondary">
-          View all services
-          <ArrowRight className="size-4 stroke-[1.5]" />
-        </TextLink>
       </FadeIn>
 
       <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -56,7 +52,7 @@ export function Services() {
               delay={index * 0.06}
               
             >
-              <Link href="/services" className="block h-full" aria-label={`${item.title} — see services`}><GlassCard
+              <div className="block h-full"><GlassCard
                 as="article"
                 hover
                 glow={isFeatured ? "soft" : "none"}
@@ -86,7 +82,7 @@ export function Services() {
                   <ArrowRight className="absolute bottom-0 right-0 size-4 text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-secondary" aria-hidden />
                 </div>
 
-              </GlassCard></Link>
+              </GlassCard></div>
             </FadeIn>
           );
         })}

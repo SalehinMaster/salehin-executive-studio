@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { BlogPostCard } from "@/components/blog/blog-post-card";
-import { conversionPaths } from "@/lib/internal-links";
 import {
   filterPostsByCategory,
   searchPosts,
@@ -91,9 +89,9 @@ export function BlogListing({ posts }: BlogListingProps) {
       </p>
 
       {filteredPosts.length > 0 ? (
-        <ul className="grid list-none gap-6 sm:grid-cols-2 lg:gap-8">
+        <ul className="grid list-none grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
           {filteredPosts.map((post, index) => (
-            <li key={post.slug} className="content-auto">
+            <li key={post.slug} className="content-auto min-w-0 max-w-full">
               <BlogPostCard post={post} priority={index < 2} />
             </li>
           ))}
@@ -110,21 +108,6 @@ export function BlogListing({ posts }: BlogListingProps) {
         </div>
       )}
 
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/60 pt-8 text-sm text-muted">
-        <span className="text-eyebrow text-foreground/80">Also explore</span>
-        <Link href={conversionPaths.services} className="focus-ring hover:text-primary">
-          Services
-        </Link>
-        <Link href={conversionPaths.pricing} className="focus-ring hover:text-primary">
-          Pricing
-        </Link>
-        <Link href={conversionPaths.portfolio} className="focus-ring hover:text-primary">
-          Portfolio
-        </Link>
-        <Link href={conversionPaths.scheduling} className="focus-ring text-primary">
-          Book a call
-        </Link>
-      </p>
     </div>
   );
 }
