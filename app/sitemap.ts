@@ -30,7 +30,6 @@ const publicPaths = [
   "/tools/profile-score",
   "/blog/how-much-does-linkedin-ghostwriting-cost",
   "/blog/linkedin-headline-examples-for-ceos",
-  "/support",
   "/privacy",
   "/terms",
   "/cookies",

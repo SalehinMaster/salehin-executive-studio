@@ -8,7 +8,8 @@ import { buildBlogListingJsonLd } from "@/lib/seo/blog-json-ld";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Insights & Blog",
+  title: "LinkedIn Personal Branding Insights for Executives",
+  keywords: ["LinkedIn personal branding tips","CEO LinkedIn strategy","founder personal branding blog"],
   description:
     "Practical notes on executive profiles, personal branding and approval-ready content for busy leaders.",
   path: "/blog",

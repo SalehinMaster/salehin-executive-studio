@@ -86,6 +86,7 @@ type PageMetadataOptions = {
   path: string;
   /** Override OG/Twitter title while keeping the document title pattern */
   ogTitle?: string;
+  keywords?: readonly string[];
   noIndex?: boolean;
 };
 
@@ -94,6 +95,7 @@ export function createPageMetadata({
   description,
   path,
   ogTitle,
+  keywords,
   noIndex = false,
 }: PageMetadataOptions): Metadata {
   const canonicalPath = path.startsWith("/") ? path : `/${path}`;
@@ -104,6 +106,7 @@ export function createPageMetadata({
   return {
     title,
     description,
+    keywords: keywords ? [...keywords] : [...siteConfig.keywords],
     alternates: {
       canonical: canonicalPath,
     },

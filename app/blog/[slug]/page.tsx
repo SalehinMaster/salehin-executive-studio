@@ -40,6 +40,7 @@ export async function generateMetadata({
     description: post.seoDescription ?? post.excerpt,
     path: blogPostPath(slug),
     ogTitle: post.title,
+    keywords: post.tags,
   });
 }
 
