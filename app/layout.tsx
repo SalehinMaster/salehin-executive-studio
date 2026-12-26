@@ -19,7 +19,7 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-export const metadata: Metadata = { ...createRootMetadata(), icons: { icon: "/logo-mark.svg", shortcut: "/logo-mark.svg", apple: "/logo-mark.svg" } };
+export const metadata: Metadata = { ...createRootMetadata(), icons: { icon: [{ url: "/logo-mark.svg", type: "image/svg+xml" }, { url: "/icon.svg", type: "image/svg+xml" }], shortcut: "/logo-mark.svg", apple: "/logo-mark.svg" } };
 
 export const viewport: Viewport = {
   width: "device-width",
