@@ -3,10 +3,10 @@ import { PageWithHub } from "@/components/layout/page-with-hub";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
-  title: "About Salehin Executive Studio",
-  keywords: ["Salehin Executive Studio","executive personal branding consultant","founder branding support"],
+  title: "About Salehin Executive Studio — Social Media & LinkedIn",
+  keywords: ["Salehin Executive Studio","social media growth service","executive personal branding consultant"],
   description:
-    "Done-for-you personal branding for company owners, founders, CEOs, businessmen and senior executives.",
+    "Salehin Executive Studio: YouTube, Facebook, Instagram, ads, design, video and Executive LinkedIn branding, done for you.",
   path: "/about",
 });
 
@@ -16,17 +16,17 @@ export default function AboutPage() {
       pathname="/about"
       ctaLocation="about"
       title="About"
-      description="Salehin Executive Studio is a new, founder-led service for busy leaders. We help with profile positioning and approval-ready content, without fake proof or guaranteed outcomes."
+      description="Salehin Executive Studio is a founder-led studio for creators, owners, founders, CEOs and busy leaders — social media growth and executive branding, without fake proof or guaranteed outcomes."
     >
       <section className="mx-auto grid max-w-5xl gap-4 pb-4 sm:grid-cols-3 sm:gap-5">
         {[
           {
             title: "Who it is for",
-            body: "Company owners, founders, chairmen, CEOs, businessmen, general managers and senior executives who have experience worth sharing but no time to write and manage content every day.",
+            body: "Creators and channel owners, company owners, founders, chairmen, CEOs, businessmen, general managers and senior executives who have work worth showing but no time to package, design and manage it every day.",
           },
           {
             title: "How we work",
-            body: "You share a short voice note or brief. We prepare profile wording, posts and visuals in your voice. You review the exact text and approve before anything is published.",
+            body: "You send your channel, Page or profile link, or a short voice note. We audit what is weak, prepare the fix — SEO, design, content or ads — and you approve before anything is published. Details: Services page. Samples: Portfolio. Prices: Pricing.",
           },
           {
             title: "What we will not do",

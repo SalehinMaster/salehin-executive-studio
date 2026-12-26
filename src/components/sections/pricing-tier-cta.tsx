@@ -31,16 +31,16 @@ export function PricingTierCTA({
 
   return (
     <ButtonLink
-      href="/contact#scheduling"
+      href={`/contact?service=${encodeURIComponent("Executive LinkedIn")}&package=${encodeURIComponent({starter:"Executive Profile Starter — US$99",sprint:"Executive Brand Starter Sprint — US$199",monthly:"Monthly Content Support — Custom"}[tierId] ?? cta)}#scheduling`}
       variant={highlighted ? "primary" : "secondary"}
       className="w-full"
       analytics={{
         ctaLabel: cta,
         ctaLocation: `pricing-tier-${tierId}`,
-        destination: "/contact#scheduling",
+        destination: "/contact?service=Executive%20LinkedIn#scheduling",
       }}
     >
-      {cta}
+      Order this package
       <ArrowRight className="size-4 stroke-[1.5]" />
     </ButtonLink>
   );

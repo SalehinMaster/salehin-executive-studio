@@ -21,6 +21,7 @@ const orbitCards = [
 const services = [
   {
     tag: "01 · YouTube Growth",
+    order: "YouTube Growth",
     title: "Make good videos easier to find",
     outcome: "For regular uploaders whose views do not match their effort.",
     bullets: ["Logo first — icon identity", "Banner next — matched to the channel promise", "Searchable title, description and tags", "Thumbnail promise that earns the click", "New channel setup, start to finish"],
@@ -31,6 +32,7 @@ const services = [
   },
   {
     tag: "02 · Facebook & Instagram",
+    order: "Facebook & Instagram",
     title: "A Page that looks alive",
     outcome: "Setup, content and design in one clear system.",
     bullets: ["Page / profile setup & SEO", "Post and Reel design", "Captions, hashtags, calendar"],
@@ -40,6 +42,7 @@ const services = [
   },
   {
     tag: "03 · Ads Campaigns",
+    order: "Ads Campaigns",
     title: "Ads with a clear structure",
     outcome: "Facebook, Instagram and Google — set up properly.",
     bullets: ["Audience and creative direction", "Campaign setup and reporting", "Partner access only, never your password"],
@@ -49,6 +52,7 @@ const services = [
   },
   {
     tag: "04 · Design",
+    order: "Design",
     title: "An identity people remember",
     outcome: "Logo, banner and thumbnails that match each other.",
     bullets: ["Icon logo and channel banner", "Thumbnail and carousel design", "2D / 3D / 4K by position and need"],
@@ -58,6 +62,7 @@ const services = [
   },
   {
     tag: "05 · Video Editing",
+    order: "Video Editing",
     title: "Shorts that stop the scroll",
     outcome: "A strong first two seconds, then clear captions.",
     bullets: ["Shorts and Reels editing", "Word-by-word captions", "One video repurposed into many posts"],
@@ -67,6 +72,7 @@ const services = [
   },
   {
     tag: "06 · Executive LinkedIn",
+    order: "Executive LinkedIn",
     title: "Executive Branding — LinkedIn",
     outcome: "Approval-ready visibility for busy leaders. Existing LinkedIn plan and work continue unchanged.",
     bullets: ["Executive profile positioning", "Approval-ready content", "Private, confidential, human-reviewed"],
@@ -96,6 +102,11 @@ const cats = [
   ["all", "All"], ["youtube", "YouTube"], ["facebook", "Facebook & Instagram"],
   ["ads", "Ads"], ["design", "Design"], ["video", "Video"], ["linkedin", "LinkedIn"],
 ] as const;
+
+const orderHref = (service: string, pkg: string) =>
+  `/contact?service=${encodeURIComponent(service)}&package=${encodeURIComponent(pkg)}#scheduling`;
+const orderBtn =
+  "mt-4 inline-flex items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(124,58,237,.27)] transition hover:-translate-y-0.5";
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -278,6 +289,7 @@ export function HomeOrbitSummary() {
             <p className="text-xs font-extrabold uppercase tracking-[.14em] text-cyan-300">Step 1 · Free</p>
             <h3 className="mt-2 text-xl font-semibold">Free Audit — US$0</h3>
             <p className="mt-2 leading-relaxed text-[#aebadd]">Marked audit note and 3 titles reworked. Judge the work first, then choose a service below.</p>
+            <a href={orderHref("Not sure — free audit first", "Free Audit — US$0")} className={orderBtn}>Order Free Audit →</a>
           </div>
         </div>
       </section>
@@ -345,6 +357,7 @@ export function SocialServicesSection() {
                   <figcaption className="bg-[#08102b] px-3 py-2.5 text-[13px] text-[#aebadd]">{s.sampleText}</figcaption>
                 </figure>
                 <p className="border-t border-[#2b3870] pt-3.5 text-[#8fa0cf]">{s.price}</p>
+                <a href={orderHref(s.order, s.price)} className={orderBtn} aria-label={`Order ${s.order}`}>Order {s.order} →</a>
               </article>
             ))}
           </div>
@@ -453,13 +466,13 @@ export function SocialPricingSection() {
           </p>
           <div className="mt-7 grid gap-[18px] md:grid-cols-3">
             {[
-              ["Step 1", "Free Audit", "$0", ["Marked audit note", "3 titles reworked", "Judge the work first"], false],
-              ["Most direct start", "10-Video SEO Pack", "US$49", ["Title, description, tags", "Thumbnail direction", "Channel keyword check"], true],
-              ["Monthly", "Growth Support", "US$149/mo", ["Packaging for new uploads", "Design and content support", "Monthly review"], false],
-            ].map(([tag, title, amt, items, pop]) => (
+              ["Step 1", "Free Audit", "US$0", ["Marked audit note", "3 titles reworked", "Judge the work first"], false, "Not sure — free audit first"],
+              ["Most direct start", "10-Video SEO Pack", "US$49", ["Title, description, tags", "Thumbnail direction", "Channel keyword check"], true, "YouTube Growth"],
+              ["Monthly", "Growth Support", "US$149/mo", ["Packaging for new uploads", "Design and content support", "Monthly review"], false, "YouTube Growth"],
+            ].map(([tag, title, amt, items, pop, service]) => (
               <div
                 key={title as string}
-                className={`rounded-[20px] border bg-gradient-to-br from-[#101b45] to-[#0a1230] p-6 ${
+                className={`flex flex-col rounded-[20px] border bg-gradient-to-br from-[#101b45] to-[#0a1230] p-6 ${
                   pop ? "border-cyan-300 md:-translate-y-1.5" : "border-[#2b3870]"
                 }`}
               >
@@ -471,6 +484,7 @@ export function SocialPricingSection() {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+                <div className="mt-auto"><a href={orderHref(service as string, `${title as string} — ${amt as string}`)} className={orderBtn} aria-label={`Order ${title as string}`}>Order {title as string} →</a></div>
               </div>
             ))}
           </div>
@@ -488,6 +502,7 @@ export function SocialPricingSection() {
                 <h3 className="mt-2 text-xl font-semibold">{name}</h3>
                 <p className="my-2.5 text-[34px] font-extrabold leading-none">{amt}</p>
                 <p className="leading-relaxed text-[#aebadd]">{note}</p>
+                <div className="mt-auto"><a href={orderHref(service, `${name} — ${amt}`)} className={orderBtn} aria-label={`Order ${service}`}>Order {service} →</a></div>
               </article>
             ))}
           </div>

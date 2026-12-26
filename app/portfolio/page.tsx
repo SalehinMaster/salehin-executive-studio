@@ -1,13 +1,14 @@
 import { PageWithHub } from "@/components/layout/page-with-hub";
 import { Portfolio } from "@/components/sections/portfolio";
-import { NewsletterCapture } from "@/components/newsletter/newsletter-capture";
+import { SampleVideos } from "@/components/sections/sample-videos";
+import { SocialSamplesSection } from "@/components/sections/all-services";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Executive Personal Branding Sample Work",
-  keywords: ["LinkedIn profile makeover sample","executive branding examples","LinkedIn content samples"],
+  title: "Portfolio — Social Media & LinkedIn Sample Work",
+  keywords: ["YouTube thumbnail samples","social media design samples","LinkedIn profile makeover sample"],
   description:
-    "Visual sample work: profile before/after, executive post, calendar dashboard and work map.",
+    "Before / after work samples: YouTube packaging, Facebook, ads, design, video and Executive LinkedIn.",
   path: "/portfolio",
 });
 
@@ -16,20 +17,13 @@ export default function PortfolioPage() {
     <PageWithHub
       pathname="/portfolio"
       ctaLocation="portfolio"
-      title="Sample Work"
-      description="See exactly what you receive. These are clearly labelled illustrative samples — not client work, testimonials or results."
+      title="Portfolio"
+      description="See exactly what you receive. Clearly labelled illustrative samples — not client work, testimonials or results."
       showNewsletterOnCta={false}
     >
+      <SocialSamplesSection />
       <Portfolio />
-      <NewsletterCapture
-        source="portfolio"
-        inputId="portfolio-newsletter-email"
-        variant="compact"
-        layout="stacked"
-        className="mx-auto max-w-lg"
-        title="Get practical profile ideas"
-        description="Occasional notes for busy leaders. No fake results or hype."
-      />
+      <SampleVideos />
     </PageWithHub>
   );
 }

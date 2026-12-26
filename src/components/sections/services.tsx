@@ -39,6 +39,10 @@ export function Services() {
           align="left"
           className="max-w-4xl"
         />
+        <TextLink href="/services" className="mb-1 text-secondary">
+          View all services
+          <ArrowRight className="size-4 stroke-[1.5]" />
+        </TextLink>
       </FadeIn>
 
       <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -52,7 +56,7 @@ export function Services() {
               delay={index * 0.06}
               
             >
-              <div className="block h-full"><GlassCard
+              <Link href={`/contact?service=${encodeURIComponent("Executive LinkedIn")}&package=${encodeURIComponent(item.title)}#scheduling`} className="block h-full" aria-label={`Order ${item.title}`}><GlassCard
                 as="article"
                 hover
                 glow={isFeatured ? "soft" : "none"}
@@ -79,10 +83,10 @@ export function Services() {
                       {item.outcomeHeadline}
                     </p>
                   </div>
-                  <ArrowRight className="absolute bottom-0 right-0 size-4 text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-secondary" aria-hidden />
+                  <span className="absolute bottom-0 right-0 inline-flex items-center gap-1 text-sm font-bold text-secondary">Order <ArrowRight className="size-4 stroke-[1.5]" aria-hidden /></span>
                 </div>
 
-              </GlassCard></div>
+              </GlassCard></Link>
             </FadeIn>
           );
         })}
